@@ -1,112 +1,171 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<title>NewYork.dev: Office-first engineering jobs in NYC</title>
+<meta name="color-scheme" content="dark light">
+<title>newyork.dev: new york, now compiling.</title>
 <style>
-:root{--bg:#fff;--soft:#f6f7f8;--ink:#1d2327;--sub:#5d6870;--line:#e3e6e8;--accent:#00798a;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--soft:#1b2023;--ink:#eceff1;--sub:#9aa5ac;--line:#2d3438;--accent:#3cb4c6;--on:#06181b}}
-:root[data-theme="dark"]{--bg:#14181a;--soft:#1b2023;--ink:#eceff1;--sub:#9aa5ac;--line:#2d3438;--accent:#3cb4c6;--on:#06181b}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+:root{--bg:#000;--card:#0d0d0d;--ink:#e8e8e8;--sub:#8a8a8a;--line:#222;--hot:#ccff33;--on:#000;--rail:220px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fafafa;--card:#fff;--ink:#161616;--sub:#5f5f5f;--line:#ddd;--hot:#4d6b00;--on:#fff}}
+:root[data-theme="light"]{--bg:#fafafa;--card:#fff;--ink:#161616;--sub:#5f5f5f;--line:#ddd;--hot:#4d6b00;--on:#fff}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;max-width:22ch}h2{font-size:1.5rem}h3{font-size:1.05rem;line-height:1.3}
-a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
-.sub{color:var(--sub)}.sm{font-size:.875rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+h1,h2,h3,p{margin:0}a{color:inherit}
 button,input,select{font:inherit;color:inherit;min-height:44px}
-input,select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--ink);border-radius:8px;background:none;font-weight:600;text-decoration:none;color:var(--ink);cursor:pointer}
-.btn.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
-header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink);margin-right:auto}.brand b{color:var(--accent)}
-.nl{color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;min-height:44px;display:flex;align-items:center}.nl[aria-current=page]{color:var(--accent)}
-.hero{padding:36px 20px 16px}.hero p{margin-top:10px;max-width:60ch}
-.cap{display:flex;gap:8px;margin-top:18px;max-width:560px;flex-wrap:wrap}.cap input{flex:1 1 200px}
-.bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;margin-top:16px}
-.head{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);margin-top:12px}
-.row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.tag{font-size:.78rem;font-weight:700;color:var(--accent);margin-bottom:3px}
-.pay{font-weight:800;font-size:1.1rem;text-align:right;white-space:nowrap}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{background:var(--soft);border-radius:999px;padding:2px 10px;font-size:.78rem}
-.ln{display:inline-flex;justify-content:center;align-items:center;min-width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;font-size:.7rem;font-weight:700;margin-right:3px}
-.act{margin-top:10px;text-align:right}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.card{border:1px solid var(--line);border-radius:10px;padding:20px}.card.hl{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.price{font-size:1.9rem;font-weight:800;margin:6px 0}.card ul{padding-left:18px;margin:10px 0 0}.card li{margin:5px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:40px 0;border-top:1px solid var(--line)}
-form label{display:block;font-size:.85rem;font-weight:600;margin-top:10px}form label input,form label select{margin-top:4px;font-weight:400}
-.ok{display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--accent);border-radius:8px}
-footer{border-top:1px solid var(--line);padding:24px 0;margin-top:32px}[hidden]{display:none!important}
-@media(max-width:820px){.bar,.grid3,.two{grid-template-columns:1fr}.row{grid-template-columns:1fr}.pay,.act{text-align:left}}
+input,select{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.page{margin-right:var(--rail)}
+.col{max-width:880px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px)) 0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+header .col{display:flex;align-items:center;gap:8px;min-height:56px}
+.brand{font-weight:700;text-decoration:none;margin-right:auto;line-height:1.2}.brand small{display:block;font-size:.68rem;color:var(--sub);font-weight:400}
+.pill{display:inline-flex;align-items:center;font-size:.75rem;padding:4px 10px;min-height:44px;background:#121212;color:#aaa;border:1px solid #232323;border-radius:6px;text-decoration:none;cursor:pointer}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .pill{background:#eee;color:#444;border-color:#ddd}}
+.pill:hover{color:var(--hot);border-color:var(--hot)}
+#tg{display:none}
+h1{font-size:clamp(2.6rem,9vw,4.8rem);line-height:1;letter-spacing:-.04em}
+.hero{padding-top:36px}.t{display:flex;align-items:center;gap:16px}
+.play{width:48px;height:48px;border-radius:50%;border:2px solid var(--hot);background:none;cursor:pointer;display:grid;place-items:center}
+.play::before{content:"";border-left:14px solid var(--hot);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.tag{color:var(--sub);margin-top:6px}.tag b{color:var(--hot);font-weight:600}
+.sec{padding:30px 0;border-top:1px solid var(--line);margin-top:30px}
+.sec h2{font-size:1.2rem}.sec>p{color:var(--sub);font-size:.85rem;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.gi{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:76px;padding:11px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:.78rem;color:var(--sub)}
+.gi:hover{border-color:var(--hot);color:var(--ink)}.gi b{display:block;font-size:.9rem;color:var(--ink)}
+.gi.cta{border-color:var(--hot)}.gi.cta b{color:var(--hot)}.gi.open b{color:var(--sub);font-weight:400}
+.cap{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.cap input{flex:1 1 220px}
+.btn{display:inline-flex;align-items:center;padding:8px 14px;min-height:44px;border:1px solid var(--hot);border-radius:6px;background:var(--hot);color:var(--on);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.o{background:none;color:var(--ink);border-color:var(--line)}.btn.o:hover{border-color:var(--hot)}
+.ok{display:none;margin-top:10px;color:var(--hot)}
+.bar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:8px;margin:14px 0 6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:.72rem;color:var(--sub)}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 10px;border-bottom:1px solid var(--line)}
+.row:hover{background:var(--card)}
+.fp{font-size:.72rem;color:var(--hot);margin-bottom:2px}.row h3{font-size:1rem}
+.meta{font-size:.8rem;color:var(--sub);margin-top:3px}
+.rto{display:inline-block;border:1px solid var(--hot);color:var(--hot);border-radius:4px;padding:0 6px;font-size:.72rem;margin-right:6px}
+.ln{display:inline-flex;justify-content:center;align-items:center;min-width:19px;height:19px;border:1.5px solid var(--sub);border-radius:50%;font-size:.65rem;font-weight:700;margin-right:3px}
+.ln.m{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.r{text-align:right}.pay{font-weight:700;white-space:nowrap}
+.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{border:1px solid var(--line);background:var(--card);padding:16px}.card.hl{border-color:var(--hot)}
+.card .pr{font-size:1.8rem;font-weight:700;margin:4px 0}.card ul{padding-left:16px;margin:8px 0 14px;font-size:.82rem;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 30px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--sub);font-size:.8rem}
+/* rail */
+.rail{position:fixed;top:env(safe-area-inset-top,0px);right:0;bottom:0;width:var(--rail);border-left:1px solid var(--line);background:var(--bg);padding:16px 12px;overflow-y:auto;z-index:35}
+.rail h4{margin:0 0 10px;font-size:.7rem;letter-spacing:.1em;color:var(--sub)}
+.rail a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;text-decoration:none;border-left:2px solid transparent;font-size:.85rem}
+.rail a:hover,.rail a.on{border-left-color:var(--c);color:var(--c);background:var(--card)}
+.rail a i{font-style:normal;color:var(--sub);font-size:.7rem}.rail a em{margin-left:auto;font-style:normal;font-size:.65rem;color:var(--sub)}
+.rail a[aria-disabled]{opacity:.6}
+.scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:34}
+/* modal */
+.md{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.8);z-index:50}.md.open{display:flex}
+.mb{width:min(760px,100%);background:var(--card);border:1px solid var(--line);padding:14px}
+.mb .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fr{aspect-ratio:16/9;background:#000}.fr iframe{width:100%;height:100%;border:0;display:block}
+[hidden]{display:none!important}
+@media(max-width:1000px){:root{--rail:0px}#tg{display:inline-flex}
+.rail{transform:translateX(100%);transition:transform .2s;width:min(260px,85vw);box-shadow:-10px 0 30px rgba(0,0,0,.5)}.rail.open{transform:none}.scrim.open{display:block}}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}.pc{grid-template-columns:1fr}.row{grid-template-columns:1fr}.r{text-align:left}.acts{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail{transition:none}}
 </style></head><body>
-<header><div class="wrap"><a class="brand" href="#roles">NewYork<b>.dev</b></a>
-<a class="nl" id="n1" href="#roles">Browse roles</a><a class="nl" id="n2" href="#employers">For employers</a></div></header>
-<main>
-<div id="vb">
-<div class="wrap hero"><h1>Engineering jobs for people who want a New York office</h1>
-<p>Every role shows pay, office days and the subway lines to get there. Posted directly by employers, newest first.</p>
-<form class="cap" id="cf"><input type="email" required aria-label="Email" placeholder="Weekly digest: new NYC office roles"><button class="btn p" type="submit">Get the digest</button></form>
-<p class="ok" id="cok" role="status">You’re on the list. First digest goes out Monday.</p>
+<div class="page">
+<header><div class="col"><a class="brand" href="#top">newyork.dev<small>a Bobby Fantini / Oncillas project</small></a>
+<a class="pill" href="#jobs-top">sub</a><a class="pill" href="#post">Post Job</a>
+<button class="pill" id="tg" type="button" aria-expanded="false" aria-controls="rail">menu</button></div></header>
+<main id="top" class="col">
+<section class="hero"><div class="t"><h1>New York</h1><button class="play" data-vid="aqz-KE-bpKQ" data-t="newyork.dev intro" aria-label="Play intro video"></button></div>
+<p class="tag">now compiling... the <b>return-to-office</b> job board for new york devs.</p>
+<p class="tag">Hybrid and onsite only. Every role lists <b>office days</b>, pay and the subway lines to get there.</p>
+<form class="cap" id="cf"><input type="email" required aria-label="Email" placeholder="weekly digest: new NYC office roles"><button class="btn" type="submit">subscribe</button></form>
+<p class="ok" id="cok" role="status">You’re on the list. First digest goes out Monday.</p></section>
+
+<section class="sec" id="partners" style="margin-top:22px;padding-top:18px"><h2>Founding partners</h2>
+<div class="grid" id="fp"></div></section>
+
+<section class="sec" id="jobs"><h2 id="jobs-top">json-jobs</h2><p>Hybrid and onsite in New York. No remote-only listings.</p>
 <div class="bar">
-<input id="q" type="search" placeholder="Search title, company or stack" aria-label="Search">
-<select id="hood" aria-label="Neighborhood"><option value="">Any neighborhood</option></select>
-<select id="line" aria-label="Commute from my line"><option value="">I live on any line</option></select>
-<select id="days" aria-label="Office days"><option value="">Any office days</option><option>3</option><option>4</option><option>5</option></select>
-<select id="pay" aria-label="Minimum salary"><option value="0">Any salary</option><option value="200">$200k+</option><option value="225">$225k+</option><option value="250">$250k+</option></select></div></div>
-<div class="wrap"><div class="head"><h2>Open roles</h2><span class="sub sm" id="cnt" aria-live="polite"></span></div>
-<div id="list"></div><p id="none" class="sub" hidden style="padding:28px 0">No roles match. Try another line or lower the salary.</p></div>
-</div>
-<div id="ve" hidden><div class="wrap hero"><h1>Reach engineers who want an office</h1>
-<p>Flat pricing, pay-transparent listings, and a click report for every role.</p>
-<div class="grid3">
-<div class="card"><h3>Single post</h3><div class="price">$249</div><p class="sub sm">30 days</p><ul><li>Listing with pay, days and lines</li><li>Apply clicks sent to your site</li><li>Free 30-day relist if no hire</li></ul></div>
-<div class="card"><h3>3-pack</h3><div class="price">$599</div><p class="sub sm">Use within 90 days</p><ul><li>Three 30-day listings</li><li>Everything in Single</li><li>Click report per role</li></ul></div>
-<div class="card hl"><h3>Founding partner</h3><div class="price">$1,500<span class="sm sub">/quarter</span></div><p class="sub sm">Limited to 8 companies</p><ul><li>Up to 3 labeled, pinned roles</li><li>Digest feature and monthly stats</li><li>Intro video included</li></ul></div></div></div>
-<div class="wrap two"><div><h2>Add-ons</h2><ul><li>Intro video (YouTube or Loom): $99</li><li>7-day boost: $79</li><li>Digest sponsorship: ask us</li></ul></div>
-<form id="ef"><h3>Request a listing or founding slot</h3>
-<label>Work email<input type="email" required autocomplete="email"></label>
-<label>Company<input required autocomplete="organization"></label>
-<label>Plan<select><option>Single post</option><option>3-pack</option><option>Founding partner</option></select></label>
-<label>Careers page<input type="url" placeholder="https://company.com/careers"></label>
-<p style="margin-top:14px"><button class="btn p" type="submit">Send request</button></p>
-<p class="ok" id="eok" role="status">Thanks. We’ll reply within one business day.</p></form></div></div>
-</main>
-<footer><div class="wrap sub sm">NewYork.dev. Every listing shows pay. Roles expire after 30 days.</div></footer>
+<input id="q" type="search" placeholder="search title, company, stack" aria-label="Search">
+<select id="hood" aria-label="Neighborhood"><option value="">any neighborhood</option></select>
+<select id="line" aria-label="Commute from my line"><option value="">my line: any</option></select>
+<select id="days" aria-label="Office days"><option value="">office days: any</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days (onsite)</option></select>
+<select id="pay" aria-label="Minimum salary"><option value="0">any salary</option><option value="200">$200k+</option><option value="225">$225k+</option><option value="250">$250k+</option></select></div>
+<p class="meta" id="cnt" aria-live="polite" style="margin-bottom:4px"></p>
+<div id="list"></div><p id="none" class="meta" hidden style="padding:24px 10px">No roles match. Try another line or fewer office days.</p></section>
+
+<section class="sec" id="post"><h2>Post a job</h2><p>30-day listing. Pay and office days required. Intro video optional.</p>
+<div class="pc">
+<div class="card"><h3>Single</h3><div class="pr">$249</div><ul><li>30 days</li><li>Click report</li><li>Free relist if no hire</li></ul><a class="btn o" href="mailto:hello@newyork.dev?subject=Single%20post">Post a job</a></div>
+<div class="card"><h3>3-pack</h3><div class="pr">$599</div><ul><li>Three listings, 90 days</li><li>Click report per role</li></ul><a class="btn o" href="mailto:hello@newyork.dev?subject=3-pack">Get 3-pack</a></div>
+<div class="card hl"><h3>Founding partner</h3><div class="pr">$1,500<small>/qtr</small></div><ul><li>Invite-only, 8 companies</li><li>3 pinned, labeled roles</li><li>Intro video + digest feature</li></ul><a class="btn" href="mailto:hello@newyork.dev?subject=Founding%20partner">Request a slot</a></div></div>
+<p class="meta" style="margin-top:12px">Add-ons: intro video $99, 7-day boost $79, digest sponsorship on request.</p></section>
+<footer><span>newyork.dev</span><span>Bengaluru to The Bay in a New York minute.</span><span>EST. 2026</span></footer>
+</main></div>
+
+<aside class="rail" id="rail" aria-label="Site navigation"><h4>NEW YORK MENU</h4>
+<a href="#partners" style="--c:#ff5c5c"><i>01</i>Founding partners</a>
+<a href="#jobs" style="--c:#ffb84d"><i>02</i>Jobs</a>
+<a href="#post" style="--c:#6ee7b7"><i>03</i>Post a job</a>
+<a href="#top" aria-disabled="true" style="--c:#60a5fa"><i>04</i>Companies<em>soon</em></a>
+<a href="#top" aria-disabled="true" style="--c:#c084fc"><i>05</i>Devs<em>soon</em></a>
+<a href="#top" aria-disabled="true" style="--c:#ccff33"><i>06</i>Events<em>soon</em></a>
+<a href="mailto:hello@newyork.dev" style="--c:#d070ff"><i>07</i>Contact</a></aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mb">
+<div class="top"><strong id="mt"></strong><button class="pill" id="mx" type="button">close ×</button></div><div class="fr" id="fr"></div></div></div>
+
 <script>
+const V='aqz-KE-bpKQ',MAXPIN=3,$=i=>document.getElementById(i);
 const J=[
-{id:1,co:'Rampart Clearing',t:'Staff Distributed Systems Engineer',h:'Flatiron',s:['N','R','W','6'],d:4,lo:235,hi:275,st:['Rust','Go'],ago:1,f:1},
-{id:2,co:'Meridian Spatial',t:'Senior Research Engineer, 3D Models',h:'SoHo',s:['6','N','R','W'],d:3,lo:220,hi:265,st:['Python','PyTorch'],ago:2,f:1},
-{id:3,co:'HarborGrid Energy',t:'Senior Backend Engineer, Dispatch',h:'Dumbo',s:['F','A','C'],d:3,lo:195,hi:230,st:['Elixir','Go'],ago:3,f:1},
-{id:4,co:'Vanguardia Compute',t:'Kernel and eBPF Engineer',h:'Midtown',s:['7','A','C','E'],d:5,lo:240,hi:290,st:['C','eBPF'],ago:3},
+{id:1,co:'Oncillas',t:'Staff Distributed Systems Engineer',h:'Flatiron',s:['N','R','W','6'],d:4,lo:235,hi:275,st:['Rust','Go'],ago:1,f:1,v:V},
+{id:2,co:'Eng.lish',t:'Senior Research Engineer, 3D Models',h:'SoHo',s:['6','N','R','W'],d:3,lo:220,hi:265,st:['Python','PyTorch'],ago:2,f:1,v:V},
+{id:3,co:'HarborGrid Energy',t:'Senior Backend Engineer, Dispatch',h:'Dumbo',s:['F','A','C'],d:3,lo:195,hi:230,st:['Elixir','Go'],ago:3},
+{id:4,co:'Vanguardia Compute',t:'Kernel and eBPF Engineer',h:'Midtown',s:['7','A','C','E'],d:5,lo:240,hi:290,st:['C','eBPF'],ago:3,v:V},
 {id:5,co:'Castle Row Capital',t:'Senior Software Engineer, Execution',h:'FiDi',s:['4','5','R','W'],d:5,lo:250,hi:300,st:['C++','Python'],ago:4},
 {id:6,co:'Kinetix BioCompute',t:'Full-Stack Engineer, Lab Platform',h:'Flatiron',s:['R','W','1'],d:3,lo:185,hi:215,st:['TypeScript','Python'],ago:5},
-{id:7,co:'Paperbridge',t:'Senior Frontend Engineer, Design Systems',h:'Dumbo',s:['F','A','C','2'],d:4,lo:180,hi:220,st:['TypeScript','React'],ago:6},
+{id:7,co:'Paperbridge',t:'Senior Frontend Engineer, Design Systems',h:'Dumbo',s:['F','A','C','2'],d:4,lo:180,hi:220,st:['TypeScript','React'],ago:6,v:V},
 {id:8,co:'Ledgerline',t:'Staff Platform Engineer',h:'FiDi',s:['4','5','J','Z'],d:4,lo:225,hi:270,st:['Go','Kubernetes'],ago:7},
 {id:9,co:'Tenfold Health',t:'Senior ML Engineer, Clinical Models',h:'Midtown',s:['B','D','F','M'],d:3,lo:210,hi:255,st:['Python','PyTorch'],ago:9}];
-const MAXPIN=3,$=i=>document.getElementById(i);
+const SLOTS=8,P=[['Oncillas','oncillas.com'],['Eng.lish','eng.lish.dev']];
+$('fp').innerHTML=`<a class="gi cta" href="mailto:hello@newyork.dev?subject=Founding%20partner"><b>Become a founding partner ↗</b>invite-only</a>`+
+P.map(p=>`<a class="gi" href="#jobs" data-co="${p[0]}"><b>${p[0].toUpperCase()}</b>${p[1]}</a>`).join('')+
+Array.from({length:SLOTS-P.length},()=>`<a class="gi open" href="mailto:hello@newyork.dev?subject=Founding%20partner"><b>available</b>your company</a>`).join('');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const url=j=>`https://${slug(j.co)}.example.com/careers/${j.id}?utm_source=newyork.dev&utm_medium=board&utm_campaign=job-${j.id}`;
 [...new Set(J.map(j=>j.h))].sort().forEach(h=>$('hood').add(new Option(h)));
-[...new Set(J.flatMap(j=>j.s))].sort().forEach(l=>$('line').add(new Option('I live on the '+l,l)));
+[...new Set(J.flatMap(j=>j.s))].sort().forEach(l=>$('line').add(new Option('my line: '+l,l)));
 function render(){
 const q=$('q').value.toLowerCase(),h=$('hood').value,l=$('line').value,d=$('days').value,m=+$('pay').value;
 const out=J.filter(j=>(!q||[j.t,j.co,j.h,...j.st].join(' ').toLowerCase().includes(q))&&(!h||j.h===h)&&(!l||j.s.includes(l))&&(!d||j.d===+d)&&j.hi>=m);
 const pins=out.filter(j=>j.f).sort((a,b)=>a.ago-b.ago).slice(0,MAXPIN),rest=out.filter(j=>!pins.includes(j)).sort((a,b)=>a.ago-b.ago);
 $('list').innerHTML=[...pins,...rest].map(j=>`<article class="row"><div>
-<p class="tag">${pins.includes(j)?'Founding partner · ':''}${j.ago===1?'Posted yesterday':'Posted '+j.ago+' days ago'}</p>
-<h3>${esc(j.t)}</h3><p class="sm" style="margin-top:3px">${esc(j.co)} · ${esc(j.h)} · ${j.d} days in office</p>
-<p style="margin-top:6px"><span role="img" aria-label="Subway lines ${j.s.join(', ')}">${j.s.map(x=>`<span class="ln${x===l?' on':''}" aria-hidden="true" ${x===l?'style="background:var(--accent);border-color:var(--accent);color:var(--on)"':''}>${esc(x)}</span>`).join('')}</span></p>
-<div class="chips">${j.st.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
-<div><p class="pay">$${j.lo}k to $${j.hi}k</p><p class="act"><a class="btn" href="${url(j)}" target="_blank" rel="noopener">Apply on company site</a></p></div></article>`).join('');
-$('none').hidden=out.length>0;$('cnt').textContent=out.length+(out.length===1?' role':' roles');}
+<p class="fp">${pins.includes(j)?'founding partner · ':''}${j.ago===1?'posted yesterday':'posted '+j.ago+' days ago'}</p>
+<h3>${esc(j.t)}</h3><p class="meta"><span class="rto">${j.d>=5?'Onsite':'Hybrid'} · ${j.d} days</span>${esc(j.co)} · ${esc(j.h)}</p>
+<p style="margin-top:6px"><span role="img" aria-label="Subway lines ${j.s.join(', ')}">${j.s.map(x=>`<span class="ln${x===l?' m':''}" aria-hidden="true">${esc(x)}</span>`).join('')}</span></p>
+<div class="chips" style="margin-top:6px">${j.st.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
+<div class="r"><p class="pay">$${j.lo}k to $${j.hi}k</p><div class="acts">${j.v?`<button class="pill" data-vid="${j.v}" data-t="${esc(j.t+' at '+j.co)}">▶ intro video</button>`:''}<a class="pill" href="${url(j)}" target="_blank" rel="noopener">apply ↗</a></div></div></article>`).join('');
+$('none').hidden=out.length>0;$('cnt').textContent=out.length+(out.length===1?' role':' roles')+(d?` · ${d} days in office`:'');}
 ['q','hood','line','days','pay'].forEach(i=>$(i).addEventListener('input',render));
+$('fp').addEventListener('click',e=>{const a=e.target.closest('[data-co]');if(a){$('q').value=a.dataset.co;render()}});
 $('cf').onsubmit=e=>{e.preventDefault();e.target.hidden=true;$('cok').style.display='block'};
-$('ef').onsubmit=e=>{e.preventDefault();e.target.reset();$('eok').style.display='block'};
-function route(){const e=location.hash==='#employers';$('vb').hidden=e;$('ve').hidden=!e;
-$('n1').toggleAttribute('aria-current',!e);$('n2').toggleAttribute('aria-current',e);
-if(!e)$('n1').setAttribute('aria-current','page');else $('n2').setAttribute('aria-current','page');
-document.title=e?'For employers | NewYork.dev':'NewYork.dev: Office-first engineering jobs in NYC';window.scrollTo(0,0)}
-addEventListener('hashchange',route);render();route();
+/* rail */
+const rail=$('rail'),tg=$('tg'),sc=$('scrim');
+function setRail(o){rail.classList.toggle('open',o);sc.classList.toggle('open',o);tg.setAttribute('aria-expanded',o)}
+tg.onclick=()=>setRail(!rail.classList.contains('open'));sc.onclick=()=>setRail(false);
+rail.addEventListener('click',e=>{if(e.target.closest('a'))setRail(false)});
+rail.querySelectorAll('[aria-disabled]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+/* video */
+const md=$('md');let last=null;
+function openV(b){last=b;$('mt').textContent=b.dataset.t;$('fr').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.vid}?autoplay=1&rel=0" title="${esc(b.dataset.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;md.classList.add('open');document.body.style.overflow='hidden';$('mx').focus()}
+function closeV(){md.classList.remove('open');$('fr').innerHTML='';document.body.style.overflow='';if(last)last.focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(b)openV(b)});
+$('mx').onclick=closeV;md.addEventListener('click',e=>{if(e.target===md)closeV()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(md.classList.contains('open'))closeV();else setRail(false)}});
+render();
 </script></body></html>

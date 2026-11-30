@@ -1,0 +1,32 @@
+NewYork.dev: Business Model and Product Review
+Review of the beta concept for a niche NYC hybrid and in-office engineering job board, with revenue from founding partners and job posts.
+Verdict: The beta is solid on craft: accessible modal, inert background, hash routing, and a live preview for employers. The gaps are in the business model, not the code.
+Business model
+1. Candidates are your inventory, and you have no way to capture them. Employers pay for reach, but the page has no job alert signup. Add a one-field email capture ("New NYC office roles, weekly digest, filtered by neighborhood") above the list and in the footer. A few hundred subscribers gives you something real to show partners, and the digest becomes a third revenue line (sponsored slot).
+2. Founding partner math is thin on its own. Eight partners at roughly $2k a quarter is about $64k a year at best. Treat it as a credibility and cash-flow-up-front tool, and make the single job post the volume engine. A starting structure to test:
+Single post: $249 for 30 days, or a 3-pack at $599. Include the optional video, or sell it as a $99 add-on.
+Founding partner: $1,500 to $2,500 per quarter, up to 3 pinned roles, a monthly stats email, and a digest feature. Offer annual prepay at a discount.
+Add-ons: digest sponsorship, a 7-day "boost", and a team intro video.
+Put a no-hire guarantee on it, such as a free 30-day relist.
+3. Remove fake scarcity. "6 of 8 spots taken" with a placeholder partner ("dada") and a demo company will backfire if a real prospect notices. The page also says "eight per quarter" in one place and "of 8 spots" in another. Show real numbers or none.
+4. Prove value to employers. Replace the on-site apply form, which has no backend and sends nothing anywhere, with an "Apply on company site" link carrying UTM parameters. Then you can send each employer a click count. That report is what drives renewals.
+5. Pinned placement can hurt trust. If paid roles always sit on top, the "no noise" promise weakens. Keep them pinned but labeled "Founding partner", cap pins at 3 to 5, and keep the rest strictly newest-first.
+Design and product
+Lean into the subway lines. They are your real differentiator. Add a "commute from my line" filter (for example, "I live on the F") and make the line bullets the main visual element of each card.
+Show pay transparency as a feature. NYC law already requires salary ranges, so market it as "every role shows pay, no exceptions" instead of treating it as a detail.
+Shrink the partners strip. It currently pushes the job list below the fold on laptops. Use a single logo row, and move the full explanation to the employer page.
+Give the employer page a pricing section. It now has a preview and a form but no price. Add a three-card layout (Single / 3-pack / Founding), a "how a listing performs" example, and 2 or 3 quotes once you have them.
+Make cards more scannable. Put pay first and right-aligned, keep the company logo, and pull "4 days in office" and the neighborhood into one line. The video thumbnail is a strong hook, so lead with it.
+Technical and SEO
+Add JSON-LD `JobPosting` markup and real URLs (`/jobs/staff-distributed-systems-rampart`). This is what gets you into Google for Jobs, which will likely be your largest free traffic source. Hash routing and a modal can't do this.
+Move off a single static file to Astro or Next.js, Stripe Checkout for posts, and Supabase or similar for listings and email capture. A self-serve "post a job, pay, go live" flow matters more than any visual polish.
+Add basics: a verified-employer check, expiry dates (a stale board kills trust), and `noindex` on filter permutations.
+Priorities
+Email capture and the digest.
+Self-serve post and pay with real pricing.
+JSON-LD and per-job URLs.
+The commute filter.
+Click reporting for employers.
+Founding partner outreach to 20 to 30 companies, using a real list of NYC office-first teams.
+Next steps
+The page can be rebuilt with the pricing section, email capture, line-based commute filter, and outbound apply links, or a pricing deck can come first.

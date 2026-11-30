@@ -73,6 +73,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 30px;disp
 @media(max-width:720px){.grid{grid-template-columns:1fr 1fr}.bar{grid-template-columns:1fr 1fr}.bar input{grid-column:1/-1}.pc{grid-template-columns:1fr}.row{grid-template-columns:1fr}.r{text-align:left}.acts{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail{transition:none}}
 </style></head><body>
+  
 <div class="page">
 <header><div class="col"><a class="brand" href="#top">newyork.dev<small>a Bobby Fantini  project</small></a>
 <a class="pill" href="#jobs-top">sub</a><a class="pill" href="#post">Post Job</a>
@@ -131,7 +132,7 @@ const J=[
 {id:7,co:'Paperbridge',t:'Senior Frontend Engineer, Design Systems',h:'Dumbo',s:['F','A','C','2'],d:4,lo:180,hi:220,st:['TypeScript','React'],ago:6,v:V},
 {id:8,co:'Ledgerline',t:'Staff Platform Engineer',h:'FiDi',s:['4','5','J','Z'],d:4,lo:225,hi:270,st:['Go','Kubernetes'],ago:7},
 {id:9,co:'Tenfold Health',t:'Senior ML Engineer, Clinical Models',h:'Midtown',s:['B','D','F','M'],d:3,lo:210,hi:255,st:['Python','PyTorch'],ago:9}];
-const SLOTS=8,P=[['Oncillas','oncillas.com'],['Eng.lish','eng.lish.dev']];
+const SLOTS=8,P=[['Oncillas','oncillas.com'],['Eng.lish','eng.lish.dev'],['Po.lish','po.lish.dev']];
 $('fp').innerHTML=`<a class="gi cta" href="mailto:hello@newyork.dev?subject=Founding%20partner"><b>Become a founding partner ↗</b>invite-only</a>`+
 P.map(p=>`<a class="gi" href="#jobs" data-co="${p[0]}"><b>${p[0].toUpperCase()}</b>${p[1]}</a>`).join('')+
 Array.from({length:SLOTS-P.length},()=>`<a class="gi open" href="mailto:hello@newyork.dev?subject=Founding%20partner"><b>available</b>your company</a>`).join('');

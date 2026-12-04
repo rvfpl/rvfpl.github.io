@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Developer Jobs in New York City | newyork.dev</title>
+<meta name="description" content="Onsite and hybrid developer jobs in New York City, plus the local meetups, bootcamps and communities. Updated weekly.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://newyork.dev/">
+<link rel="alternate" type="application/rss+xml" title="newyork.dev jobs" href="/jobs.xml">
+<meta property="og:title" content="Developer Jobs in New York City | newyork.dev">
+<meta property="og:description" content="Onsite and hybrid developer jobs in New York City. Updated weekly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://newyork.dev/">
+<meta property="og:image" content="https://newyork.dev/img/og.png"><!-- TODO: 1200x630 -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial'%3E.%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--panel:#111;--line:#262626;--text:#e8e8e8;--mute:#9a9a9a;--accent:#ccff33;--link:#5eead4;--r:8px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+section{padding:40px 0}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:1.5rem;margin-bottom:6px}
+.sub-text{color:var(--mute);margin:0 0 20px}
+/* header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-weight:700;text-decoration:none;font-size:1.05rem}
+.brand small{display:block;font-weight:400;font-size:.65rem;color:var(--mute);line-height:1}
+nav{display:flex;gap:4px;align-items:center;overflow-x:auto}
+nav a{padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--mute);font-size:.9rem;white-space:nowrap}
+nav a:hover{color:var(--text);background:var(--panel)}
+nav a.cta{background:var(--accent);color:#000;font-weight:600}
+/* hero */
+.hero{padding:56px 0 24px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.5rem);letter-spacing:-.03em}
+.hero p{max-width:60ch;color:var(--mute);font-size:1.1rem;margin:14px 0 0}
+.hero .mono{color:var(--accent);font-family:ui-monospace,Menlo,monospace;font-size:.9rem;margin-top:8px}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters select,.filters input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit;font-size:.9rem}
+.filters input{flex:1;min-width:160px}
+/* jobs */
+.jobs{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.job:last-child{border-bottom:0}
+.job:hover{background:var(--panel)}
+.job-title{font-weight:600}
+.job-meta{color:var(--mute);font-size:.9rem}
+.job-side{text-align:right;color:var(--mute);font-size:.85rem;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.job-salary{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:.75rem;padding:1px 8px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.empty{padding:24px;color:var(--mute)}
+.more{display:inline-block;margin-top:14px;color:var(--accent)}
+/* subscribe */
+.band{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row input,.row select,textarea{background:#000;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:inherit}
+.row input{flex:1;min-width:200px}
+textarea{width:100%;margin-top:8px}
+button.btn,a.btn{background:var(--accent);color:#000;border:0;border-radius:6px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.btn:disabled{opacity:.5}
+.status{min-height:1.4em;margin:8px 0 0;font-size:.9rem;color:var(--mute)}
+.status[data-state=ok]{color:var(--accent)}.status[data-state=error]{color:#ff7b7b}
+.hp{position:absolute;left:-9999px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{font-size:1.05rem;margin-bottom:10px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.card a{color:var(--link);text-decoration:none;font-weight:500}
+.card a:hover{text-decoration:underline}
+.card span{display:block;color:var(--mute);font-size:.85rem}
+/* pricing */
+.price{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.amount{font-size:2.6rem;font-weight:700;letter-spacing:-.02em}
+.list{color:var(--mute);margin:8px 0 0;padding-left:18px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--mute);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:600px){.job{grid-template-columns:1fr}.job-side{text-align:left;grid-row:auto;flex-direction:row;gap:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="newyork.dev home">newyork.dev<small>a Bobby Fantini / Oncillas project</small></a>
+    <nav aria-label="Primary">
+      <a href="#jobs">Jobs</a>
+      <a href="#directory">Directory</a>
+      <a href="#partners">Partners</a>
+      <a href="#about">About</a>
+      <a href="#post-job" class="cta">Post a job</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="page-title">
+    <h1 id="page-title">New York</h1>
+    <p class="mono">now compiling...</p>
+    <p>Onsite and hybrid developer jobs in New York City. Updated weekly. No remote-only listings.</p>
+  </section>
+
+  <!-- JOBS FIRST: this is what visitors came for -->
+  <section id="jobs" aria-labelledby="jobs-title">
+    <h2 id="jobs-title">Developer jobs in New York City</h2>
+    <p class="sub-text" id="jobs-count">Loading roles…</p>
+    <div class="filters" role="search">
+      <input type="search" id="f-q" placeholder="Search title, company or stack" aria-label="Search jobs">
+      <select id="f-mode" aria-label="Work mode"><option value="">Onsite or hybrid</option><option>Hybrid</option><option>Onsite</option></select>
+      <select id="f-level" aria-label="Seniority"><option value="">Any level</option><option>Junior</option><option>Mid</option><option>Senior</option><option>Staff</option></select>
+    </div>
+    <ul class="jobs" id="job-list" aria-live="polite"></ul>
+    <a href="/jobs" class="more">See all jobs</a>
+  </section>
+
+  <!-- EMAIL SIGNUP: your retention engine -->
+  <section id="subscribe" aria-labelledby="sub-title">
+    <div class="band">
+      <h2 id="sub-title">New NYC dev jobs, every week</h2>
+      <p class="sub-text">One short email. Unsubscribe any time.</p>
+      <form id="sub-form" class="js-form" data-subject="newyork.dev - newsletter signup">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="type" value="subscribe">
+        <div class="row">
+          <input type="email" name="email" required placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+          <button class="btn" type="submit">Get the weekly email</button>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DIRECTORY: NYC-specific only -->
+  <section id="directory" aria-labelledby="dir-title">
+    <h2 id="dir-title">New York directory</h2>
+    <p class="sub-text">Bootcamps, meetups and communities for developers in New York City.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Bootcamps</h3>
+        <ul>
+          <li><a href="https://flatironschool.com/" target="_blank" rel="noopener">Flatiron School</a><span>Software engineering and data science</span></li>
+          <li><a href="https://www.codesmith.io/" target="_blank" rel="noopener">Codesmith</a><span>Advanced software engineering immersive</span></li>
+          <li><a href="https://www.fullstackacademy.com/" target="_blank" rel="noopener">Fullstack Academy</a><span>JavaScript full-stack and cybersecurity</span></li>
+          <li><a href="https://www.appacademy.io/" target="_blank" rel="noopener">App Academy</a><span>Software developer training</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Events and meetups</h3>
+        <ul>
+          <li><a href="https://lu.ma/nyc" target="_blank" rel="noopener">Luma NYC</a><span>Startup and builder events</span></li>
+          <li><a href="https://www.nytech.org/" target="_blank" rel="noopener">NY Tech Alliance</a><span>Community events and showcases</span></li>
+          <li><a href="https://www.meetup.com/find/us--ny--new-york/technology/" target="_blank" rel="noopener">Meetup: NYC technology</a><span>Language and framework user groups</span></li>
+          <li><a href="https://www.eventbrite.com/d/ny--new-york/tech-meetup/" target="_blank" rel="noopener">Eventbrite: NYC tech</a><span>Hackathons, mixers and panels</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS: below jobs, where employers will find it -->
+  <section id="partners" aria-labelledby="partners-title">
+    <h2 id="partners-title">Founding partners</h2>
+    <p class="sub-text">Companies that backed the launch.</p>
+    <div class="cards" id="partner-grid"></div>
+  </section>
+
+  <!-- POST A JOB -->
+  <section id="post-job" aria-labelledby="post-title">
+    <div class="band">
+      <h2 id="post-title">Post a job</h2>
+      <div class="price">
+        <div>
+          <div class="amount">$99</div>
+          <div class="job-meta">per 30-day listing, New York metro and tri-state</div>
+        </div>
+        <a class="btn" id="post-cta" href="#contact">Post a job</a>
+      </div>
+      <ul class="list">
+        <li>Listed on the board and in the weekly email</li>
+        <li>Salary range required</li>
+        <li>After payment, reply to your Stripe receipt with the role, description and apply link</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="sub-text" style="max-width:65ch">newyork.dev is a directory of the companies and developers building in New York right now, plus a job board for local onsite and hybrid roles. <a href="/aboutme" style="color:var(--accent)">About the founder</a></p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="sub-text">Become a partner or ask a question. Founding Partner status is invite-only.</p>
+    <form id="contact-form" class="js-form" data-subject="newyork.dev - partner / contact request">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <select name="type" aria-label="I want to" required>
+          <option value="partner">Become a partner</option>
+          <option value="job">Post a job</option>
+          <option value="other">Something else</option>
+        </select>
+        <input type="text" name="name" required placeholder="Name or company" aria-label="Name or company">
+        <input type="email" name="email" required placeholder="you@example.com" aria-label="Email">
+      </div>
+      <textarea name="message" rows="3" placeholder="Tell us what you need" aria-label="Message"></textarea>
+      <p><button class="btn" type="submit">Send</button></p>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>newyork.dev</span>
+    <span><a href="/jobs.xml">Jobs RSS</a> · <a href="mailto:hello@newyork.dev">hello@newyork.dev</a></span>
+    <span>Est. 2026</span>
+  </div>
+</footer>
+
+<script>
+/* ---------- CONFIG: replace before launch ---------- */
+const CONFIG = {
+  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  stripeLink: "https://buy.stripe.com/YOUR_METRO_PAYMENT_LINK"
+};
+
+/* ---------- DATA: single source of truth. Replace sample rows with real, curated roles. ---------- */
+const JOBS = [
+  { slug:"senior-laravel-engineer", title:"Senior Laravel Engineer", company:"Rainier Software", mode:"Hybrid", level:"Senior", area:"Manhattan", salary:"$150k–$180k", posted:"2026-11-28", tags:["PHP","Laravel","MySQL"] },
+  { slug:"frontend-engineer-design-systems", title:"Frontend Engineer, Design Systems", company:"Hudson Pay", mode:"Onsite", level:"Mid", area:"Manhattan", salary:"$140k–$170k", posted:"2026-11-27", tags:["React","TypeScript","CSS"] },
+  { slug:"staff-devops-engineer", title:"Staff DevOps Engineer", company:"Brooklyn Freight Co", mode:"Hybrid", level:"Staff", area:"Brooklyn", salary:"$190k–$230k", posted:"2026-11-25", tags:["AWS","Kubernetes","Terraform"] },
+  { slug:"python-backend-developer", title:"Python Backend Developer", company:"Lenox Analytics", mode:"Hybrid", level:"Mid", area:"Manhattan", salary:"$130k–$160k", posted:"2026-11-24", tags:["Python","Postgres","Django"] },
+  { slug:"rust-systems-engineer", title:"Rust Systems Engineer", company:"Ironbridge Trading", mode:"Hybrid", level:"Senior", area:"Manhattan", salary:"$200k–$260k", posted:"2026-11-22", tags:["Rust","Low latency"] },
+  { slug:"ruby-on-rails-developer", title:"Ruby on Rails Developer", company:"Greenpoint Goods", mode:"Hybrid", level:"Mid", area:"Brooklyn", salary:"$125k–$155k", posted:"2026-11-20", tags:["Ruby","Rails"] },
+  { slug:"full-stack-php-developer", title:"Full Stack PHP Developer", company:"Queensboro Media", mode:"Hybrid", level:"Mid", area:"Queens", salary:"$115k–$145k", posted:"2026-11-18", tags:["PHP","JavaScript"] },
+  { slug:"junior-frontend-developer", title:"Junior Frontend Developer", company:"Harlem Learning Lab", mode:"Hybrid", level:"Junior", area:"Manhattan", salary:"$80k–$100k", posted:"2026-11-15", tags:["HTML","CSS","JavaScript"] },
+  { slug:"senior-backend-engineer-platform", title:"Senior Backend Engineer, Platform", company:"Statler Health", mode:"Hybrid", level:"Senior", area:"Manhattan", salary:"$165k–$200k", posted:"2026-11-12", tags:["Go","Postgres","Kafka"] }
+];
+
+const PARTNERS = [
+  { name:"Oncillas", host:"oncillas.com", url:"/co/oncillas" },
+  { name:"Eng.lish", host:"eng.lish.dev", url:"/co/lish" }
+];
+
+/* ---------- Jobs: render, filter, expire ---------- */
+const LISTING_DAYS = 30;
+const DAY = 864e5;
+const daysAgo = iso => Math.max(0, Math.floor((Date.now() - new Date(iso + "T00:00:00")) / DAY));
+const ago = d => d === 0 ? "Today" : d === 1 ? "1d ago" : d + "d ago";
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+function jobRow(j) {
+  const a = el("a", "job"); a.href = "/jobs/" + j.slug;
+  a.setAttribute("aria-label", `${j.title} at ${j.company}, ${j.mode}, ${j.area}`);
+  const main = el("div");
+  main.append(el("div", "job-title", j.title), el("div", "job-meta", `${j.company} · ${j.area}`));
+  const tags = el("div", "tags"); j.tags.forEach(t => tags.append(el("span", "tag", t))); main.append(tags);
+  const side = el("div", "job-side");
+  side.append(el("span", "job-salary", j.salary), el("span", "", j.mode), el("span", "", ago(daysAgo(j.posted))));
+  a.append(main, side);
+  const li = el("li"); li.append(a); return li;
+}
+
+const list = document.getElementById("job-list");
+const count = document.getElementById("jobs-count");
+const live = JOBS.filter(j => daysAgo(j.posted) <= LISTING_DAYS).sort((a, b) => b.posted.localeCompare(a.posted));
+
+function renderJobs() {
+  const q = document.getElementById("f-q").value.trim().toLowerCase();
+  const mode = document.getElementById("f-mode").value;
+  const level = document.getElementById("f-level").value;
+  const rows = live.filter(j =>
+    (!mode || j.mode === mode) && (!level || j.level === level) &&
+    (!q || [j.title, j.company, ...j.tags].join(" ").toLowerCase().includes(q)));
+  list.replaceChildren(...rows.map(jobRow));
+  if (!rows.length) { const li = el("li", "empty", "No roles match. Clear a filter or check back next week."); list.append(li); }
+  count.textContent = `${rows.length} onsite and hybrid ${rows.length === 1 ? "role" : "roles"}, updated weekly.`;
+}
+["f-q", "f-mode", "f-level"].forEach(id => document.getElementById(id).addEventListener("input", renderJobs));
+renderJobs();
+
+/* Reuse this on each /jobs/<slug> page: <script type="application/ld+json"> for Google for Jobs */
+function jobPostingLD(j, applyUrl, description) {
+  const [min, max] = j.salary.replace(/[$,k]/g, "").split("–").map(n => Number(n) * 1000);
+  const valid = new Date(new Date(j.posted).getTime() + LISTING_DAYS * DAY).toISOString().slice(0, 10);
+  return {
+    "@context": "https://schema.org", "@type": "JobPosting",
+    title: j.title, description, datePosted: j.posted, validThrough: valid,
+    employmentType: "FULL_TIME", directApply: false,
+    hiringOrganization: { "@type": "Organization", name: j.company },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
+    baseSalary: { "@type": "MonetaryAmount", currency: "USD", value: { "@type": "QuantitativeValue", minValue: min, maxValue: max, unitText: "YEAR" } },
+    url: applyUrl
+  };
+}
+
+/* ---------- Partners ---------- */
+const grid = document.getElementById("partner-grid");
+PARTNERS.forEach(p => {
+  const a = el("a", "card"); a.href = p.url; a.style.textDecoration = "none";
+  a.append(el("h3", "", p.name), el("span", "", p.host)); grid.append(a);
+});
+const invite = el("a", "card"); invite.href = "#contact"; invite.style.textDecoration = "none";
+invite.append(el("h3", "", "Become a founding partner"), el("span", "", "Invite-only")); grid.append(invite);
+
+/* ---------- Post a job link ---------- */
+if (!CONFIG.stripeLink.includes("YOUR_")) document.getElementById("post-cta").href = CONFIG.stripeLink;
+
+/* ---------- Forms (newsletter + contact share one handler) ---------- */
+document.querySelectorAll(".js-form").forEach(form => {
+  const status = form.querySelector(".status");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = form.querySelector("button[type=submit]");
+    if (CONFIG.web3formsKey.includes("YOUR_")) {
+      status.textContent = "Form is not connected yet. Email hello@newyork.dev instead.";
+      status.dataset.state = "error"; return;
+    }
+    btn.disabled = true; status.textContent = "Sending…"; status.dataset.state = "";
+    try {
+      const body = { ...Object.fromEntries(new FormData(form)), access_key: CONFIG.web3formsKey, subject: form.dataset.subject };
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body)
+      });
+      const out = await res.json();
+      if (!out.success) throw new Error(out.message);
+      status.textContent = "Thanks, you're on the list."; status.dataset.state = "ok"; form.reset();
+    } catch {
+      status.textContent = "Something went wrong. Email hello@newyork.dev instead."; status.dataset.state = "error";
+    } finally { btn.disabled = false; }
+  });
+});
+</script>
+</body>
+</html>

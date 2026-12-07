@@ -1,3 +1,495 @@
-xyz
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>newyork.dev - new york, now compiling.</title>
+<meta name="description" content="newyork.dev — the founding directory and job board for new york's dev scene.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="newyork.dev — new york, now compiling.">
+<meta property="og:description" content="The founding directory and job board for new york's dev scene.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://newyork.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="newyork.dev — new york, now compiling.">
+<meta name="twitter:description" content="The founding directory and job board for new york's dev scene.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='black'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial'%3E.%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="css/baygridcss.css?v1.76">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="alternate" type="application/rss+xml" title="newyork.dev YouTube Feed" href="https://www.youtube.com/feeds/videos.xml?channel_id=UCYv7BlxxSo3iG_S2gVQiK4w" />
+<style>
+  .sub {
+    font-size: 12px;
+    padding: 4px 6px;
+    background: #121212;
+    border-radius: 5px;
+    color: #aaa;
+    transition: 345ms;
+    border: 1px #232323 solid;
+  }
+  .sub:hover {
+    color: #ddd;
+    background: #434343;
+  }
+  .aboutme:hover {
+    color: #ccff33;
+  }
+  .menu-link:nth-child(1) { --accent: #ff5c5c; }
+  .menu-link:nth-child(2) { --accent: #ffb84d; }
+  .menu-link:nth-child(3) { --accent: #6ee7b7; }
+  .menu-link:nth-child(4) { --accent: #60a5fa; }
+  .menu-link:nth-child(5) { --accent: #c084fc; }
+  .menu-link:nth-child(6) { --accent: #ccff33; }
+  .menu-link:nth-child(7) { --accent: #d070ff; }
+  .menu-link:nth-child(8) { --accent: #3232ff; }
+  .badge:hover { background: #333; }
+  .website:hover { color: #ddd; }
 
-unpaid for ugin + 2 / on cm
+  .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header-links {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .bobby {
+    font-size: 9px;
+    padding: -8px 0px;
+  }
+
+  /* Meet Rob compact trust strip */
+  .meet-rob {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    background: #0d0d0d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .meet-rob-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    object-fit: cover;
+    border: 1px solid #3a3a3a;
+    flex-shrink: 0;
+  }
+  .meet-rob-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f3f4f6;
+  }
+  .meet-rob-bio {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+  .meet-rob-links {
+    margin-top: 4px;
+    font-size: 11px;
+    display: flex;
+    gap: 10px;
+  }
+  .meet-rob-links a {
+    color: #d1d5db;
+    text-decoration: underline;
+  }
+  .meet-rob-links a:hover {
+    color: #ccff33;
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+<div class="main-column">
+
+<header class="main-header">
+  <a href="/" class="brand" aria-label="newyork.dev home">newyork.dev <br/> <span class="tagline bobby">a Bobby Fantini / Oncillas project</span></a>
+  <div class="header-links">
+    <a href="#contact" aria-label="newyork.dev sub"><span class="sub">sub</span></a>
+    <a href="#jobs" aria-label="newyork.dev post job"><span class="sub">Post Job</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" aria-labelledby="page-title">
+    <div class="hero-title-row">
+      <h1 id="page-title">New York</h1>
+      <button type="button" class="play-button" data-video-provider="youtube" data-video-id="dQw4w9WgXcQ"
+              aria-haspopup="dialog" aria-controls="video-modal" aria-label="Play intro video">
+        <span class="play-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <p class="tagline">now compiling...</p>
+
+    <p class="tagline">
+      Discover <a href="../co/company1">&lt;/devs&gt;</a>, <a href="../co/company1">companies</a>, <a href="../events/company1">events</a>. Browse on-site / hybrid <a href="../jobs" class="hot">jobs</a>.
+    </p>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-4 font-sans text-gray-200" id="partners" aria-labelledby="companies-title">
+    <div class="tier-heading tier-heading--first"></div>
+
+    <div class="grid">
+      <a href="#contact" class="grid-item" aria-label="Become a Founding Partner">
+        <div class="grid-top"><span class="bg-red-500"><h3 id="companies-title">Become a Founding Partner</h3></span></div>
+        <div><div class="grid-name grid-sub"><span class="tier-note">Invite-only.</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="/co/oncillas" class="grid-item" aria-label="Visit Oncillas">
+        <div class="grid-top"><span class="badge badge--founding"><b>ONCILLAS</b></span></div>
+        <div><div class="grid-name grid-sub"><span class="website">oncillas.com</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="/co/lish" class="grid-item" aria-label="Visit Eng.lish">
+        <div class="grid-top"><span class="badge badge--founding"><b>ENG.LISH</b></span></div>
+        <div><div class="grid-name grid-sub"><span>eng.lish.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="/co/company1" class="grid-item" aria-label="Visit Company 1">
+        <div class="grid-top"><span class="badge badge--founding">Company 1</span></div>
+        <div><div class="grid-name grid-sub"><span>newyork.dev/co/company1</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="https://example.com" class="grid-item" aria-label="Visit The Bay">
+        <div class="grid-top"><span class="badge badge--founding">The Bay</span></div>
+        <div><div class="grid-name grid-sub"><span>thebay.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="https://notnewyork.com" class="grid-item" aria-label="Visit NOTnewyork">
+        <div class="grid-top"><span class="badge badge--founding">NOTnewyork</span></div>
+        <div><div class="grid-name grid-sub"><span>notnewyork.com</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+
+      <a href="https://example.com" class="grid-item" aria-label="Available partner spot">
+        <div class="grid-top"><span class="badge badge--founding">Available</span></div>
+        <div><div class="grid-name grid-sub"><span>newyork.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Available partner spot">
+        <div class="grid-top"><span class="badge badge--founding">Available</span></div>
+        <div><div class="grid-name grid-sub"><span>newyork.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Available partner spot">
+        <div class="grid-top"><span class="badge badge--founding">Available</span></div>
+        <div><div class="grid-name grid-sub"><span>newyork.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Available partner spot">
+        <div class="grid-top"><span class="badge badge--founding">Available</span></div>
+        <div><div class="grid-name grid-sub"><span>newyork.dev</span><span class="grid-arrow" aria-hidden="true">↗</span></div></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section class="max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-800">
+    <div class="mb-8 px-2">
+      <h2 class="text-3xl font-extrabold text-gray-400 tracking-tight">NewYork Directory</h2>
+      <p class="mt-2 text-sm text-gray-600">Resources for developers, courses, meetups, and engineering jobs in New York City.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
+      <div class="border border-gray-800 p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:border-gray-200 hover:bg-[#111]">
+        <h3 class="text-lg font-bold text-gray-400 mb-3 flex items-center gap-2"><span>🎓</span> NYC Bootcamps</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://www.flatironschool.com/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Flatiron School</a>
+            <span class="block text-xs text-gray-500">Full-stack web development &amp; data science</span>
+          </li>
+          <li>
+            <a href="https://www.codesmith.io/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Codesmith NYC</a>
+            <span class="block text-xs text-gray-500">Advanced software engineering immersive</span>
+          </li>
+          <li>
+            <a href="https://www.fullstackacademy.com/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Fullstack Academy</a>
+            <span class="block text-xs text-gray-500">JavaScript full-stack bootcamp &amp; cybersecurity</span>
+          </li>
+          <li>
+            <a href="https://www.appacademy.io/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">App Academy</a>
+            <span class="block text-xs text-gray-500">Rigorous software developer training</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="border border-gray-600 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:border-gray-200">
+        <h3 class="text-lg font-bold text-gray-400 mb-3 flex items-center gap-2"><span>📍</span> Events &amp; Meetups</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://lu.ma/nyc" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Luma NYC Tech Events</a>
+            <span class="block text-xs text-gray-500">Popular platform for startup &amp; builder meetups</span>
+          </li>
+          <li>
+            <a href="https://www.nytech.org/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">NY Tech Alliance (NYTM)</a>
+            <span class="block text-xs text-gray-500">Monthly developer showcases &amp; community events</span>
+          </li>
+          <li>
+            <a href="https://www.eventbrite.com/d/ny--new-york/tech-meetup/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Eventbrite NYC Tech</a>
+            <span class="block text-xs text-gray-500">Local hackathons, mixers, and panels</span>
+          </li>
+          <li>
+            <a href="https://www.meetup.com/find/us--ny--new-york/technology/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Meetup.com NYC Technology</a>
+            <span class="block text-xs text-gray-500">Language-specific user groups (React, Python, Go)</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="border border-gray-600 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:border-gray-200">
+        <h3 class="text-lg font-bold text-gray-400 mb-3 flex items-center gap-2"><span>💻</span> Self-Study &amp; Practice</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">freeCodeCamp</a>
+            <span class="block text-xs text-gray-500">Free, full-stack curriculum &amp; certifications</span>
+          </li>
+          <li>
+            <a href="https://leetcode.com/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">LeetCode</a>
+            <span class="block text-xs text-gray-500">Data structures &amp; tech interview preparation</span>
+          </li>
+          <li>
+            <a href="https://www.theodinproject.com/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">The Odin Project</a>
+            <span class="block text-xs text-gray-500">Open-source full-stack web development</span>
+          </li>
+          <li>
+            <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Harvard CS50x</a>
+            <span class="block text-xs text-gray-500">Free introductory computer science course</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="border border-gray-600 rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:border-gray-200 hover:bg-[#121212]">
+        <h3 class="text-lg font-bold text-gray-400 mb-3 flex items-center gap-2"><span>🌐</span> Online Dev Communities</h3>
+        <ul class="space-y-2 text-sm">
+          <li>
+            <a href="https://dev.to/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">DEV Community</a>
+            <span class="block text-xs text-gray-500">Articles, tutorials, and developer discussions</span>
+          </li>
+          <li>
+            <a href="https://github.com/trending" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">GitHub Trending</a>
+            <span class="block text-xs text-gray-500">Discover top open-source projects &amp; tools</span>
+          </li>
+          <li>
+            <a href="https://discord.com/invite/developer" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Tech Discord Servers</a>
+            <span class="block text-xs text-gray-500">Real-time developer chat &amp; study groups</span>
+          </li>
+          <li>
+            <a href="https://stackoverflow.com/" target="_blank" rel="noopener" class="text-teal-600 hover:text-teal-400 hover:underline font-medium transition-colors">Stack Overflow</a>
+            <span class="block text-xs text-gray-500">Technical Q&amp;A community for software engineers</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOBS -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="jobs" aria-labelledby="jobs-title">
+    <div class="section-heading">
+      <h2 id="jobs-title">Json-jobs List</h2>
+      <p>Onsite and hybrid roles. No remote-only listings.</p>
+    </div>
+
+    <div class="jobs-list">
+      <a href="../jobs/senior-php-laravel-engineer" class="job-row" aria-label="Senior Laravel Engineer at Rainier Software, hybrid">
+        <span class="job-title px-4">Senior Laravel Engineer</span>
+        <span class="job-company">Rainier Software</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/frontend-engineer-design-systems" class="job-row" aria-label="Frontend Engineer, Design Systems at Hudson Pay, onsite">
+        <span class="job-title px-4">Frontend Engineer, Design Systems</span>
+        <span class="job-company">Hudson Pay</span>
+        <span class="job-mode">Onsite <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/staff-devops-engineer" class="job-row" aria-label="Staff DevOps Engineer at Brooklyn Freight Co, hybrid">
+        <span class="job-title px-4">Staff DevOps Engineer</span>
+        <span class="job-company">Brooklyn Freight Co</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/python-backend-developer" class="job-row" aria-label="Python Backend Developer at Lenox Analytics, hybrid">
+        <span class="job-title px-4">Python Backend Developer</span>
+        <span class="job-company">Lenox Analytics</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/rust-systems-engineer" class="job-row" aria-label="Rust Systems Engineer at Ironbridge Trading, hybrid">
+        <span class="job-title px-4">Rust Systems Engineer</span>
+        <span class="job-company">Ironbridge Trading</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/ruby-on-rails-developer" class="job-row" aria-label="Ruby on Rails Developer at Greenpoint Goods, hybrid">
+        <span class="job-title px-4">Ruby on Rails Developer</span>
+        <span class="job-company">Greenpoint Goods</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/full-stack-php-developer" class="job-row" aria-label="Full Stack PHP Developer at Queensboro Media, hybrid">
+        <span class="job-title px-4">Full Stack PHP Developer</span>
+        <span class="job-company">Queensboro Media</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/junior-frontend-developer" class="job-row" aria-label="Junior Frontend Developer at Harlem Learning Lab, hybrid">
+        <span class="job-title px-4">Junior Frontend Developer</span>
+        <span class="job-company">Harlem Learning Lab</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+      <a href="jobs/senior-backend-engineer-platform" class="job-row" aria-label="Senior Backend Engineer, Platform at Statler Health, hybrid">
+        <span class="job-title px-4">Senior Backend Engineer, Platform</span>
+        <span class="job-company">Statler Health</span>
+        <span class="job-mode">Hybrid <span class="job-arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- POST A JOB -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="post-job" aria-labelledby="post-job-title">
+    <div class="tier-heading tier-heading--first">
+      <h3 id="post-job-title">Post a Job</h3>
+      <span class="tier-note">30-day listing.</span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-label">Hiring in New York Metro / Tristate</div>
+        <div class="pricing-amount">$99</div> USD per listing
+        <div class="pricing-sub">· charged at checkout</div>
+        <a href="https://buy.stripe.com/YOUR_METRO_PAYMENT_LINK" class="pricing-cta">Post a job</a>
+      </div>
+      <div class="pricing-card">
+        <p class="contact-note">After payment, reply to your Stripe receipt with the role, description and apply link - we'll add it to the board.</p>
+      </div>
+    </div>
+    <p class="contact-note">Direct NYC hybrid &amp; on-site roles reviewed manually.</p>
+  </section>
+
+  <!-- DEVS -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="devs" aria-labelledby="devs-title">
+    <div class="section-heading">
+      <h2 id="devs-title">Devs</h2>
+      <p>Developers who signed on early, latest devs.</p>
+    </div>
+
+    <div class="grid">
+      <a href="https://newyork.dev/devs/bobby" class="grid-item" aria-label="Visit profile for bobby">
+        <div class="grid-top"><span class="founder-id">Founder #001</span></div>
+        <div><div class="grid-name"><span>bobby</span><span class="grid-arrow" aria-hidden="true">↗</span></div><div class="grid-sub">Backend · open</div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Visit profile for arjun-k">
+        <div class="grid-top"><span class="founder-id">Founder #001</span></div>
+        <div><div class="grid-name"><span>arjun-k</span><span class="grid-arrow" aria-hidden="true">↗</span></div><div class="grid-sub">Backend · open to hybrid</div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Visit profile for devrao">
+        <div class="grid-top"><span class="founder-id">Founder #002</span></div>
+        <div><div class="grid-name"><span>devrao</span><span class="grid-arrow" aria-hidden="true">↗</span></div><div class="grid-sub">Infra · not looking</div></div>
+      </a>
+      <a href="https://example.com" class="grid-item" aria-label="Visit profile for your-name">
+        <div class="grid-top"><span class="founder-id">Founder #003</span></div>
+        <div><div class="grid-name"><span>your-name</span><span class="grid-arrow" aria-hidden="true">↗</span></div><div class="grid-sub">Backend · open to hybrid</div></div>
+      </a>
+      <a href="https://newyork.dev/devs" class="grid-item" aria-label="See all devs">
+        <div class="grid-top"><span class="founder-id">Founder #000</span></div>
+        <div><div class="grid-name"><span>see all</span><span class="grid-arrow" aria-hidden="true">↗</span></div><div class="grid-sub">web site</div></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT + MEET ROB -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="about" aria-labelledby="about-title">
+    <div class="section-heading"><h2 id="about-title">About</h2></div>
+    <p class="about-text">newyork.dev is a directory of the companies and developers building here right now, plus a job board for local onsite and hybrid roles.</p>
+    <p class="about-text">Founding Partner is a one-time thank-you to the 8-12 companies who backed the launch - invite-only, permanent. Everyone else joins as a Partner (annual sponsorship) or a Founding Dev (free, capped at 500, first come first served).</p>
+
+    <div class="meet-rob" aria-label="Meet Rob">
+      <img
+        src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTGSb-3sdMihhYSWY0_w7jzIXTLQtn5d3QwiXcGywVLvMe7KE_mxoUbfcQzZiWWg-I_nHZB1PiXktC2CqU"
+        alt="Rob wearing a winter knit beanie hat in a circular frame"
+        class="meet-rob-avatar"
+      >
+      <div>
+        <div class="meet-rob-title">Meet Rob</div>
+        <p class="meet-rob-bio">Builder behind newyork.dev and Oncillas. Putting together a clean, low-bloat board for NYC engineers and local teams—no recruiter spam.</p>
+        <div class="meet-rob-links">
+          <a href="/aboutme">about me</a>
+          <a href="#contact">say hi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="contact" aria-labelledby="contact-title">
+    <div class="section-heading">
+      <h2 id="contact-title">Contact</h2>
+      <p>Join as a Partner or a Founding Dev. We'll email you a Stripe link to confirm.</p>
+    </div>
+
+    <form id="claim-form" class="claim-form">
+      <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+      <input type="hidden" name="subject" value="newyork.dev - sponsorship / founding dev request">
+      <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="claim-row">
+        <label class="claim-field"><span>I want to</span>
+          <select name="type" required>
+            <option value="partner">Join as a Partner (2026-27)</option>
+            <option value="dev">Claim a Founding Dev spot</option>
+          </select>
+        </label>
+        <label class="claim-field"><span>Name / company</span>
+          <input type="text" name="name" required placeholder="e.g. company, or j_k">
+        </label>
+      </div>
+
+      <div class="claim-row">
+        <label class="claim-field"><span>Role / industry</span>
+          <input type="text" name="role_or_industry" placeholder="e.g. Backend, or Fintech">
+        </label>
+        <label class="claim-field"><span>Email</span>
+          <input type="email" name="email" required placeholder="you@example.com">
+        </label>
+      </div>
+
+      <label class="claim-field claim-field--full"><span>Anything else</span>
+        <textarea name="message" rows="3" placeholder="Open to onsite/hybrid, hiring for X, etc."></textarea>
+      </label>
+
+      <button type="submit" class="claim-submit">Request a founding number</button>
+      <p class="claim-status" id="claim-status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="contact-note">Want Founding Partner status? That tier's invite-only - email <a href="mailto:hello@newyork.dev" style="color:inherit;text-decoration:underline;">hello@newyork.dev</a> directly.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>newyork.dev</span>
+  <span class="route"><a href="#">Bengaluru</a> to <a href="https://gridbay.example.com">The Bay</a> in a <a href="/">New York</a> minute.</span>
+  <span>EST. 2026</span>
+</footer>
+</div>
+
+<aside class="menu-column" aria-label="Site navigation">
+  <button class="rail-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Expand menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+  <div class="menu-heading">NEW YORK Menu</div>
+  <nav class="menu-grid" id="site-nav">
+    <a href="#partners" class="menu-link" aria-label="Founding Partner" title="Founding Partner"><span class="menu-number">01</span><i class="menu-icon fa-solid fa-star" aria-hidden="true"></i><span class="menu-name">Founding Partner</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#jobs" class="menu-link" aria-label="Jobs" title="Jobs"><span class="menu-number">02</span><i class="menu-icon fa-solid fa-briefcase" aria-hidden="true"></i><span class="menu-name">Jobs</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#post-job" class="menu-link" aria-label="Post a Job" title="Post a Job"><span class="menu-number">03</span><i class="menu-icon fa-solid fa-square-plus" aria-hidden="true"></i><span class="menu-name">Post a Job</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#companies" class="menu-link" aria-label="Companies" title="Companies"><span class="menu-number">04</span><i class="menu-icon fa-solid fa-building" aria-hidden="true"></i><span class="menu-name">Companies</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#devs" class="menu-link" aria-label="Devs" title="Devs"><span class="menu-number">05</span><i class="menu-icon fa-solid fa-code" aria-hidden="true"></i><span class="menu-name">Devs</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#about" class="menu-link" aria-label="About" title="About"><span class="menu-number">06</span><i class="menu-icon fa-solid fa-circle-info" aria-hidden="true"></i><span class="menu-name">About</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+    <a href="#contact" class="menu-link" aria-label="Contact" title="Contact"><span class="menu-number">07</span><i class="menu-icon fa-solid fa-envelope" aria-hidden="true"></i><span class="menu-name">Contact</span><span class="menu-arrow" aria-hidden="true">↗</span></a>
+  </nav>
+</aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRACOW.DEV | English for Developers in Kraków</title>
+    <meta name="description" content="Technical and executive English coaching for developers in Kraków. Dev to dev. Interviews, standups, demos, negotiations.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='12' y='80' font-family='Arial' font-weight='bold' font-size='56' fill='white'>CR</text><circle cx='82' cy='75' r='8' fill='%23fbbf24'/></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;800&family=Space+Grotesk:wght@300;700&display=swap');
+        :root { --amber-glow: #fbbf24; --bg-deep: #020617; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-deep); color: #fff; scroll-behavior: smooth; }
+        .h1-font { font-family: 'Space Grotesk', sans-serif; }
+        .glass { background: rgba(255,255,255,0.02); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .amber-gradient { background: radial-gradient(circle at center, rgba(251,191,36,0.15) 0%, transparent 70%); }
+        .text-glow { text-shadow: 0 0 20px rgba(251,191,36,0.3); }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        #promo-bar { height: 36px; }
+        nav#main-nav { top: 36px; }
+        @media (prefers-reduced-motion: reduce) { .float-anim { animation: none; } }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- PROMO BAR -->
+    <div id="promo-bar" class="fixed w-full z-[60] bg-[#fbbf24] text-black flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full flex items-center justify-center gap-2 text-center">
+            <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.15em] leading-none">English for devs in Kraków, from a dev</span>
+            <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener" class="text-[10px] md:text-[11px] font-black underline underline-offset-2 shrink-0">angielski.dev/cracowdev</a>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="main-nav" class="fixed w-full z-50 px-6 py-4 transition-all">
+        <div id="nav-pill" class="max-w-7xl mx-auto glass rounded-full px-8 py-3 flex justify-between items-center transition-all">
+            <div class="text-xl font-black tracking-tighter">CRACOW<span class="text-[#fbbf24]">.DEV</span></div>
+            <div class="hidden md:flex gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 items-center">
+                <a href="#why" class="hover:text-white transition-colors">Why</a>
+                <a href="#coaching" class="hover:text-white transition-colors">What we cover</a>
+                <a href="#polish" class="hover:text-white transition-colors">Learn Polish</a>
+                <a href="#coach" class="hover:text-white transition-colors">Your coach</a>
+                <a href="https://angielski.dev/cracowdev" rel="noopener" class="text-[#fbbf24] hover:text-white transition-colors">Kraków rate</a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-white" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden absolute top-24 left-6 right-6 glass rounded-2xl flex-col p-8 gap-6 text-center md:hidden">
+            <a href="#why" class="text-lg font-bold">Why</a>
+            <a href="#coaching" class="text-lg font-bold">What we cover</a>
+            <a href="#polish" class="text-lg font-bold">Learn Polish</a>
+            <a href="#coach" class="text-lg font-bold">Your coach</a>
+            <a href="https://angielski.dev/cracowdev" rel="noopener" class="text-lg font-bold text-[#fbbf24]">Kraków rate</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="relative min-h-screen flex items-center justify-center pt-36 pb-20 px-6 amber-gradient">
+        <div class="max-w-5xl text-center z-10">
+            <div class="inline-block px-4 py-1 border border-[#fbbf24]/30 rounded-full text-[#fbbf24] text-[10px] font-bold uppercase tracking-[0.3em] mb-8 float-anim">
+                English spelling. Kraków tech hub. Dev to dev.
+            </div>
+            <h1 class="h1-font text-5xl md:text-8xl font-bold tracking-tighter leading-tight mb-8">
+                YOUR CODE SHIPS.<br><span class="text-glow">YOUR ENGLISH</span> SHOULD TOO.
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12">
+                Technical and executive English coaching for Kraków engineers who run standups, defend architecture, interview, present, and negotiate in a second language.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="https://angielski.dev/cracowdev" rel="noopener" class="bg-white text-black px-10 py-5 font-black uppercase tracking-widest hover:bg-[#fbbf24] transition-all">Claim the Kraków rate</a>
+                <a href="#coaching" class="glass px-10 py-5 font-black uppercase tracking-widest hover:bg-white/10 transition-all">See what we cover</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass p-12 hover:border-[#fbbf24]/50 transition-all group">
+                <h3 class="text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Dev to dev</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Your coach is an indie developer. Examples come from pull requests, postmortems, and architecture reviews—not a generic textbook.</p>
+            </div>
+            <div class="glass p-12 hover:border-[#fbbf24]/50 transition-all group">
+                <h3 class="text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Executive speed</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Sound clear, concise, and decisive with senior stakeholders, product leads, international clients, and hiring panels.</p>
+            </div>
+            <div class="glass p-12 hover:border-[#fbbf24]/50 transition-all group">
+                <h3 class="text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Kraków rate</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">Dedicated pricing for software engineers based in Kraków. Built for local product teams, R&amp;D centers, and independent devs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE COVER -->
+    <section id="coaching" class="py-24 px-6 bg-white/5">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="h1-font text-4xl md:text-5xl font-bold mb-16 tracking-tighter">What we work on, <span class="text-[#fbbf24]">in your real job.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Interviews &amp; offers</span><span class="text-slate-400 text-sm">Behavioral questions, system design walkthroughs, and comp/offer conversations.</span></div>
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Standups &amp; design reviews</span><span class="text-slate-400 text-sm">Disagree constructively, ask sharp questions, and explain trade-offs without rambling.</span></div>
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Presentations &amp; demos</span><span class="text-slate-400 text-sm">Structure a technical talk or live demo, open strong, and field tough Q&amp;A.</span></div>
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Leading &amp; negotiating</span><span class="text-slate-400 text-sm">Give direct feedback, push back on scope creep, and run meetings as a tech lead or manager.</span></div>
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Writing that gets read</span><span class="text-slate-400 text-sm">PR descriptions, RFCs/docs, Slack threads, and emails people grasp on the first pass.</span></div>
+                <div class="glass p-8"><span class="text-2xl font-bold block mb-2">Small talk &amp; global teams</span><span class="text-slate-400 text-sm">Natural conversation for async/distributed teams and international engineering orgs.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARN POLISH -->
+    <section id="polish" class="py-24 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 items-center">
+            <div>
+                <div class="inline-block px-4 py-1 border border-[#fbbf24]/30 rounded-full text-[#fbbf24] text-[10px] font-bold uppercase tracking-[0.3em] mb-8">
+                    New to Kraków? Uczysz się polskiego?
+                </div>
+                <h2 class="h1-font text-4xl md:text-5xl font-bold tracking-tighter leading-[1.05] mb-6">Learn Polish.<br><span class="text-[#fbbf24]">Start with your team.</span></h2>
+                <p class="text-slate-400 text-lg font-light leading-relaxed mb-4">
+                    Working in Kraków as an international engineer? Practical Polish for office banter, Slack channels, lunch chats, and everyday life in the city.
+                </p>
+                <p class="text-slate-400 text-sm mb-10">Focused, developer-relevant phrases instead of tourist clichés.</p>
+                <a href="https://angielski.dev/cracowdev" rel="noopener" class="inline-block bg-[#fbbf24] text-black px-10 py-5 font-black uppercase tracking-widest hover:bg-white transition-all">Ask about Polish lessons</a>
+            </div>
+            <div class="glass p-8 md:p-10">
+                <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 mb-6">Try it: Polish for devs</div>
+                <ul class="space-y-6">
+                    <li><p lang="pl" class="text-xl font-bold">Wdrożyłem poprawkę na produkcję.</p><p class="text-slate-400 text-sm">I deployed the fix to production.</p></li>
+                    <li><p lang="pl" class="text-xl font-bold">Czy możesz to powtórzyć wolniej?</p><p class="text-slate-400 text-sm">Can you repeat that more slowly?</p></li>
+                    <li><p lang="pl" class="text-xl font-bold">Dzień dobry, jestem programistą.</p><p class="text-slate-400 text-sm">Hello, I'm a developer.</p></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- YOUR COACH / CTA -->
+    <section id="coach" class="relative py-28 px-6 border-t border-white/10 overflow-hidden">
+        <div class="max-w-5xl mx-auto text-center md:text-left">
+            <h2 class="h1-font text-4xl md:text-6xl font-bold tracking-tighter leading-[1.05] mb-6">A sharp second pair of eyes for your English.</h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto md:mx-0 mb-4 font-light leading-relaxed">
+                A Canadian MBA, indie developer, and international lecturer coaching engineers in technical and executive English.
+            </p>
+            <p class="text-slate-400 text-sm max-w-2xl mx-auto md:mx-0 mb-10">The Kraków rate applies to developers based in Kraków.</p>
+            <a href="https://angielski.dev/cracowdev" rel="noopener" class="inline-block bg-[#fbbf24] text-black px-10 py-5 font-black uppercase tracking-widest hover:bg-white transition-all">Claim the Kraków rate</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="py-20 px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div>
+                <div class="text-2xl font-black tracking-tighter mb-4">CRACOW<span class="text-[#fbbf24]">.DEV</span></div>
+                <p class="text-slate-400 text-sm">English coaching for Kraków developers.</p>
+            </div>
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest">
+                <a href="https://github.com/rvfpl" class="hover:text-[#fbbf24]">GitHub</a>
+                <a href="https://linkedin.com/in/fantini" class="hover:text-[#fbbf24]">LinkedIn</a>
+                <a href="https://angielski.dev/cracowdev" rel="noopener" class="text-[#fbbf24] hover:text-white">Kraków rate</a>
+            </div>
+            <div class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">© 2026 CRACOW.DEV</div>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const pill = document.getElementById('nav-pill');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+        window.addEventListener('scroll', () => {
+            pill.classList.toggle('py-2', window.scrollY > 50);
+            pill.classList.toggle('py-3', window.scrollY <= 50);
+        });
+    </script>
+</body>
+</html>

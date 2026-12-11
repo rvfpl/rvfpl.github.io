@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRACOW.DEV | English for Developers in Kraków</title>
+    <meta name="description" content="Technical and executive English coaching for developers in Kraków. Dev to dev. PRs, RFCs, system design, standups, interviews, and negotiations.">
+    <!-- Inline SVG favicon with dark ground, CR monogram, and amber dot -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23020617'/><text x='12' y='78' font-family='Arial' font-weight='bold' font-size='56' fill='white'>CR</text><circle cx='82' cy='74' r='8' fill='%23fbbf24'/></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        :root {
+            --amber-glow: #fbbf24;
+            --krakow-deep: #020617;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--krakow-deep);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .h1-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.025);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .amber-gradient {
+            background: radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.14) 0%, rgba(2, 6, 23, 0) 68%);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 24px rgba(251, 191, 36, 0.28);
+        }
+
+        @keyframes floatSubtle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .float-subtle {
+            animation: floatSubtle 6s ease-in-out infinite;
+        }
+
+        #promo-bar {
+            height: 36px;
+        }
+
+        nav#main-nav {
+            top: 36px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-subtle {
+                animation: none;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-[#fbbf24] selection:text-black">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div id="promo-bar" class="fixed top-0 left-0 right-0 w-full z-[60] bg-[#fbbf24] text-black flex items-center border-b border-black/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full flex items-center justify-center gap-2 text-center truncate">
+            <span class="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.14em] leading-none truncate">
+                English for devs in Kraków, from a dev
+            </span>
+            <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="text-[10px] md:text-[11px] font-black underline underline-offset-2 shrink-0 hover:opacity-80">
+                angielski.dev/cracowdev
+            </a>
+        </div>
+    </div>
+
+    <!-- FIXED NAVIGATION BAR -->
+    <nav id="main-nav" class="fixed left-0 right-0 w-full z-50 px-4 sm:px-6 py-4 transition-all duration-300" aria-label="Primary Navigation">
+        <div id="nav-pill" class="max-w-7xl mx-auto glass rounded-full px-6 sm:px-8 py-3 flex justify-between items-center transition-all duration-300">
+            <a href="#" class="text-lg sm:text-xl font-black tracking-tighter text-white focus:outline-none">
+                CRACOW<span class="text-[#fbbf24]">.DEV</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex gap-8 lg:gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 items-center">
+                <a href="#why" class="hover:text-white transition-colors">Why</a>
+                <a href="#coaching" class="hover:text-white transition-colors">What we cover</a>
+                <a href="#polish" class="hover:text-white transition-colors">Learn Polish</a>
+                <a href="#coach" class="hover:text-white transition-colors">Your coach</a>
+                <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="text-[#fbbf24] hover:text-white transition-colors">
+                    Kraków rate
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" type="button" class="md:hidden text-white p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-4 right-4 glass rounded-2xl flex-col p-6 gap-5 text-center md:hidden shadow-2xl">
+            <a href="#why" class="mobile-link text-base font-bold py-1 hover:text-[#fbbf24] transition-colors">Why</a>
+            <a href="#coaching" class="mobile-link text-base font-bold py-1 hover:text-[#fbbf24] transition-colors">What we cover</a>
+            <a href="#polish" class="mobile-link text-base font-bold py-1 hover:text-[#fbbf24] transition-colors">Learn Polish</a>
+            <a href="#coach" class="mobile-link text-base font-bold py-1 hover:text-[#fbbf24] transition-colors">Your coach</a>
+            <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="mobile-link text-base font-bold py-1 text-[#fbbf24]">
+                Kraków rate
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center pt-36 pb-20 px-4 sm:px-6 amber-gradient">
+        <!-- Subtle architectural grid overlay -->
+        <div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 56px 56px;"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-block px-4 py-1.5 border border-[#fbbf24]/30 bg-[#fbbf24]/5 rounded-full text-[#fbbf24] text-[10px] font-bold uppercase tracking-[0.25em] mb-8 float-subtle">
+                Cracow = English spelling · Kraków = where we ship
+            </div>
+
+            <h1 class="h1-font text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter leading-[1.04] mb-8">
+                YOUR CODE SHIPS.<br>
+                <span class="text-glow text-white">YOUR ENGLISH</span> <span class="text-[#fbbf24]">SHOULD TOO.</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12">
+                Technical and executive English coaching for Kraków software engineers—from Zabłocie and Kazimierz offices to R&amp;D hubs across the city. Built for standups, RFCs, system design debates, live demos, interviews, and comp negotiations.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 sm:gap-6">
+                <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="bg-[#fbbf24] text-black px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-widest hover:bg-white transition-all shadow-lg shadow-[#fbbf24]/10">
+                    Claim the Kraków rate
+                </a>
+                <a href="#coaching" class="glass px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-widest text-white hover:bg-white/10 transition-all">
+                    See what we cover
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CRACOW.DEV SECTION -->
+    <section id="why" class="py-24 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-14">
+                <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#fbbf24] block mb-3">Why this exists</span>
+                <h2 class="h1-font text-3xl sm:text-5xl font-bold tracking-tighter">
+                    No ESL fluff. <span class="text-slate-400">Real engineering context.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <article class="glass rounded-2xl p-8 sm:p-10 hover:border-[#fbbf24]/50 transition-all group">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-[#fbbf24] mb-4">01 / Dev to dev</div>
+                    <h3 class="text-2xl sm:text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Built by an indie dev</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Sessions draw from pull requests, incident postmortems, architecture trade-offs, and technical specs—not fill-in-the-blank grammar worksheets or generic corporate clichés.
+                    </p>
+                </article>
+
+                <article class="glass rounded-2xl p-8 sm:p-10 hover:border-[#fbbf24]/50 transition-all group">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-[#fbbf24] mb-4">02 / High signal</div>
+                    <h3 class="text-2xl sm:text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Executive clarity</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        State constraints upfront, push back on unrealistic scope without friction, and land crisp points with staff engineers, product managers, foreign clients, and hiring panels.
+                    </p>
+                </article>
+
+                <article class="glass rounded-2xl p-8 sm:p-10 hover:border-[#fbbf24]/50 transition-all group">
+                    <div class="text-[10px] font-mono uppercase tracking-widest text-[#fbbf24] mb-4">03 / Local hub</div>
+                    <h3 class="text-2xl sm:text-3xl font-black mb-4 group-hover:text-[#fbbf24] transition-colors">Kraków rate</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Dedicated local pricing for engineers based in Kraków. Tailored to the pace of Kraków's product teams, engineering centers, and independent builders.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT WE COVER SECTION -->
+    <section id="coaching" class="py-24 px-4 sm:px-6 bg-white/[0.025] border-t border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="h1-font text-3xl sm:text-4xl md:text-5xl font-bold mb-14 tracking-tighter">
+                What we work on, <span class="text-[#fbbf24]">in your real job.</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">Interviews, system design &amp; offers</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Walk through architecture choices clearly, handle behavioral loops without hedging, and negotiate compensation or contract terms with poise.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">Standups, RFCs &amp; design reviews</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Raise blockers early, disagree on technical approaches constructively, ask sharp clarifying questions, and defend trade-offs concisely.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">Live demos &amp; tech talks</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Structure sprint demos, internal guild talks, or conference sessions so audiences follow the problem, architecture, and payoff—and handle unscripted Q&amp;A.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">Tech lead &amp; stakeholder alignment</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Give direct code and career feedback, push back on shifting deadlines or scope creep, and keep cross-functional meetings moving.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">PRs, ADRs &amp; async writing</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Write pull request descriptions, runbooks, architecture decision records, and Slack updates that busy engineers read and act on the first time.
+                    </p>
+                </div>
+
+                <div class="glass rounded-2xl p-6 sm:p-8 hover:border-white/25 transition-all">
+                    <h3 class="text-xl sm:text-2xl font-bold mb-2 text-white">Distributed &amp; cross-border teams</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Build natural rapport across time zones with international teammates, product owners, and clients without sounding stiff or overly scripted.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEARN POLISH FOR INTERNATIONAL DEVS IN KRAKÓW -->
+    <section id="polish" class="py-24 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+                <div class="inline-block px-4 py-1.5 border border-[#fbbf24]/30 bg-[#fbbf24]/5 rounded-full text-[#fbbf24] text-[10px] font-bold uppercase tracking-[0.25em] mb-6">
+                    Relocated to Kraków? Uczysz się polskiego?
+                </div>
+
+                <h2 class="h1-font text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter leading-[1.08] mb-6">
+                    Learn Polish.<br>
+                    <span class="text-[#fbbf24]">Start with your team.</span>
+                </h2>
+
+                <p class="text-slate-300 text-base sm:text-lg font-light leading-relaxed mb-4">
+                    Coding in Kraków while figuring out the language? Focus on practical Polish for office kitchens, Slack banter, lunch with colleagues, and everyday life around town.
+                </p>
+
+                <p class="text-slate-400 text-sm leading-relaxed mb-10">
+                    Practical, developer-minded sessions instead of memorizing textbook dialogues you will never use.
+                </p>
+
+                <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#fbbf24] text-black px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-widest hover:bg-white transition-all">
+                    Ask about Polish lessons
+                </a>
+            </div>
+
+            <div class="glass rounded-2xl p-6 sm:p-10">
+                <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#fbbf24] mb-6">
+                    Sample phrases: Polish for devs
+                </div>
+                <ul class="space-y-6">
+                    <li class="border-b border-white/10 pb-5">
+                        <p lang="pl" class="text-lg sm:text-xl font-bold text-white mb-1">Wdrożyłem poprawkę na produkcję.</p>
+                        <p class="text-slate-400 text-sm">I deployed the fix to production.</p>
+                    </li>
+                    <li class="border-b border-white/10 pb-5">
+                        <p lang="pl" class="text-lg sm:text-xl font-bold text-white mb-1">Czy możesz to powtórzyć wolniej?</p>
+                        <p class="text-slate-400 text-sm">Can you repeat that more slowly?</p>
+                    </li>
+                    <li>
+                        <p lang="pl" class="text-lg sm:text-xl font-bold text-white mb-1">Dzień dobry, jestem programistą w Krakowie.</p>
+                        <p class="text-slate-400 text-sm">Hello, I'm a developer in Kraków.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- YOUR COACH SECTION -->
+    <section id="coach" class="relative py-24 sm:py-28 px-4 sm:px-6 border-t border-white/10 overflow-hidden">
+        <div class="max-w-5xl mx-auto glass rounded-3xl p-8 sm:p-12 md:p-14">
+            <div class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#fbbf24] mb-4">
+                Your coach
+            </div>
+            <h2 class="h1-font text-3xl sm:text-4xl md:text-6xl font-bold tracking-tighter leading-[1.06] mb-6">
+                A sharp second pair of eyes for your technical English.
+            </h2>
+            <p class="text-slate-300 text-base sm:text-lg max-w-3xl mb-4 font-light leading-relaxed">
+                A Canadian MBA, indie developer, and international lecturer coaching Kraków engineers in technical and executive English.
+            </p>
+            <p class="text-slate-400 text-sm max-w-3xl mb-10 leading-relaxed">
+                The Kraków rate is available for software developers based in Kraków.
+            </p>
+            <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#fbbf24] text-black px-8 sm:px-10 py-4 sm:py-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-widest hover:bg-white transition-all">
+                Claim the Kraków rate
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-white/10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div>
+                <div class="text-2xl font-black tracking-tighter mb-2">
+                    CRACOW<span class="text-[#fbbf24]">.DEV</span>
+                </div>
+                <p class="text-slate-400 text-sm">
+                    English coaching for Kraków software developers.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 sm:gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-300">
+                <a href="https://github.com/rvfpl" target="_blank" rel="noopener noreferrer" class="hover:text-[#fbbf24] transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/fantini" target="_blank" rel="noopener noreferrer" class="hover:text-[#fbbf24] transition-colors">LinkedIn</a>
+                <a href="https://angielski.dev/cracowdev" target="_blank" rel="noopener noreferrer" class="text-[#fbbf24] hover:text-white transition-colors">Kraków rate</a>
+            </div>
+
+            <div class="text-slate-500 text-[10px] font-bold uppercase tracking-widest">
+                © 2026 CRACOW.DEV
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            try {
+                const menuBtn = document.getElementById('menu-btn');
+                const mobileMenu = document.getElementById('mobile-menu');
+                const navPill = document.getElementById('nav-pill');
+                const mobileLinks = document.querySelectorAll('.mobile-link');
+
+                if (menuBtn && mobileMenu) {
+                    menuBtn.addEventListener('click', function () {
+                        const isHidden = mobileMenu.classList.contains('hidden');
+                        mobileMenu.classList.toggle('hidden', !isHidden);
+                        mobileMenu.classList.toggle('flex', isHidden);
+                        menuBtn.setAttribute('aria-expanded', String(isHidden));
+                    });
+
+                    mobileLinks.forEach(function (link) {
+                        link.addEventListener('click', function () {
+                            mobileMenu.classList.add('hidden');
+                            mobileMenu.classList.remove('flex');
+                            menuBtn.setAttribute('aria-expanded', 'false');
+                        });
+                    });
+                }
+
+                // Shrink inner nav pill cleanly on scroll
+                window.addEventListener('scroll', function () {
+                    if (!navPill) return;
+                    const isScrolled = window.scrollY > 40;
+                    navPill.classList.toggle('py-2', isScrolled);
+                    navPill.classList.toggle('py-3', !isScrolled);
+                }, { passive: true });
+            } catch (err) {
+                console.error('Navigation initialization error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>

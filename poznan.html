@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>POZNAN.AI — Clear Technical, AI &amp; Executive English in Poznań</title>
+    <meta name="description" content="Practical English coaching for teams, founders, speakers, and builders in Poznań—with AI, software, and tradeshow communication as real-world examples." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231C4537'/><text x='18' y='67' font-family='Georgia,serif' font-weight='700' font-size='44' fill='%23FAF8F3'>PZ</text><circle cx='80' cy='26' r='9' fill='%23C85A32'/></svg>" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --cafe-cream: #FAF8F3;
+            --cafe-linen: #F2EEE4;
+            --cafe-mint: #DCEBE3;
+            --cafe-mint-deep: #C5DDD0;
+            --cafe-forest: #1C4537;
+            --cafe-ink: #1B1917;
+            --cafe-muted: #57534E;
+            --cafe-terracotta: #C85A32;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--cafe-cream);
+            color: var(--cafe-ink);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--cafe-cream);
+            color: var(--cafe-ink);
+        }
+
+        .font-editorial {
+            font-family: 'Fraunces', Georgia, serif;
+        }
+
+        .cafe-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(28, 69, 55, 0.14);
+            box-shadow: 0 10px 30px -18px rgba(27, 25, 23, 0.18);
+        }
+
+        .mint-surface {
+            background: linear-gradient(160deg, var(--cafe-mint) 0%, #E7F2EC 55%, var(--cafe-linen) 100%);
+            border: 1px solid rgba(28, 69, 55, 0.16);
+        }
+
+        ::selection {
+            background: var(--cafe-mint-deep);
+            color: var(--cafe-forest);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#C5DDD0] selection:text-[#1C4537]">
+
+    <!-- TOP BAR -->
+    <div class="bg-[#1C4537] text-[#FAF8F3] text-xs">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="tracking-wide text-[#DCEBE3]">
+                Poznań &amp; Wielkopolska · Clear English for high-stakes rooms, demos &amp; trade floors
+            </span>
+            <a href="https://angielski.dev/poznanai" target="_blank" rel="noopener" class="font-semibold text-[#F4C4A8] hover:text-white underline underline-offset-4">
+                angielski.dev/poznanai →
+            </a>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-[#FAF8F3]/95 backdrop-blur border-b border-[#1C4537]/12">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-baseline gap-1.5">
+                <span class="font-editorial text-2xl font-bold tracking-tight text-[#1C4537]">POZNAN</span>
+                <span class="font-semibold text-sm tracking-widest uppercase text-[#C85A32]">.AI</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#44403C]">
+                <a href="#scenarios" class="hover:text-[#1C4537] transition-colors">Real-World Scenarios</a>
+                <a href="#approach" class="hover:text-[#1C4537] transition-colors">Teaching &amp; MBA Craft</a>
+                <a href="#tradeshow" class="hover:text-[#1C4537] transition-colors">Booth &amp; Pitch Prep</a>
+                <a href="https://angielski.dev/poznanai" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-[#1C4537] text-[#FAF8F3] hover:bg-[#15352A] transition-colors">
+                    Book Session
+                </a>
+            </nav>
+
+            <button id="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-[#1C4537]/20 text-[#1C4537]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#FAF8F3] border-b border-[#1C4537]/15 px-5 py-4 space-y-3 text-sm font-medium">
+            <a href="#scenarios" class="block py-1 text-[#292524] hover:text-[#1C4537]">Real-World Scenarios</a>
+            <a href="#approach" class="block py-1 text-[#292524] hover:text-[#1C4537]">Teaching &amp; MBA Craft</a>
+            <a href="#tradeshow" class="block py-1 text-[#292524] hover:text-[#1C4537]">Booth &amp; Pitch Prep</a>
+            <a href="https://angielski.dev/poznanai" target="_blank" rel="noopener" class="inline-block mt-1 px-4 py-2 rounded-full bg-[#1C4537] text-[#FAF8F3]">
+                Book Session →
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DCEBE3] text-[#1C4537] text-xs font-semibold tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-[#C85A32]"></span>
+                    <span>Practical English · Built by a Teacher &amp; MBA (Self-Taught Builder)</span>
+                </div>
+
+                <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#1B1917] leading-[1.08]">
+                    Sharp English when the stakes are <span class="text-[#1C4537] italic">real</span>—not textbook drills.
+                </h1>
+
+                <p class="text-base sm:text-lg text-[#44403C] leading-relaxed max-w-2xl">
+                    Whether you lead product, ship software, work around AI tools, or host visitors on a trade floor in Poznań, clarity wins trust faster than fancy jargon. I’m not a hardcore systems engineer—I’m a self-taught builder with a teacher’s ear and an MBA lens who helps smart people say what they mean cleanly in English.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="https://angielski.dev/poznanai" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-[#1C4537] text-[#FAF8F3] font-semibold text-sm hover:bg-[#15352A] transition-colors">
+                        Explore Poznań Coaching →
+                    </a>
+                    <a href="#scenarios" class="px-6 py-3.5 rounded-full bg-white text-[#1C4537] border border-[#1C4537]/25 font-semibold text-sm hover:bg-[#DCEBE3]/60 transition-colors">
+                        See Practical Examples
+                    </a>
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#57534E]">
+                    <span>PIAST-AI notes: <a href="/piast-ai" class="underline font-medium text-[#1C4537] hover:text-[#C85A32]">English (/piast-ai)</a> · <a href="/piast" class="underline font-medium text-[#1C4537] hover:text-[#C85A32]">Polski (/piast)</a></span>
+                    <span>·</span>
+                    <span>1-on-1 &amp; small team sessions</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5">
+                <div class="mint-surface rounded-3xl p-7 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-[#1C4537]/15 pb-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest font-semibold text-[#1C4537]">Sant Clara Mint Note</p>
+                            <p class="font-editorial text-xl font-semibold text-[#1B1917] mt-0.5">Calm rooms, clear asks</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white/80 text-[#1C4537] text-xs font-semibold">POZ</span>
+                    </div>
+
+                    <blockquote class="font-editorial text-lg leading-relaxed text-[#1B1917]">
+                        “You don’t need native-sounding idioms to sound authoritative. You need structure, plain words, and zero panic when someone asks ‘why?’”
+                    </blockquote>
+
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <div class="bg-white/85 rounded-2xl p-4 border border-[#1C4537]/10">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-[#C85A32]">For Teams &amp; Devs</p>
+                            <p class="text-sm font-medium text-[#1B1917] mt-1">Demos, PRs, standups &amp; AI workflows</p>
+                        </div>
+                        <div class="bg-white/85 rounded-2xl p-4 border border-[#1C4537]/10">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-[#1C4537]">For Trade &amp; Sales</p>
+                            <p class="text-sm font-medium text-[#1B1917] mt-1">60-second booth hooks &amp; follow-ups</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL-WORLD SCENARIOS (FILTERABLE) -->
+    <section id="scenarios" class="py-16 sm:py-20 bg-[#F2EEE4]/70 border-y border-[#1C4537]/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#C85A32] mb-2">Examples, Not Gatekeeping</p>
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#1B1917]">
+                        Where English usually trips people up
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#57534E] mt-2 max-w-2xl">
+                        AI and software are great examples of fast-moving topics—not a requirement to work together. Pick a lens below to see how we practice.
+                    </p>
+                </div>
+
+                <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white border border-[#1C4537]/15 self-start" role="tablist" aria-label="Filter scenarios">
+                    <button type="button" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-[#1C4537] text-[#FAF8F3] transition-colors">All</button>
+                    <button type="button" data-filter="ai-dev" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#44403C] hover:text-[#1C4537] transition-colors">AI &amp; Dev Examples</button>
+                    <button type="button" data-filter="tradeshow" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#44403C] hover:text-[#1C4537] transition-colors">Tradeshows &amp; Clients</button>
+                    <button type="button" data-filter="leadership" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold text-[#44403C] hover:text-[#1C4537] transition-colors">Leadership &amp; Pitches</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="ai-dev">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DCEBE3] text-[#1C4537] mb-4">Example · AI &amp; Product</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">Explaining AI limits without hype</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Practice setting realistic expectations around accuracy, latency, and human review so stakeholders trust what you ship.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#1C4537] font-medium mt-5 pt-4 border-t border-stone-100">Drill: 90-second plain-English walkthrough</p>
+                </article>
+
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="ai-dev">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DCEBE3] text-[#1C4537] mb-4">Example · Dev &amp; Ops</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">Standups, demos &amp; trade-offs</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Move past “it’s fine / just a small bug” to crisp updates: what changed, what’s risky, and what decision you need next.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#1C4537] font-medium mt-5 pt-4 border-t border-stone-100">Drill: Crisp status + clear next step</p>
+                </article>
+
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="tradeshow">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FDECE4] text-[#C85A32] mb-4">Tradeshow · Floor Talk</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">Stopping passersby without sounding pushy</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Build natural 30-second openers for expo halls and conferences in Poznań or abroad—turning quick curiosity into real conversations.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#C85A32] font-medium mt-5 pt-4 border-t border-stone-100">Drill: Hook → relevance check → easy exit</p>
+                </article>
+
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="tradeshow">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#FDECE4] text-[#C85A32] mb-4">Tradeshow · Follow-Up</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">After-event notes people actually answer</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Write short, memorable messages referencing the exact conversation you had—not generic copied-and-pasted templates.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#C85A32] font-medium mt-5 pt-4 border-t border-stone-100">Drill: 4-sentence recap + low-friction CTA</p>
+                </article>
+
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="leadership">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DCEBE3] text-[#1C4537] mb-4">Leadership · Scope &amp; Pushback</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">Saying “not yet” while staying constructive</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Push back on unrealistic timelines, shifting scope, or vague requests calmly—protecting focus without sounding defensive.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#1C4537] font-medium mt-5 pt-4 border-t border-stone-100">Drill: Acknowledge → trade-off → proposal</p>
+                </article>
+
+                <article class="cafe-card rounded-2xl p-6 flex flex-col justify-between" data-category="leadership">
+                    <div>
+                        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DCEBE3] text-[#1C4537] mb-4">Leadership · Interviews &amp; Talks</span>
+                        <h3 class="font-editorial text-xl font-semibold text-[#1B1917] mb-2">Answering tough questions on your feet</h3>
+                        <p class="text-sm text-[#57534E] leading-relaxed">
+                            Buy thinking time gracefully, structure multi-part answers, and land your strongest point first instead of burying it at the end.
+                        </p>
+                    </div>
+                    <p class="text-xs text-[#1C4537] font-medium mt-5 pt-4 border-t border-stone-100">Drill: Answer first, support second</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEACHING & MBA CRAFT -->
+    <section id="approach" class="py-16 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-5 space-y-4">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#1C4537]">Why This Feels Different</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#1B1917] leading-tight">
+                    Teacher pedagogy, MBA business sense, self-taught grit.
+                </h2>
+                <p class="text-sm sm:text-base text-[#57534E] leading-relaxed">
+                    You don’t need a lecture on grammar rules you’ll forget by Friday. You need targeted feedback on what you actually say and write this week.
+                </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="cafe-card rounded-2xl p-6">
+                    <p class="font-editorial text-2xl font-semibold text-[#1C4537] mb-2">01. Teach</p>
+                    <p class="text-sm text-[#57534E] leading-relaxed">
+                        Patient diagnostics, small high-leverage habits, and safe live rehearsal before the real meeting or talk.
+                    </p>
+                </div>
+                <div class="cafe-card rounded-2xl p-6">
+                    <p class="font-editorial text-2xl font-semibold text-[#1C4537] mb-2">02. MBA Lens</p>
+                    <p class="text-sm text-[#57534E] leading-relaxed">
+                        Every explanation ties back to incentives, decisions, risk, and outcomes—what busy leaders actually care about.
+                    </p>
+                </div>
+                <div class="cafe-card rounded-2xl p-6">
+                    <p class="font-editorial text-2xl font-semibold text-[#1C4537] mb-2">03. Builder Mindset</p>
+                    <p class="text-sm text-[#57534E] leading-relaxed">
+                        Self-taught enough to read docs, prototype ideas, and speak the language of modern teams without faking deep expertise.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRADESHOW / BOOTH & PITCH CALLOUT -->
+    <section id="tradeshow" class="pb-20 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="mint-surface rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div class="max-w-2xl space-y-3">
+                <span class="inline-block text-xs font-semibold uppercase tracking-widest text-[#C85A32]">
+                    Exhibitions · Expos · Client Days
+                </span>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-[#1B1917]">
+                    Preparing for a tradeshow, demo day, or partner visit?
+                </h2>
+                <p class="text-sm sm:text-base text-[#44403C] leading-relaxed">
+                    We can script and rehearse your booth pitch, product or AI demo phrasing, FAQ answers, and post-event follow-ups so your team sounds sharp from minute one—even on tired legs at hour six.
+                </p>
+            </div>
+            <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3">
+                <a href="https://angielski.dev/poznanai" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-[#1C4537] text-[#FAF8F3] font-semibold text-sm text-center hover:bg-[#15352A] transition-colors">
+                    Go to angielski.dev/poznanai →
+                </a>
+                <a href="https://angielski.dev/poznan" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white/90 text-[#1C4537] border border-[#1C4537]/20 font-semibold text-xs text-center hover:bg-white transition-colors">
+                    General Poznań English Hub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-[#1C4537]/12 bg-[#FAF8F3] py-10 text-xs text-[#57534E]">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-editorial text-lg font-bold text-[#1C4537]">POZNAN.AI</span>
+                <span>· Poznań, Poland</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-6">
+                <a href="https://github.com/rvfpl" target="_blank" rel="noopener" class="hover:text-[#1C4537]">GitHub</a>
+                <a href="https://linkedin.com/in/fantini" target="_blank" rel="noopener" class="hover:text-[#1C4537]">LinkedIn</a>
+                <a href="/piast-ai" class="hover:text-[#1C4537]">PIAST-AI</a>
+                <a href="/piast" class="hover:text-[#1C4537]">PIAST (PL)</a>
+            </div>
+            <div>© <span id="year">2026</span> POZNAN.AI</div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const toggleBtn = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        toggleBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('#scenarios article[data-category]');
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const selected = btn.getAttribute('data-filter');
+
+                filterButtons.forEach((b) => {
+                    b.classList.remove('bg-[#1C4537]', 'text-[#FAF8F3]');
+                    b.classList.add('text-[#44403C]');
+                });
+                btn.classList.add('bg-[#1C4537]', 'text-[#FAF8F3]');
+                btn.classList.remove('text-[#44403C]');
+
+                cards.forEach((card) => {
+                    const cat = card.getAttribute('data-category');
+                    const show = selected === 'all' || cat === selected;
+                    card.classList.toggle('hidden', !show);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

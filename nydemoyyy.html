@@ -106,6 +106,42 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .opt{display:flex;gap:.6rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--bd)}
 .opt input{width:1.3rem;height:1.3rem}
 footer{border-top:1px solid var(--bd);padding:1.5rem 0 2rem;color:var(--mu);font-size:.9rem}
+
+.play-button {
+    flex: none;
+    width: clamp(52px, 5vw, 72px);
+    height: clamp(52px, 5vw, 72px);
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--off-white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease
+}
+
+.play-button:hover {
+    background: var(--off-white);
+    border-color: var(--off-white);
+    transform: scale(1.05)
+}
+
+.play-button:hover .play-icon {
+    border-left-color: var(--black)
+}
+
+.play-icon {
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 13px solid var(--off-white);
+    margin-left: 3px;
+    transition: border-left-color 180ms ease
+}
+ 
 </style>
 </head>
 <body>

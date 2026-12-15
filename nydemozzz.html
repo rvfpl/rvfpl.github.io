@@ -200,6 +200,169 @@
   </section>
 
 
+
+<!-- ===== JOBS SECTION: replaces your whole <section id="jobs"> ===== -->
+<style>
+.jb{--bd:#262626;--mu:#9ca3af;--ac:#ccff33}
+.jb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.jb-bar input,.jb-bar select{font:inherit;font-size:13px;padding:6px 10px;background:#121212;border:1px solid #232323;border-radius:5px;color:#f3f4f6}
+.jb-bar input{flex:1;min-width:180px;max-width:320px}
+.jb-chip{font:inherit;font-size:12px;padding:4px 10px;background:#121212;border:1px solid #232323;border-radius:999px;color:#aaa;cursor:pointer}
+.jb-chip:hover{color:#ddd}
+.jb-chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#0d0d0d}
+.jb-count{margin-left:auto;font-size:12px;color:var(--mu)}
+.jb-list{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.jb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;padding:12px 16px;background:none;border:0;border-bottom:1px solid var(--bd);color:inherit;font:inherit;cursor:pointer}
+.jb-row:last-child{border-bottom:0}
+.jb-row:hover,.jb-row:focus-visible{background:#111;outline:none}
+.jb-t{font-weight:600}
+.jb-c{font-size:13px;color:var(--mu)}
+.jb-r{text-align:right;font-size:13px}
+.jb-sal{color:#6ee7b7;font-weight:600}
+.jb-m{color:var(--mu)}
+.jb-play{margin-left:8px;font-size:11px;color:var(--ac);border:1px solid #232323;border-radius:5px;padding:1px 6px}
+.jb-empty{padding:28px;text-align:center;color:var(--mu)}
+.jb-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
+.jb-modal.open{display:flex}
+.jb-box{width:min(760px,100%);max-height:92vh;overflow:auto;background:#0d0d0d;border:1px solid var(--bd);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.jb-bar2{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.jb-bar2 h3{font-size:16px;font-weight:700;color:#f3f4f6}
+.jb-x{margin-left:auto;font:inherit;font-size:12px;color:#d1d5db;background:#121212;border:1px solid #232323;border-radius:5px;padding:4px 10px;cursor:pointer}
+.jb-x:hover,.jb-x:focus-visible{color:var(--ac);border-color:var(--ac);outline:none}
+.jb-frame{position:relative;aspect-ratio:16/9;background:#000}
+.jb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jb-body{padding:16px}
+.jb-body p{color:#d1d5db;line-height:1.6;max-width:68ch}
+.jb-facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px;font-size:13px;color:var(--mu)}
+.jb-tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.jb-tag{font-size:12px;padding:1px 8px;border:1px solid #232323;border-radius:999px;color:#aaa}
+.jb-apply{display:inline-block;padding:7px 14px;border-radius:5px;background:var(--ac);color:#0d0d0d;font-weight:700;font-size:13px;text-decoration:none}
+@media(max-width:560px){.jb-row{grid-template-columns:1fr}.jb-r{text-align:left}}
+</style>
+
+<section class="section jb max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="jobs" aria-labelledby="jobs-title">
+  <div class="section-heading">
+    <h2 id="jobs-title">Jobs</h2>
+    <p>Onsite and hybrid roles. No remote-only listings. Select a job for the video, pay and details.</p>
+  </div>
+  <div class="jb-bar" id="jb-filters" role="group" aria-label="Job filters">
+    <input id="jb-q" type="search" placeholder="Search title, company, tech" aria-label="Search jobs" autocomplete="off">
+    <select id="jb-sort" aria-label="Sort jobs">
+      <option value="feat">Featured</option>
+      <option value="new">Latest</option>
+      <option value="pay">Highest pay</option>
+    </select>
+    <span class="jb-count" id="jb-count" aria-live="polite"></span>
+  </div>
+  <div class="jb-list" id="jb-list"></div>
+</section>
+
+<div class="jb-modal" id="jb-modal" role="dialog" aria-modal="true" aria-labelledby="jb-title" aria-hidden="true">
+  <div class="jb-box" id="jb-box"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* [title, company, location, mode, minK, maxK, tags, hoursAgo, featured, youtubeId, description, applyUrl]
+   Leave youtubeId "" for no video. Leave applyUrl "" to use a mailto link. */
+var DATA=[
+["Senior Laravel Engineer","Rainier Software","New York, NY","Hybrid",120,155,"PHP,Laravel,Backend,Senior",48,1,"tu0cLvZ976Y","Build internal SaaS tooling for a logistics company with a small, pragmatic team. You will own the backend architecture and work closely with a product-focused founder. PHP 8.3, Laravel 11, MySQL and Redis, deployed on Forge. A clean monolith with good test coverage.",""],
+["Frontend Engineer, Design Systems","Hudson Pay","New York, NY","Onsite",135,170,"React,Frontend",5,1,"","Own the component library used by every product team at a payments company. Build accessible, well-documented React components and set the standard for how UI ships. Storybook, TypeScript and visual regression testing help. Three days a week in Flatiron.",""],
+["Staff DevOps Engineer","Brooklyn Freight Co","Brooklyn, NY","Hybrid",175,215,"DevOps,Python,Senior",24,0,"","Lead the move from long-lived servers to a Terraform-managed AWS setup. Design CI/CD pipelines, improve observability and mentor a small platform team. Shared, compensated on-call.",""],
+["Python Backend Developer","Lenox Analytics","New York, NY","Hybrid",110,140,"Python,Backend",72,0,"","Build data ingestion and reporting APIs for a healthcare analytics startup with FastAPI, PostgreSQL and Celery. Write clean, tested code that handles large volumes of messy data.",""],
+["Rust Systems Engineer","Ironbridge Trading","New York, NY","Onsite",190,260,"Rust,Backend,Senior",6,1,"","Work on low-latency market data and order routing where microseconds matter. Write safe, fast Rust, profile aggressively and collaborate with quantitative researchers.",""],
+["Ruby on Rails Developer","Greenpoint Goods","Brooklyn, NY","Hybrid",100,130,"Ruby,Backend",96,0,"","Maintain and grow a Rails monolith powering a marketplace for independent food makers. Rails 7, Hotwire, Sidekiq and Postgres. Four-day weeks in summer.",""],
+["Full Stack PHP Developer","Queensboro Media","Long Island City, NY","Hybrid",0,0,"PHP,Laravel,React,Frontend,Backend",8,0,"","Join a small agency-style team building content platforms for publishing clients with Laravel APIs and React front ends. Broad ownership from kickoff to launch.",""],
+["Junior Frontend Developer","Harlem Learning Lab","New York, NY","Hybrid",75,95,"Frontend,React",48,0,"","A friendly early role building interactive lessons for an education nonprofit, with weekly code review and mentoring. Bootcamp and self-taught developers are encouraged to apply.",""],
+["Senior Backend Engineer, Platform","Statler Health","New York, NY","Hybrid",165,200,"Python,Backend,Senior,DevOps",168,0,"","Design and scale the services behind a telehealth platform used by thousands of clinicians. Lead technical design, improve reliability and work with security teams to keep patient data safe.",""]
+];
+var JOBS=DATA.map(function(r,i){return{id:i,t:r[0],c:r[1],loc:r[2],mode:r[3],min:r[4],max:r[5],tags:r[6].split(","),h:r[7],feat:!!r[8],vid:r[9],d:r[10],url:r[11]}});
+var CHIPS=["Hybrid","Onsite","Has video","Backend","Frontend","DevOps","Senior","React","PHP","Python","Rust"];
+var S={q:"",f:{},sort:"feat"},last=null;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var ago=function(h){return h<24?h+"h ago":h<168?Math.round(h/24)+"d ago":Math.round(h/168)+"w ago"};
+var pay=function(j){return j.max?"$"+j.min+"k – $"+j.max+"k":"Salary not listed"};
+
+var bar=$("#jb-filters");
+CHIPS.forEach(function(f){
+  var b=document.createElement("button");
+  b.type="button";b.className="jb-chip";b.textContent=f;b.dataset.f=f;b.setAttribute("aria-pressed","false");
+  bar.insertBefore(b,$("#jb-count"));
+});
+
+function view(){
+  var q=S.q.toLowerCase(),modes=["Hybrid","Onsite"].filter(function(m){return S.f[m]});
+  var l=JOBS.filter(function(j){
+    if(q&&(j.t+" "+j.c+" "+j.tags.join(" ")).toLowerCase().indexOf(q)<0)return false;
+    if(modes.length&&modes.indexOf(j.mode)<0)return false;
+    return Object.keys(S.f).every(function(f){
+      if(f==="Hybrid"||f==="Onsite")return true;
+      return f==="Has video"?!!j.vid:j.tags.indexOf(f)>-1;
+    });
+  });
+  var k={feat:function(a,b){return b.feat-a.feat||a.h-b.h},"new":function(a,b){return a.h-b.h},pay:function(a,b){return b.max-a.max}};
+  return l.sort(k[S.sort]);
+}
+function render(){
+  var l=view();
+  $("#jb-count").textContent=l.length+(l.length===1?" job":" jobs");
+  $("#jb-list").innerHTML=l.length?l.map(function(j){return'<button type="button" class="jb-row" data-id="'+j.id+'">'+
+    '<span><span class="jb-t">'+esc(j.t)+'</span>'+(j.vid?'<span class="jb-play">▶ Video</span>':"")+
+    '<br><span class="jb-c">'+esc(j.c)+' · '+esc(j.loc)+'</span></span>'+
+    '<span class="jb-r"><span class="jb-sal">'+(j.max?pay(j):"")+'</span><br><span class="jb-m">'+esc(j.mode)+' · '+ago(j.h)+'</span></span></button>'}).join(""):
+    '<div class="jb-empty">No jobs match those filters.</div>';
+  document.querySelectorAll(".jb-chip").forEach(function(b){b.setAttribute("aria-pressed",!!S.f[b.dataset.f])});
+}
+
+var modal=$("#jb-modal"),box=$("#jb-box");
+function open(id){
+  var j=JOBS[id];last=document.activeElement;
+  var apply=j.url||"mailto:hello@newyork.dev?subject="+encodeURIComponent("Application: "+j.t+" at "+j.c);
+  box.innerHTML='<div class="jb-bar2"><div><h3 id="jb-title">'+esc(j.t)+'</h3><div class="jb-c">'+esc(j.c)+'</div></div>'+
+    '<button type="button" class="jb-x" data-close>Close</button></div>'+
+    (j.vid?'<div class="jb-frame"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(j.vid)+'?autoplay=1&rel=0&playsinline=1" title="'+esc(j.c)+' hiring video" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe></div>':"")+
+    '<div class="jb-body"><div class="jb-facts"><span class="jb-sal">'+pay(j)+(j.max?" / yr":"")+'</span><span>'+esc(j.mode)+'</span><span>'+esc(j.loc)+'</span><span>Posted '+ago(j.h)+'</span></div>'+
+    '<p>'+esc(j.d)+'</p><div class="jb-tags">'+j.tags.map(function(t){return'<span class="jb-tag">'+esc(t)+'</span>'}).join("")+'</div>'+
+    '<a class="jb-apply" href="'+esc(apply)+'">Apply now</a></div>';
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";box.querySelector(".jb-x").focus();
+}
+function close(){
+  if(!modal.classList.contains("open"))return;
+  modal.classList.remove("open");modal.setAttribute("aria-hidden","true");
+  box.innerHTML="";document.body.style.overflow="";
+  if(last&&last.focus)last.focus();
+}
+
+$("#jb-list").addEventListener("click",function(e){var r=e.target.closest(".jb-row");if(r)open(+r.dataset.id)});
+bar.addEventListener("click",function(e){var b=e.target.closest(".jb-chip");if(!b)return;var f=b.dataset.f;if(S.f[f])delete S.f[f];else S.f[f]=1;render()});
+$("#jb-q").addEventListener("input",function(e){S.q=e.target.value;render()});
+$("#jb-sort").addEventListener("change",function(e){S.sort=e.target.value;render()});
+modal.addEventListener("click",function(e){if(e.target===modal||e.target.hasAttribute("data-close"))close()});
+document.addEventListener("keydown",function(e){
+  if(!modal.classList.contains("open"))return;
+  if(e.key==="Escape"){close();return}
+  if(e.key==="Tab"){
+    var f=modal.querySelectorAll("a[href],button"),a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+render();
+})();
+</script>
+
+
+
+
+
+
+
+
+  
+
   <!-- JOBS -->
   <section class="section max-w-7xl mx-auto px-2 sm:px-4 py-8 font-sans text-gray-100" id="jobs" aria-labelledby="jobs-title">
     <div class="section-heading">

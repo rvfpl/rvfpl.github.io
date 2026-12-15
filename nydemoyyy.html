@@ -82,6 +82,8 @@ ul.jobs li+li{border-top:1px solid var(--bd)}
 .pay{color:var(--pay);font-weight:700}
 .tag{display:inline-block;font-size:.75rem;padding:0 .5rem;border:1px solid var(--bd);border-radius:999px;color:var(--mu);margin-right:.25rem}
 .tag.f{border-color:var(--ac);color:var(--fg)}
+.tag.v{border:2px solid var(--ac);color:var(--fg);font-weight:700}
+.job:has(.tag.v){box-shadow:inset 3px 0 0 var(--ac)}
 @media (max-width:560px){.job{grid-template-columns:1fr}.jr{text-align:left}}
 .empty{padding:2rem;text-align:center;color:var(--mu)}
 dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);padding:0;width:min(44rem,calc(100% - 1.5rem));max-height:92dvh;overflow:auto}
@@ -142,7 +144,7 @@ footer{border-top:1px solid var(--bd);padding:1.5rem 0 2rem;color:var(--mu);font
      <label for="q" class="sr" style="position:absolute;left:-999px">Search jobs</label>
      <input id="q" type="search" placeholder="Search title, company or tech" autocomplete="off" enterkeyhint="search">
      <label for="sort" class="sr" style="position:absolute;left:-999px">Sort jobs</label>
-     <select id="sort"><option value="feat">Featured first</option><option value="new">Newest</option><option value="pay">Highest pay</option></select>
+     <select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="pay">Highest pay</option></select>
     </div>
     <fieldset class="chips" id="chips-a"><legend>Show</legend></fieldset>
     <fieldset class="chips" id="chips-b"><legend>Stack &amp; level</legend></fieldset>
@@ -253,7 +255,7 @@ function render(){
  $("#clear").hidden=!(n||S.q);
  $("#list").innerHTML=l.length?l.map(function(j){
   return '<li><button type="button" class="job" data-id="'+j.id+'" aria-haspopup="dialog">'+
-  '<span><span class="jt">'+esc(j.t)+'</span>'+(j.feat?' <span class="tag f">Featured</span>':'')+(j.vid?' <span class="tag">Video</span>':'')+(saved[j.id]?' <span class="tag">Saved</span>':'')+
+  '<span><span class="jt">'+esc(j.t)+'</span>'+(j.feat?' <span class="tag f">Featured</span>':'')+(j.vid?' <span class="tag v"><span aria-hidden="true">▶</span> Video</span>':'')+(saved[j.id]?' <span class="tag">Saved</span>':'')+
   '<br><span class="jc">'+esc(j.c)+' · '+esc(j.loc)+'</span>'+(j.m?'<br><span class="jc">Subway: '+esc(j.m)+'</span>':'')+'</span>'+
   '<span class="jr"><span class="pay">'+pay(j)+'</span><br>'+esc(j.mode)+' · '+ago(j.h)+'</span></button></li>'}).join(""):
   '<li class="empty">No jobs match. <button type="button" class="link" data-clear>Clear filters</button></li>';

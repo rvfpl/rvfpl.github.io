@@ -208,11 +208,13 @@ var DATA=[
 ["Python Backend Developer","Lenox Analytics","New York, NY","Hybrid",110,140,"Python,Backend",72,0,"","Build data ingestion and reporting APIs for a healthcare analytics startup with FastAPI, PostgreSQL and Celery. Write clean, tested code that handles large volumes of messy data.",""],
 ["Rust Systems Engineer","Ironbridge Trading","New York, NY","Onsite",190,260,"Rust,Backend,Senior",6,1,"","Work on low-latency market data and order routing where microseconds matter. Write safe, fast Rust, profile aggressively and collaborate with quantitative researchers.",""],
 ["Ruby on Rails Developer","Greenpoint Goods","Brooklyn, NY","Hybrid",100,130,"Ruby,Backend",96,0,"","Maintain and grow a Rails monolith powering a marketplace for independent food makers. Rails 7, Hotwire, Sidekiq and Postgres. Four-day weeks in summer.",""],
-["Full Stack PHP Developer","Queensboro Media","Long Island City, NY","Hybrid",0,0,"PHP,Laravel,React,Frontend,Backend",8,0,"","Join a small agency-style team building content platforms for publishing clients with Laravel APIs and React front ends. Broad ownership from kickoff to launch.",""],
+["Full Stack PHP Developer","Queensboro Media","Long Island City, NY","Hybrid",105,135,"PHP,Laravel,React,Frontend,Backend",8,0,"","Join a small agency-style team building content platforms for publishing clients with Laravel APIs and React front ends. Broad ownership from kickoff to launch.",""],
 ["Junior Frontend Developer","Harlem Learning Lab","New York, NY","Hybrid",75,95,"Frontend,React,Junior",48,0,"","A friendly early role building interactive lessons for an education nonprofit, with weekly code review and mentoring. Bootcamp and self-taught developers are encouraged to apply.",""],
 ["Senior Backend Engineer, Platform","Statler Health","New York, NY","Hybrid",165,200,"Python,Backend,Senior,DevOps",168,0,"","Design and scale the services behind a telehealth platform used by thousands of clinicians. Lead technical design, improve reliability and work with security teams to keep patient data safe.",""]
 ];
-var J=DATA.map(function(r,i){return{id:i,t:r[0],c:r[1],loc:r[2],mode:r[3],min:r[4],max:r[5],tags:r[6].split(","),h:r[7],feat:!!r[8],vid:r[9],d:r[10],url:r[11]}});
+/* nearest subway station, same order as DATA */
+var METRO=["34 St–Penn Station (1 2 3 A C E)","23 St (N R W)","Jay St–MetroTech (A C F R)","Union Sq–14 St (4 5 6 L N Q R W)","Wall St (2 3)","Greenpoint Av (G)","Court Sq (E M 7 G)","125 St (2 3)","Grand Central–42 St (4 5 6 7 S)"];
+var J=DATA.map(function(r,i){return{id:i,m:METRO[i]||"",t:r[0],c:r[1],loc:r[2],mode:r[3],min:r[4],max:r[5],tags:r[6].split(","),h:r[7],feat:!!r[8],vid:r[9],d:r[10],url:r[11]}});
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var ago=function(h){return h<24?h+"h ago":h<168?Math.round(h/24)+"d ago":Math.round(h/168)+"w ago"};
@@ -222,7 +224,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 /* stats */
 $("#st-n").textContent=J.length;
 $("#st-c").textContent=new Set(J.map(function(j){return j.c})).size;
-$("#st-s").textContent=J.filter(function(j){return j.max}).length;
+
 
 /* saved jobs */
 var saved={};try{JSON.parse(store("nyd-saved")||"[]").forEach(function(i){saved[i]=1})}catch(e){}
@@ -236,10 +238,10 @@ chips("#chips-a",A);chips("#chips-b",B);
 
 function pass(j){
  var q=S.q.trim().toLowerCase();
- if(q&&(j.t+" "+j.c+" "+j.loc+" "+j.tags.join(" ")).toLowerCase().indexOf(q)<0)return false;
+ if(q&&(j.t+" "+j.c+" "+j.loc+" "+j.m+" "+j.tags.join(" ")).toLowerCase().indexOf(q)<0)return false;
  var modes=["Hybrid","Onsite"].filter(function(m){return S.f[m]});
  if(modes.length&&modes.indexOf(j.mode)<0)return false;
-
+ 
  if(S.f["Has video"]&&!j.vid)return false;
  if(S.f["Saved"]&&!saved[j.id])return false;
  return B.every(function(f){return !S.f[f]||j.tags.indexOf(f)>-1});
@@ -252,7 +254,7 @@ function render(){
  $("#list").innerHTML=l.length?l.map(function(j){
   return '<li><button type="button" class="job" data-id="'+j.id+'" aria-haspopup="dialog">'+
   '<span><span class="jt">'+esc(j.t)+'</span>'+(j.feat?' <span class="tag f">Featured</span>':'')+(j.vid?' <span class="tag">Video</span>':'')+(saved[j.id]?' <span class="tag">Saved</span>':'')+
-  '<br><span class="jc">'+esc(j.c)+' · '+esc(j.loc)+'</span></span>'+
+  '<br><span class="jc">'+esc(j.c)+' · '+esc(j.loc)+'</span>'+(j.m?'<br><span class="jc">Subway: '+esc(j.m)+'</span>':'')+'</span>'+
   '<span class="jr"><span class="pay">'+pay(j)+'</span><br>'+esc(j.mode)+' · '+ago(j.h)+'</span></button></li>'}).join(""):
   '<li class="empty">No jobs match. <button type="button" class="link" data-clear>Clear filters</button></li>';
  document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",S.f[b.dataset.f]?"true":"false")});
@@ -274,7 +276,7 @@ function openJob(id){
  var j=J[id],apply=j.url||"mailto:hello@newyork.dev?subject="+encodeURIComponent("Application: "+j.t+" at "+j.c);
  jd.innerHTML='<div class="dh"><div><h3 id="jd-t">'+esc(j.t)+'</h3><div class="jc">'+esc(j.c)+'</div></div><button type="button" class="ib" data-close>Close</button></div>'+
  (j.vid?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(j.vid)+'?rel=0&playsinline=1" title="Hiring video from '+esc(j.c)+'" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe></div>':'')+
- '<div class="db"><div class="facts"><span class="pay">'+pay(j)+(j.max?" / yr":"")+'</span><span>'+esc(j.mode)+'</span><span>'+esc(j.loc)+'</span><span>Posted '+ago(j.h)+'</span></div>'+
+ '<div class="db"><div class="facts"><span class="pay">'+pay(j)+(j.max?" / yr":"")+'</span><span>'+esc(j.mode)+'</span><span>'+esc(j.loc)+'</span>'+(j.m?'<span>Subway: '+esc(j.m)+'</span>':'')+'<span>Posted '+ago(j.h)+'</span></div>'+
  '<p>'+esc(j.d)+'</p><div>'+j.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div>'+
  '<div class="acts"><a class="btn" href="'+esc(apply)+'">Apply now</a>'+
  '<button type="button" class="btn o" id="save" aria-pressed="'+(!!saved[id])+'">'+(saved[id]?"Saved ✓":"Save job")+'</button></div></div>';

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>newyork.dev – on-site &amp; hybrid developer jobs in New York</title>
+<meta name="claude:search" content="A job board for on-site and hybrid software developer roles in New York City, with a directory of local companies, meetups and learning resources. Search and filter jobs by work mode, stack and pay, open a role for details, save favourites, and switch accessibility options. Dark, terminal-flavoured design; similar to a local Hacker News jobs page.">
+<meta name="description" content="Hybrid and on-site developer jobs in New York. No remote-only listings, no recruiter spam.">
+<meta name="theme-color" content="#0d0d0d">
+<style>
+:root{--bg:#fafaf7;--fg:#141414;--mu:#555a61;--bd:#d6d6cf;--card:#fff;--hov:#f0f0ea;--ac:#2f5d00;--acfg:#fff;--pay:#0b6b3a;--link:#1d4ed8;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--fg:#f3f4f6;--mu:#a1a7b0;--bd:#2a2a2a;--card:#141414;--hov:#1b1b1b;--ac:#ccff33;--acfg:#0d0d0d;--pay:#6ee7b7;--link:#8ab4ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--fg:#f3f4f6;--mu:#a1a7b0;--bd:#2a2a2a;--card:#141414;--hov:#1b1b1b;--ac:#ccff33;--acfg:#0d0d0d;--pay:#6ee7b7;--link:#8ab4ff;color-scheme:dark}
+:root[data-contrast="high"]{--bg:#000;--fg:#fff;--mu:#fff;--bd:#fff;--card:#000;--hov:#222;--ac:#ffe600;--acfg:#000;--pay:#fff;--link:#7fd0ff;color-scheme:dark}
+:root[data-text="lg"]{font-size:118%}
+:root[data-motion="reduce"] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+:root[data-theme="light"] :focus-visible{outline-color:#1d4ed8}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ac);color:var(--acfg);padding:.6rem 1rem;border-radius:6px;z-index:300;font-weight:700}
+.skip:focus{top:calc(.5rem + env(safe-area-inset-top,0px))}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;gap:.5rem;min-height:3.5rem}
+.brand{font-weight:800;font-size:1.1rem;color:var(--fg);text-decoration:none;margin-right:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.brand span{color:var(--ac)}
+:root:not([data-theme="dark"]):not([data-contrast="high"]) .brand span{color:var(--ac)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem}
+nav a{display:block;padding:.6rem .75rem;border-radius:6px;color:var(--fg);text-decoration:none;font-size:.95rem}
+nav a:hover{background:var(--hov)}
+nav a.cta{background:var(--ac);color:var(--acfg);font-weight:700}
+.ib{font:inherit;font-size:.9rem;min-height:2.75rem;min-width:2.75rem;padding:0 .75rem;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:6px;cursor:pointer}
+.ib:hover{background:var(--hov)}
+.burger{display:none}
+.burger i,.burger i::before,.burger i::after{display:block;width:1.2rem;height:2px;background:currentColor;position:relative;transition:transform .2s,background .2s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger[aria-expanded=true] i{background:transparent}
+.burger[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:760px){
+ .burger{display:inline-flex;align-items:center;justify-content:center}
+ nav{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--bd);display:none;max-height:calc(100dvh - 4.5rem - env(safe-area-inset-top,0px));overflow:auto}
+ nav.open{display:block}
+ nav ul{flex-direction:column;padding:.5rem 1rem 1rem}
+ nav a{padding:.9rem .75rem;font-size:1.05rem;border-bottom:1px solid var(--bd);border-radius:0}
+ nav a.cta{margin-top:.75rem;text-align:center;border-radius:6px;border:0}
+ .ib .lbl{display:none}
+}
+.hero{padding:2.5rem 0 1rem}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin:0 0 .75rem;letter-spacing:-.02em}
+.hero p{color:var(--mu);max-width:42rem;margin:0 0 1rem;font-size:1.05rem}
+.stats{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9rem;color:var(--mu);margin:0;padding:0;list-style:none}
+.stats b{color:var(--fg)}
+section{padding:2rem 0}
+h2{font-size:1.5rem;margin:0 0 .25rem}
+.sub{color:var(--mu);margin:0 0 1rem}
+.filters{display:grid;gap:.6rem;margin-bottom:1rem}
+.frow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.frow input,.frow select{font:inherit;min-height:2.75rem;padding:0 .75rem;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg)}
+.frow input{flex:1 1 14rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;border:0;margin:0;padding:0}
+.chips legend{font-size:.8rem;color:var(--mu);padding:0;margin-bottom:.3rem}
+.chip{font:inherit;font-size:.85rem;min-height:2.25rem;padding:0 .8rem;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.chip:hover{background:var(--hov)}
+.chip[aria-pressed=true]{background:var(--ac);color:var(--acfg);border-color:var(--ac);font-weight:700}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--mu);font-size:.9rem;min-height:2rem}
+.link{background:none;border:0;color:var(--link);font:inherit;text-decoration:underline;cursor:pointer;padding:.5rem}
+ul.jobs{list-style:none;margin:.5rem 0 0;padding:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
+ul.jobs li+li{border-top:1px solid var(--bd)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem 1rem;width:100%;text-align:left;padding:.9rem 1rem;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.job:hover{background:var(--hov)}
+.jt{font-weight:700;font-size:1.02rem}
+.jc{color:var(--mu);font-size:.9rem}
+.jr{text-align:right;font-size:.9rem;color:var(--mu)}
+.pay{color:var(--pay);font-weight:700}
+.tag{display:inline-block;font-size:.75rem;padding:0 .5rem;border:1px solid var(--bd);border-radius:999px;color:var(--mu);margin-right:.25rem}
+.tag.f{border-color:var(--ac);color:var(--fg)}
+@media (max-width:560px){.job{grid-template-columns:1fr}.jr{text-align:left}}
+.empty{padding:2rem;text-align:center;color:var(--mu)}
+dialog{border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg);padding:0;width:min(44rem,calc(100% - 1.5rem));max-height:92dvh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dh{display:flex;gap:1rem;align-items:flex-start;justify-content:space-between;padding:1rem;border-bottom:1px solid var(--bd)}
+.dh h3{margin:0;font-size:1.2rem}
+.db{padding:1rem}
+.db p{max-width:65ch}
+.facts{display:flex;flex-wrap:wrap;gap:.25rem 1rem;color:var(--mu);font-size:.9rem;margin-bottom:.75rem}
+.vid{aspect-ratio:16/9;background:#000}.vid iframe{width:100%;height:100%;border:0}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 1.1rem;border-radius:6px;background:var(--ac);color:var(--acfg);font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.btn.o[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.75rem}
+.card{border:1px solid var(--bd);border-radius:10px;padding:1rem;background:var(--card)}
+.card h3{margin:0 0 .5rem;font-size:1rem}
+.card ul{margin:0;padding-left:1.1rem}.card li{margin:.25rem 0}
+.price{font-size:2rem;font-weight:800}
+.opt{display:flex;gap:.6rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--bd)}
+.opt input{width:1.3rem;height:1.3rem}
+footer{border-top:1px solid var(--bd);padding:1.5rem 0 2rem;color:var(--mu);font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#jobs">Skip to jobs</a>
+
+<header class="top">
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="newyork.dev home">newyork<span>.dev</span></a>
+  <button type="button" class="ib" id="a11y-btn" aria-haspopup="dialog"><span aria-hidden="true">Aa</span><span class="lbl"> Display</span><span class="sr" style="position:absolute;left:-999px"> options</span></button>
+  <button type="button" class="ib burger" id="burger" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i aria-hidden="true"></i></button>
+  <nav id="site-nav" aria-label="Main">
+   <ul>
+    <li><a href="#jobs">Jobs</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a class="cta" href="#post-job">Post a job · $99</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+ <div class="wrap">
+  <div class="hero">
+   <h1>New York developer jobs.<br>On-site or hybrid. Always.</h1>
+   <p>A small, hand-reviewed board for engineers who want to work with people in the same city. No remote-only listings, no recruiter spam.</p>
+   <ul class="stats" aria-label="Board stats"><li><b id="st-n">0</b> open roles</li><li><b id="st-c">0</b> companies</li><li><b id="st-s">0</b> with pay listed</li></ul>
+  </div>
+
+  <section id="jobs" aria-labelledby="jobs-h">
+   <h2 id="jobs-h">Jobs</h2>
+   <p class="sub">Select a role for pay, details and the hiring video.</p>
+   <div class="filters" role="search">
+    <div class="frow">
+     <label for="q" class="sr" style="position:absolute;left:-999px">Search jobs</label>
+     <input id="q" type="search" placeholder="Search title, company or tech" autocomplete="off" enterkeyhint="search">
+     <label for="sort" class="sr" style="position:absolute;left:-999px">Sort jobs</label>
+     <select id="sort"><option value="feat">Featured first</option><option value="new">Newest</option><option value="pay">Highest pay</option></select>
+    </div>
+    <fieldset class="chips" id="chips-a"><legend>Show</legend></fieldset>
+    <fieldset class="chips" id="chips-b"><legend>Stack &amp; level</legend></fieldset>
+   </div>
+   <div class="meta"><span id="count" role="status" aria-live="polite"></span><button type="button" class="link" id="clear" hidden>Clear filters</button></div>
+   <ul class="jobs" id="list"></ul>
+  </section>
+
+  <section id="post-job" aria-labelledby="pj-h">
+   <h2 id="pj-h">Post a job</h2>
+   <p class="sub">Reviewed by hand and live for 30 days.</p>
+   <div class="grid">
+    <div class="card"><div class="price">$99</div><p>Per listing for New York metro and tri-state, on-site or hybrid only.</p><a class="btn" href="https://buy.stripe.com/YOUR_METRO_PAYMENT_LINK">Pay and post</a></div>
+    <div class="card"><h3>What happens next</h3><ul><li>Pay at checkout.</li><li>Reply to the receipt with role, description, pay range and apply link.</li><li>We publish it within one business day.</li></ul></div>
+   </div>
+  </section>
+
+  <section id="resources" aria-labelledby="res-h">
+   <h2 id="res-h">Resources</h2>
+   <p class="sub">Learn, meet people, get hired.</p>
+   <div class="grid">
+    <div class="card"><h3>Bootcamps</h3><ul><li><a href="https://www.flatironschool.com/">Flatiron School</a></li><li><a href="https://www.codesmith.io/">Codesmith</a></li><li><a href="https://www.fullstackacademy.com/">Fullstack Academy</a></li><li><a href="https://www.appacademy.io/">App Academy</a></li></ul></div>
+    <div class="card"><h3>Events &amp; meetups</h3><ul><li><a href="https://lu.ma/nyc">Luma NYC</a></li><li><a href="https://www.nytech.org/">NY Tech Alliance</a></li><li><a href="https://www.meetup.com/find/us--ny--new-york/technology/">Meetup technology groups</a></li></ul></div>
+    <div class="card"><h3>Practice</h3><ul><li><a href="https://www.freecodecamp.org/">freeCodeCamp</a></li><li><a href="https://leetcode.com/">LeetCode</a></li><li><a href="https://www.theodinproject.com/">The Odin Project</a></li><li><a href="https://cs50.harvard.edu/x/">Harvard CS50x</a></li></ul></div>
+   </div>
+  </section>
+
+  <section id="partners" aria-labelledby="pt-h">
+   <h2 id="pt-h">Founding partners</h2>
+   <p class="sub">Companies that backed the launch. Invite-only.</p>
+   <ul class="stats" style="gap:.5rem 1.25rem"><li><a href="https://oncillas.com">Oncillas</a></li><li><a href="https://eng.lish.dev">Eng.lish</a></li><li>Company 1</li><li><a href="https://thebay.dev">The Bay</a></li></ul>
+  </section>
+
+  <section id="about" aria-labelledby="ab-h">
+   <h2 id="ab-h">About</h2>
+   <p style="max-width:65ch">newyork.dev is a directory of the companies and developers building in New York right now, plus a board for local on-site and hybrid roles. Built by Rob, who also makes Oncillas. Questions, ideas or want to be a partner? <a id="mail" href="mailto:hello@newyork.dev">hello@newyork.dev</a></p>
+  </section>
+ </div>
+</main>
+
+<footer><div class="wrap">newyork.dev · Est. 2026 · New York, now compiling.</div></footer>
+
+<dialog id="jd" aria-labelledby="jd-t"></dialog>
+
+<dialog id="ad" aria-labelledby="ad-t">
+ <div class="dh"><h3 id="ad-t">Display options</h3><button type="button" class="ib" data-close>Close</button></div>
+ <div class="db">
+  <label class="opt"><input type="checkbox" id="o-text"> Larger text</label>
+  <label class="opt"><input type="checkbox" id="o-contrast"> High contrast</label>
+  <label class="opt"><input type="checkbox" id="o-motion"> Reduce motion</label>
+  <div class="opt"><label for="o-theme">Theme</label><select id="o-theme" class="ib"><option value="auto">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+  <p class="sub" style="margin-top:.75rem">Choices are remembered on this device.</p>
+ </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var DATA=[
+["Senior Laravel Engineer","Rainier Software","New York, NY","Hybrid",120,155,"PHP,Laravel,Backend,Senior",48,1,"tu0cLvZ976Y","Build internal SaaS tooling for a logistics company with a small, pragmatic team. You will own the backend architecture and work closely with a product-focused founder. PHP 8.3, Laravel 11, MySQL and Redis, deployed on Forge. A clean monolith with good test coverage.",""],
+["Frontend Engineer, Design Systems","Hudson Pay","New York, NY","Onsite",135,170,"React,Frontend",5,1,"","Own the component library used by every product team at a payments company. Build accessible, well-documented React components and set the standard for how UI ships. Storybook, TypeScript and visual regression testing help. Three days a week in Flatiron.",""],
+["Staff DevOps Engineer","Brooklyn Freight Co","Brooklyn, NY","Hybrid",175,215,"DevOps,Python,Senior",24,0,"","Lead the move from long-lived servers to a Terraform-managed AWS setup. Design CI/CD pipelines, improve observability and mentor a small platform team. Shared, compensated on-call.",""],
+["Python Backend Developer","Lenox Analytics","New York, NY","Hybrid",110,140,"Python,Backend",72,0,"","Build data ingestion and reporting APIs for a healthcare analytics startup with FastAPI, PostgreSQL and Celery. Write clean, tested code that handles large volumes of messy data.",""],
+["Rust Systems Engineer","Ironbridge Trading","New York, NY","Onsite",190,260,"Rust,Backend,Senior",6,1,"","Work on low-latency market data and order routing where microseconds matter. Write safe, fast Rust, profile aggressively and collaborate with quantitative researchers.",""],
+["Ruby on Rails Developer","Greenpoint Goods","Brooklyn, NY","Hybrid",100,130,"Ruby,Backend",96,0,"","Maintain and grow a Rails monolith powering a marketplace for independent food makers. Rails 7, Hotwire, Sidekiq and Postgres. Four-day weeks in summer.",""],
+["Full Stack PHP Developer","Queensboro Media","Long Island City, NY","Hybrid",0,0,"PHP,Laravel,React,Frontend,Backend",8,0,"","Join a small agency-style team building content platforms for publishing clients with Laravel APIs and React front ends. Broad ownership from kickoff to launch.",""],
+["Junior Frontend Developer","Harlem Learning Lab","New York, NY","Hybrid",75,95,"Frontend,React,Junior",48,0,"","A friendly early role building interactive lessons for an education nonprofit, with weekly code review and mentoring. Bootcamp and self-taught developers are encouraged to apply.",""],
+["Senior Backend Engineer, Platform","Statler Health","New York, NY","Hybrid",165,200,"Python,Backend,Senior,DevOps",168,0,"","Design and scale the services behind a telehealth platform used by thousands of clinicians. Lead technical design, improve reliability and work with security teams to keep patient data safe.",""]
+];
+var J=DATA.map(function(r,i){return{id:i,t:r[0],c:r[1],loc:r[2],mode:r[3],min:r[4],max:r[5],tags:r[6].split(","),h:r[7],feat:!!r[8],vid:r[9],d:r[10],url:r[11]}});
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var ago=function(h){return h<24?h+"h ago":h<168?Math.round(h/24)+"d ago":Math.round(h/168)+"w ago"};
+var pay=function(j){return j.max?"$"+j.min+"k–$"+j.max+"k":"Pay not listed"};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* stats */
+$("#st-n").textContent=J.length;
+$("#st-c").textContent=new Set(J.map(function(j){return j.c})).size;
+$("#st-s").textContent=J.filter(function(j){return j.max}).length;
+
+/* saved jobs */
+var saved={};try{JSON.parse(store("nyd-saved")||"[]").forEach(function(i){saved[i]=1})}catch(e){}
+function persist(){store("nyd-saved",JSON.stringify(Object.keys(saved).map(Number)))}
+
+/* filters */
+var S={q:"",f:{},sort:"feat"};
+var A=["Hybrid","Onsite","Pay listed","Has video","Saved"],B=["Backend","Frontend","DevOps","Senior","Junior","React","PHP","Python","Rust","Ruby"];
+function chips(box,list){list.forEach(function(f){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=f;b.dataset.f=f;b.setAttribute("aria-pressed","false");$(box).appendChild(b)})}
+chips("#chips-a",A);chips("#chips-b",B);
+
+function pass(j){
+ var q=S.q.trim().toLowerCase();
+ if(q&&(j.t+" "+j.c+" "+j.loc+" "+j.tags.join(" ")).toLowerCase().indexOf(q)<0)return false;
+ var modes=["Hybrid","Onsite"].filter(function(m){return S.f[m]});
+ if(modes.length&&modes.indexOf(j.mode)<0)return false;
+ if(S.f["Pay listed"]&&!j.max)return false;
+ if(S.f["Has video"]&&!j.vid)return false;
+ if(S.f["Saved"]&&!saved[j.id])return false;
+ return B.every(function(f){return !S.f[f]||j.tags.indexOf(f)>-1});
+}
+var sorts={feat:function(a,b){return b.feat-a.feat||a.h-b.h},"new":function(a,b){return a.h-b.h},pay:function(a,b){return b.max-a.max||a.h-b.h}};
+function render(){
+ var l=J.filter(pass).sort(sorts[S.sort]),n=Object.keys(S.f).length;
+ $("#count").textContent=l.length+(l.length===1?" job":" jobs")+(n||S.q?" match":"");
+ $("#clear").hidden=!(n||S.q);
+ $("#list").innerHTML=l.length?l.map(function(j){
+  return '<li><button type="button" class="job" data-id="'+j.id+'" aria-haspopup="dialog">'+
+  '<span><span class="jt">'+esc(j.t)+'</span>'+(j.feat?' <span class="tag f">Featured</span>':'')+(j.vid?' <span class="tag">Video</span>':'')+(saved[j.id]?' <span class="tag">Saved</span>':'')+
+  '<br><span class="jc">'+esc(j.c)+' · '+esc(j.loc)+'</span></span>'+
+  '<span class="jr"><span class="pay">'+pay(j)+'</span><br>'+esc(j.mode)+' · '+ago(j.h)+'</span></button></li>'}).join(""):
+  '<li class="empty">No jobs match. <button type="button" class="link" data-clear>Clear filters</button></li>';
+ document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",S.f[b.dataset.f]?"true":"false")});
+}
+$("#chips-a").addEventListener("click",tog);$("#chips-b").addEventListener("click",tog);
+function tog(e){var b=e.target.closest(".chip");if(!b)return;var f=b.dataset.f;if(S.f[f])delete S.f[f];else S.f[f]=1;render()}
+$("#q").addEventListener("input",function(e){S.q=e.target.value;render()});
+$("#sort").addEventListener("change",function(e){S.sort=e.target.value;render()});
+function clr(){S.f={};S.q="";$("#q").value="";render()}
+$("#clear").addEventListener("click",clr);
+$("#list").addEventListener("click",function(e){
+ if(e.target.closest("[data-clear]")){clr();$("#q").focus();return}
+ var r=e.target.closest(".job");if(r)openJob(+r.dataset.id);
+});
+
+/* job dialog */
+var jd=$("#jd");
+function openJob(id){
+ var j=J[id],apply=j.url||"mailto:hello@newyork.dev?subject="+encodeURIComponent("Application: "+j.t+" at "+j.c);
+ jd.innerHTML='<div class="dh"><div><h3 id="jd-t">'+esc(j.t)+'</h3><div class="jc">'+esc(j.c)+'</div></div><button type="button" class="ib" data-close>Close</button></div>'+
+ (j.vid?'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(j.vid)+'?rel=0&playsinline=1" title="Hiring video from '+esc(j.c)+'" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe></div>':'')+
+ '<div class="db"><div class="facts"><span class="pay">'+pay(j)+(j.max?" / yr":"")+'</span><span>'+esc(j.mode)+'</span><span>'+esc(j.loc)+'</span><span>Posted '+ago(j.h)+'</span></div>'+
+ '<p>'+esc(j.d)+'</p><div>'+j.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+'</div>'+
+ '<div class="acts"><a class="btn" href="'+esc(apply)+'">Apply now</a>'+
+ '<button type="button" class="btn o" id="save" aria-pressed="'+(!!saved[id])+'">'+(saved[id]?"Saved ✓":"Save job")+'</button></div></div>';
+ jd.dataset.id=id;jd.showModal();
+}
+jd.addEventListener("click",function(e){
+ if(e.target===jd||e.target.closest("[data-close]")){jd.close();return}
+ var s=e.target.closest("#save");if(!s)return;
+ var id=jd.dataset.id;if(saved[id])delete saved[id];else saved[id]=1;
+ persist();s.setAttribute("aria-pressed",!!saved[id]);s.textContent=saved[id]?"Saved ✓":"Save job";
+});
+jd.addEventListener("close",function(){jd.innerHTML="";render()});
+
+/* menu */
+var burger=$("#burger"),nav=$("#site-nav");
+function menu(open){nav.classList.toggle("open",open);burger.setAttribute("aria-expanded",open)}
+burger.addEventListener("click",function(){menu(burger.getAttribute("aria-expanded")!=="true")});
+nav.addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&nav.classList.contains("open")){menu(false);burger.focus()}});
+document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!e.target.closest("header"))menu(false)});
+window.matchMedia("(min-width:761px)").addEventListener("change",function(){menu(false)});
+
+/* accessibility options */
+var ad=$("#ad"),root=document.documentElement;
+function apply(){
+ var t=$("#o-text").checked,c=$("#o-contrast").checked,m=$("#o-motion").checked,th=$("#o-theme").value;
+ t?root.setAttribute("data-text","lg"):root.removeAttribute("data-text");
+ c?root.setAttribute("data-contrast","high"):root.removeAttribute("data-contrast");
+ m?root.setAttribute("data-motion","reduce"):root.removeAttribute("data-motion");
+ th==="auto"?root.removeAttribute("data-theme"):root.setAttribute("data-theme",th);
+ store("nyd-a11y",JSON.stringify({t:t,c:c,m:m,th:th}));
+}
+try{var p=JSON.parse(store("nyd-a11y")||"{}");$("#o-text").checked=!!p.t;$("#o-contrast").checked=!!p.c;$("#o-motion").checked=!!p.m;$("#o-theme").value=p.th||"auto";apply()}catch(e){}
+$("#a11y-btn").addEventListener("click",function(){menu(false);ad.showModal()});
+ad.addEventListener("change",apply);
+ad.addEventListener("click",function(e){if(e.target===ad||e.target.closest("[data-close]"))ad.close()});
+
+render();
+})();
+</script>
+</body>
+</html>

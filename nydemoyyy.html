@@ -230,7 +230,7 @@ function persist(){store("nyd-saved",JSON.stringify(Object.keys(saved).map(Numbe
 
 /* filters */
 var S={q:"",f:{},sort:"feat"};
-var A=["Hybrid","Onsite","Pay listed","Has video","Saved"],B=["Backend","Frontend","DevOps","Senior","Junior","React","PHP","Python","Rust","Ruby"];
+var A=["Hybrid","Onsite","Has video","Saved"],B=["Backend","Frontend","DevOps","Senior","Junior","React","PHP","Python","Rust","Ruby"];
 function chips(box,list){list.forEach(function(f){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=f;b.dataset.f=f;b.setAttribute("aria-pressed","false");$(box).appendChild(b)})}
 chips("#chips-a",A);chips("#chips-b",B);
 
@@ -239,7 +239,7 @@ function pass(j){
  if(q&&(j.t+" "+j.c+" "+j.loc+" "+j.tags.join(" ")).toLowerCase().indexOf(q)<0)return false;
  var modes=["Hybrid","Onsite"].filter(function(m){return S.f[m]});
  if(modes.length&&modes.indexOf(j.mode)<0)return false;
- if(S.f["Pay listed"]&&!j.max)return false;
+
  if(S.f["Has video"]&&!j.vid)return false;
  if(S.f["Saved"]&&!saved[j.id])return false;
  return B.every(function(f){return !S.f[f]||j.tags.indexOf(f)>-1});

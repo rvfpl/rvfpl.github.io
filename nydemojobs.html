@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newyork.dev – Developer Jobs</title>
+<meta name="description" content="Onsite and hybrid developer jobs in New York.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2a2e'/%3E%3Ctext x='16' y='22' font-size='20' text-anchor='middle' fill='%2367e8f9' font-family='Arial'%3E.%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff;--sub:#f6f8fa;--bd:#d0d7de;--t1:#0d1117;--t2:#656d76;--ac:#0969da;--acbg:#ddf4ff;--gr:#1a7f37;--am:#9a6700;--pu:#6639ba}
+:root[data-theme=dark]{--bg:#0d1117;--sub:#161b22;--bd:#30363d;--t1:#e6edf3;--t2:#8b949e;--ac:#4493f8;--acbg:#0d2d6b;--gr:#3fb950;--am:#d29922;--pu:#bc8cff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1117;--sub:#161b22;--bd:#30363d;--t1:#e6edf3;--t2:#8b949e;--ac:#4493f8;--acbg:#0d2d6b;--gr:#3fb950;--am:#d29922;--pu:#bc8cff}}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--t1)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--bd)}
+.logo{font-weight:700;font-size:16px;text-decoration:none;color:var(--t1);white-space:nowrap}
+.logo i{color:var(--ac);font-style:normal}
+#q{flex:1;min-width:0;max-width:420px;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--sub)}
+.btn{padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--sub);text-decoration:none;color:var(--t1);display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.sp{margin-left:auto;display:flex;gap:8px}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:3px 10px;border:1px solid var(--bd);border-radius:999px;background:none;color:var(--t2)}
+.chip[aria-pressed=true]{background:var(--acbg);border-color:var(--ac);color:var(--ac)}
+.sort{display:flex;gap:4px;align-items:center;margin:12px 0}
+.sort button{border:0;background:none;padding:4px 10px;border-radius:6px;color:var(--t2)}
+.sort button[aria-pressed=true]{background:var(--sub);color:var(--t1);font-weight:600}
+#count{margin-left:auto;color:var(--t2)}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+#list{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;gap:12px;padding:12px;border:1px solid var(--bd);border-radius:8px;cursor:pointer;background:var(--bg);text-align:left;width:100%}
+.card:hover,.card[aria-current=true]{border-color:var(--ac)}
+.card.f{border-left:3px solid var(--am)}
+.logo2{flex:none;width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#0d1117}
+.ti{font-weight:600}
+.meta{color:var(--t2);font-size:13px}
+.sal{color:var(--gr);font-weight:600;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag,.badge{padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid var(--bd);color:var(--t2)}
+.badge{border-color:transparent;font-weight:600}
+.b-f{background:var(--acbg);color:var(--ac)}.b-v{color:var(--pu)}.b-r{color:var(--gr)}
+.save{margin-left:auto;flex:none;border:0;background:none;font-size:18px;line-height:1;color:var(--t2)}
+.save[aria-pressed=true]{color:var(--am)}
+.empty{padding:32px;text-align:center;color:var(--t2);border:1px dashed var(--bd);border-radius:8px}
+#detail{border:1px solid var(--bd);border-radius:8px;padding:20px;background:var(--bg)}
+@media(min-width:900px){#detail{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto}}
+@media(max-width:899px){
+#detail{position:fixed;inset:auto 0 0 0;z-index:20;max-height:85vh;overflow:auto;border-radius:12px 12px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.3);transform:translateY(110%);transition:transform .25s}
+#detail.open{transform:none}
+#bk{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.45)}
+}
+@media(prefers-reduced-motion:reduce){#detail{transition:none}}
+#bk[hidden]{display:none}
+.hd{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.hd h2{font-size:17px;line-height:1.3}
+.x{margin-left:auto;border:0;background:none;font-size:20px;color:var(--t2)}
+.lb{font-weight:600;margin:16px 0 6px}
+.vid{aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.vid iframe{width:100%;height:100%;border:0}
+.vid button{background:none;border:0;color:#fff;font-size:15px}
+.hint{color:var(--t2);text-align:center;padding:40px 0}
+.note{margin:24px 0;color:var(--t2)}
+footer{border-top:1px solid var(--bd);padding:16px;text-align:center;color:var(--t2)}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="./">NewYork<i>.</i>dev</a>
+  <input id="q" type="search" placeholder="Search jobs, companies, tech" aria-label="Search jobs" autocomplete="off">
+  <div class="sp">
+    <a class="btn p" href="mailto:hello@newyork.dev?subject=Post%20a%20job">Post a job</a>
+    <button class="btn" id="theme" aria-label="Toggle dark mode">◐</button>
+  </div>
+</nav>
+<main>
+  <div class="bar" id="filters" role="group" aria-label="Filters"></div>
+  <div class="sort" role="group" aria-label="Sort">
+    <button data-s="featured">Featured</button>
+    <button data-s="latest">Latest</button>
+    <button data-s="pay">Highest pay</button>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="grid">
+    <div id="list"></div>
+    <aside id="detail" aria-label="Job details"></aside>
+  </div>
+  <p class="note">Not in New York? Try <a href="https://notnewyork.com">notnewyork.com</a> for coast-to-coast remote developer jobs.</p>
+</main>
+<div id="bk" hidden></div>
+<footer>© 2026 newyork.dev</footer>
+
+<script>
+/* Edit this list to add jobs.
+   [title, company, location, minK, maxK, tags, hoursAgo, featured, youtubeId, description, applyUrl] */
+const DATA=[
+["Senior React Engineer","Bowery Labs","New York, NY (Hybrid)",160,195,"React,Frontend,Senior",3,1,"aqz-KE-bpKQ","Lead front end architecture for a collaborative whiteboard product. You will own performance, accessibility and the rendering pipeline. React, TypeScript and WebGL; two days a week in SoHo.",""],
+["Rust Systems Engineer","Ironbridge Trading","New York, NY (On-site)",190,260,"Rust,Backend,Senior",6,1,"","Low-latency market data and order routing, where microseconds matter. Safe, fast Rust and close work with quantitative researchers.",""],
+["Frontend Engineer, Design Systems","Hudson Pay","New York, NY (Hybrid)",135,170,"React,Frontend",5,1,"","Own the component library used by every product team at a payments company. Storybook, TypeScript and visual regression testing. Three days a week in Flatiron.",""],
+["Site Reliability Engineer","Tribeca Streaming","New York, NY (Hybrid)",170,210,"DevOps,Python,Senior",9,1,"eRsGyueVLvQ","Keep a live video platform fast and available. Define SLOs, run incident reviews, automate toil. Blameless culture and a fair on-call rotation.",""],
+["Backend Engineer, Payments","Wall Street Ledger","New York, NY (On-site)",180,230,"Backend,Rust,Senior",12,1,"","Build the settlement and reconciliation engine behind a fintech ledger. Correctness, idempotency and auditability come first.",""],
+["Platform Engineer","Dumbo Cloud","Brooklyn, NY (Hybrid)",160,200,"DevOps,Python",24,1,"R6MlUcmOul8","Build the internal developer platform that lets product teams deploy safely in minutes: Terraform modules, Kubernetes operators and golden-path templates.",""],
+["Staff Engineer, Infrastructure","Flatiron Systems","New York, NY (Hybrid)",210,270,"DevOps,Backend,Senior,Rust",48,1,"","Set technical direction for a distributed storage system. Lead cross-team projects and stay hands-on in Rust and Go.",""],
+["Engineering Manager, Backend","Gramercy Works","New York, NY (Hybrid)",195,245,"Backend,Senior,PHP,Laravel",10,0,"aqz-KE-bpKQ","Manage seven backend engineers building a B2B scheduling platform. Laravel and PostgreSQL, strong test culture.",""],
+["Senior Laravel Developer","Astoria Commerce","Queens, NY (Hybrid)",140,170,"PHP,Laravel,Backend,Senior",7,0,"","Own checkout and order management for a multi-vendor marketplace. Laravel 11, MySQL, Redis and Horizon. Three days in Astoria.",""],
+["Python Data Engineer","Midtown Capital Partners","New York, NY (On-site)",150,190,"Python,Backend,Senior",6,0,"","Maintain the pipelines that feed research and risk systems: Airflow, Pandas and PostgreSQL. Finance experience helps but isn't required.",""],
+["Staff DevOps Engineer","Brooklyn Freight Co","Brooklyn, NY (Hybrid)",175,215,"DevOps,Senior,Python",24,0,"","Move from long-lived servers to reproducible, Terraform-managed AWS. Design CI/CD, improve observability and mentor a small platform team.",""],
+["Full Stack Engineer","Bronx Health Tech","Bronx, NY (Hybrid)",120,150,"React,Python,Frontend,Backend",48,0,"TLkA0RELQ1g","Build patient scheduling and messaging tools for community clinics with a React front end and a Django API.",""],
+["Frontend Developer, Accessibility","Civic Interface NYC","New York, NY (Hybrid)",110,140,"Frontend,React",72,0,"","Make public service websites usable by everyone. Audit React interfaces against WCAG and test with screen readers.",""],
+["Full Stack PHP Developer","Queensboro Media","Long Island City, NY (Hybrid)",0,0,"PHP,Laravel,React,Frontend,Backend",8,0,"","Build content platforms for publishing clients with Laravel APIs and React front ends. Broad ownership from kickoff to launch.",""],
+["Ruby on Rails Engineer","Park Slope Pantry","Brooklyn, NY (Hybrid)",125,155,"Ruby,Backend",48,0,"","Build subscription and fulfillment features for a grocery delivery service in a mature Rails 7 app with Sidekiq and Postgres.",""],
+["Junior Frontend Developer","Harlem Learning Lab","New York, NY (Hybrid)",75,95,"Frontend,React",48,0,"","A friendly first or second role building interactive lessons for an education nonprofit, with weekly code review and mentoring.",""],
+["Rust Backend Engineer","Canal Street Security","New York, NY (Remote)",165,205,"Rust,Backend,Senior",96,0,"","Build high-throughput log processing in async Rust with Tokio. Remote within New York State, with monthly team days in Manhattan.",""],
+["Ruby Developer, Developer Tools","Chelsea Code Co","New York, NY (Remote)",135,165,"Ruby,Backend",72,0,"","Work on a Ruby gem ecosystem and CLI tools: triage issues, review open source contributions and write documentation.",""]
+];
+const JOBS=DATA.map((r,i)=>{
+  const tags=new Set(r[5].split(","));
+  if(/remote/i.test(r[2]))tags.add("Remote");
+  if(/hybrid/i.test(r[2]))tags.add("Hybrid");
+  return{id:i,title:r[0],company:r[1],loc:r[2],min:r[3],max:r[4],tags:[...tags],h:r[6],feat:!!r[7],vid:r[8],desc:r[9],url:r[10]};
+});
+const FILTERS=["Has video","Backend","Frontend","DevOps","Senior","React","Laravel","PHP","Python","Rust","Ruby","Remote","Hybrid"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={q:"",f:new Set(),sort:"featured",sel:null,saved:[]};
+try{S.saved=JSON.parse(localStorage.getItem("ny_saved")||"[]")}catch(e){}
+
+const ago=h=>h<24?h+"h ago":h<168?Math.round(h/24)+"d ago":Math.round(h/168)+"w ago";
+const pay=j=>j.max?"$"+j.min+"k – $"+j.max+"k":"";
+const ini=c=>c.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const hue=c=>{let h=0;for(const ch of c)h=(h*31+ch.charCodeAt(0))%360;return"hsl("+h+" 70% 85%)"};
+
+function visible(){
+  const q=S.q.toLowerCase();
+  const l=JOBS.filter(j=>{
+    const m=!q||(j.title+" "+j.company+" "+j.tags.join(" ")).toLowerCase().includes(q);
+    return m&&[...S.f].every(f=>f==="Has video"?!!j.vid:j.tags.includes(f));
+  });
+  const k={featured:(a,b)=>b.feat-a.feat||a.h-b.h,latest:(a,b)=>a.h-b.h,pay:(a,b)=>b.max-a.max};
+  return l.sort(k[S.sort]);
+}
+function renderFilters(){
+  $("#filters").innerHTML=FILTERS.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${S.f.has(f)}">${f}</button>`).join("")+
+    (S.f.size?`<button class="chip" data-f="">Clear filters</button>`:"");
+  document.querySelectorAll(".sort [data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S.sort));
+}
+function renderList(){
+  const l=visible();
+  $("#count").textContent=l.length+(l.length===1?" listing":" listings");
+  $("#list").innerHTML=l.length?l.map(j=>`
+    <div class="card${j.feat?" f":""}" data-id="${j.id}" role="button" tabindex="0" aria-current="${S.sel===j.id}">
+      <div class="logo2" style="background:${hue(j.company)}" aria-hidden="true">${esc(ini(j.company))}</div>
+      <div style="min-width:0;flex:1">
+        <div class="ti">${esc(j.title)}</div>
+        <div class="meta">${esc(j.company)} · ${esc(j.loc)} · ${ago(j.h)}</div>
+        ${j.max?`<div class="sal">${pay(j)}</div>`:""}
+        <div class="tags">
+          ${j.feat?'<span class="badge b-f">Featured</span>':""}
+          ${j.vid?'<span class="badge b-v">▶ Video</span>':""}
+          ${j.tags.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}
+        </div>
+      </div>
+      <button class="save" data-save="${j.id}" aria-pressed="${S.saved.includes(j.id)}" aria-label="Save ${esc(j.title)}">${S.saved.includes(j.id)?"♥":"♡"}</button>
+    </div>`).join(""):
+    `<div class="empty">No jobs match. <button class="btn" id="reset">Reset filters</button></div>`;
+}
+function renderDetail(){
+  const j=JOBS[S.sel],d=$("#detail");
+  if(!j){d.classList.remove("open");$("#bk").hidden=true;d.innerHTML='<p class="hint">Select a listing to see details.</p>';return}
+  const apply=j.url||"mailto:hello@newyork.dev?subject="+encodeURIComponent("Application: "+j.title+" at "+j.company);
+  d.classList.add("open");$("#bk").hidden=false;
+  d.innerHTML=`
+    <div class="hd">
+      <div class="logo2" style="background:${hue(j.company)}" aria-hidden="true">${esc(ini(j.company))}</div>
+      <div><h2>${esc(j.title)}</h2><div class="meta">${esc(j.company)}</div></div>
+      <button class="x" data-close aria-label="Close details">×</button>
+    </div>
+    <div class="meta">${esc(j.loc)} · Posted ${ago(j.h)}</div>
+    ${j.max?`<div class="sal" style="margin-top:6px">${pay(j)} / yr</div>`:""}
+    ${j.vid?`<p class="lb">Hiring manager intro</p><div class="vid" id="vid"><button data-play="${j.vid}">▶ Play video</button></div>`:""}
+    <p class="lb">About the role</p><p>${esc(j.desc)}</p>
+    <p class="lb">Tech stack</p><div class="tags" style="margin:0">${j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <p style="margin-top:20px"><a class="btn p" href="${esc(apply)}">Apply now</a>
+    <button class="btn" data-save="${j.id}" aria-pressed="${S.saved.includes(j.id)}">${S.saved.includes(j.id)?"Saved":"Save"}</button></p>`;
+}
+function renderAll(){renderFilters();renderList();renderDetail()}
+function closeDetail(){S.sel=null;renderList();renderDetail()}
+function toggleSave(id){
+  S.saved=S.saved.includes(id)?S.saved.filter(x=>x!==id):[...S.saved,id];
+  try{localStorage.setItem("ny_saved",JSON.stringify(S.saved))}catch(e){}
+  renderList();renderDetail();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const sv=t.closest("[data-save]");if(sv){toggleSave(+sv.dataset.save);return}
+  const pl=t.closest("[data-play]");
+  if(pl){$("#vid").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${esc(pl.dataset.play)}?autoplay=1&rel=0" title="Hiring video" allow="autoplay;fullscreen" allowfullscreen></iframe>`;return}
+  if(t.closest("[data-close]")||t.id==="bk"){closeDetail();return}
+  const fb=t.closest("[data-f]");
+  if(fb){const f=fb.dataset.f;if(!f)S.f.clear();else S.f.has(f)?S.f.delete(f):S.f.add(f);renderFilters();renderList();return}
+  const sb=t.closest("[data-s]");if(sb){S.sort=sb.dataset.s;renderFilters();renderList();return}
+  if(t.id==="reset"){S.q="";$("#q").value="";S.f.clear();renderAll();return}
+  const c=t.closest(".card");if(c){const id=+c.dataset.id;S.sel=S.sel===id?null:id;renderList();renderDetail()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&S.sel!==null)closeDetail();
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("card")){e.preventDefault();e.target.click()}
+});
+$("#q").addEventListener("input",e=>{
+  S.q=e.target.value;
+  const u=new URL(location);S.q?u.searchParams.set("q",S.q):u.searchParams.delete("q");
+  history.replaceState({},"",u);renderList();
+});
+$("#theme").addEventListener("click",()=>{
+  const r=document.documentElement;
+  const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.dataset.theme=dark?"light":"dark";
+});
+S.q=new URLSearchParams(location.search).get("q")||"";
+$("#q").value=S.q;
+renderAll();
+</script>
+</body>
+</html>

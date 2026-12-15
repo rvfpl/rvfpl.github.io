@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewYork.dev — Developer Jobs</title>
+<link rel="stylesheet" href="css/jobscss.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+  <rect width='32' height='32' rx='6' fill='%230d2a2e'/>
+  <rect width='30' height='30' x='1' y='1' rx='6' fill='none' stroke='%2367e8f9' stroke-opacity='0.3'/>
+  <text x='50%' y='50%' font-family='sans-serif' font-size='14px' font-weight='600' fill='%2367e8f9' text-anchor='middle' dominant-baseline='middle'>JOBS</text>
+</svg>">
+<style>
+/* ── design tokens ── */
+:root {
+  --bg:        #ffffff;
+  --bg-subtle: #f6f8fa;
+  --bg-inset:  #f0f2f5;
+  --border:    #d0d7de;
+  --border-muted: #e8eaed;
+  --text-1:    #0d1117;
+  --text-2:    #656d76;
+  --text-3:    #9198a1;
+  --accent:    #0969da;
+  --accent-bg: #ddf4ff;
+  --accent-fg: #0550ae;
+  --green:     #1a7f37;
+  --green-bg:  #dafbe1;
+  --amber:     #9a6700;
+  --amber-bg:  #fff8c5;
+  --purple:    #6639ba;
+  --purple-bg: #fbefff;
+  --salary:    #1a7f37;
+  --radius-sm: 6px;
+  --radius:    8px;
+  --radius-lg: 12px;
+}
+
+[data-theme="dark"] {
+  --bg:        #0d1117;
+  --bg-subtle: #161b22;
+  --bg-inset:  #1c2128;
+  --border:    #30363d;
+  --border-muted: #21262d;
+  --text-1:    #e6edf3;
+  --text-2:    #7d8590;
+  --text-3:    #484f58;
+  --accent:    #4493f8;
+  --accent-bg: #0d2d6b;
+  --accent-fg: #79c0ff;
+  --green:     #3fb950;
+  --green-bg:  #0d3d1b;
+  --amber:     #d29922;
+  --amber-bg:  #2d2000;
+  --purple:    #bc8cff;
+  --purple-bg: #1f1240;
+  --salary:    #3fb950;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+[x-cloak] { display:none !important; }
+
+body {
+  font-family:'Geist',system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text-1);
+  min-height:100vh;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+ 
+</style>
+</head>
+
+<body x-data="jobBoard()" x-init="init()" :data-theme="darkMode?'dark':'light'" @keydown.escape.window="closeDetail()">
+
+<!-- ── NAV ── -->
+<nav class="nav" role="banner">
+  <a href="/" class="nav-logo" aria-label="newyork.dev home">
+
+    <span class="hover:text-blue-500">NewYork<span class="nav-logo-dot">.</span>dev</span>
+  </a>
+
+  <div class="nav-search-wrap" role="search">
+    <svg class="nav-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+    </svg>
+    <input type="search" x-model="search" placeholder="Search jobs, companies, tech…"
+           class="nav-search" aria-label="Search jobs" autocomplete="off">
+  </div>
+
+  <div class="hidden md:flex items-center gap-1" style="margin-left:4px">
+    <div class="relative" x-data="{open:false}" @click.away="open=false">
+      <button @click="open=!open" class="btn btn-ghost" :aria-expanded="open" aria-haspopup="true">
+        Candidates
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             :style="open?'transform:rotate(180deg)':''" style="transition:transform .2s" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div x-show="open" x-cloak class="nav-dropdown" role="menu">
+        <a href="/jobs"     class="dropdown-item" role="menuitem">Browse jobs</a>
+        <a href="/salaries" class="dropdown-item" role="menuitem">Salary insights</a>
+      </div>
+    </div>
+    <div class="relative" x-data="{open:false}" @click.away="open=false">
+      <button @click="open=!open" class="btn btn-ghost" :aria-expanded="open" aria-haspopup="true">
+        Employers
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             :style="open?'transform:rotate(180deg)':''" style="transition:transform .2s" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div x-show="open" x-cloak class="nav-dropdown" role="menu">
+        <a href="/post-job" class="dropdown-item" role="menuitem">Post a job</a>
+        <a href="/pricing"  class="dropdown-item" role="menuitem">Pricing</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2" style="margin-left:auto">
+    <a href="/post-job" class="btn btn-primary hidden sm:inline-flex">Post a job</a>
+
+    <!-- saved counter -->
+    <button class="btn btn-ghost" style="gap:4px;padding:0 8px" aria-label="Saved jobs">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+      <span x-show="savedJobs.length>0" x-text="savedJobs.length"
+            style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--amber)"
+            aria-live="polite"></span>
+    </button>
+
+    <!-- dark mode toggle -->
+    <button class="theme-btn" @click="darkMode=!darkMode" :aria-label="darkMode?'Switch to light mode':'Switch to dark mode'">
+      <svg x-show="!darkMode" width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+      </svg>
+      <svg x-show="darkMode" x-cloak width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+      </svg>
+    </button>
+
+    <!-- mobile filter toggle -->
+    <button class="theme-btn md:hidden" @click="mobileSidebar=!mobileSidebar"
+            :aria-expanded="mobileSidebar" aria-label="Toggle filters">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside :class="mobileSidebar?'sidebar open':'sidebar'"
+         x-show="mobileSidebar||_hasSidebar"
+         @click.away="if(!_hasSidebar) mobileSidebar=false"
+         x-cloak role="navigation" aria-label="Job filters">
+
+    <p class="sidebar-section">Filters</p>
+
+    <!-- Post a job shortcut -->
+    <a href="/post-job" class="filter-item" style="color:var(--accent);border:1px dashed var(--border-muted);border-radius:var(--radius-sm);margin:0 0 4px">
+      <span class="filter-icon" aria-hidden="true">+</span>
+      Post a job
+    </a>
+
+    <div class="sidebar-divider"></div>
+
+    <template x-for="spec in specializations" :key="spec.key">
+      <button @click="toggleFilter(spec.key)"
+              :class="activeFilters.includes(spec.key)?'filter-item active':'filter-item'"
+              :aria-pressed="activeFilters.includes(spec.key)">
+        <span class="filter-icon" aria-hidden="true" x-text="spec.icon"></span>
+        <span x-text="spec.label"></span>
+        <span x-show="activeFilters.includes(spec.key)" class="filter-check" aria-hidden="true">✓</span>
+      </button>
+    </template>
+
+    <div class="sidebar-divider"></div>
+
+    <button x-show="activeFilters.length>0" @click="activeFilters=[]"
+            class="filter-item" style="color:#e5534b;width:100%">
+      <span class="filter-icon" aria-hidden="true">✕</span>
+      Clear filters
+    </button>
+
+    <div class="sidebar-divider" style="margin-top:8px"></div>
+
+    <!-- nav links — mobile only (md+ uses the nav dropdowns) -->
+    <p class="sidebar-section md:hidden" style="margin-top:8px">Candidates</p>
+    <div class="md:hidden">
+      <a href="/jobs"     class="filter-item"><span class="filter-icon" aria-hidden="true">⊞</span>Browse jobs</a>
+      <a href="/salaries" class="filter-item"><span class="filter-icon" aria-hidden="true">$</span>Salary insights</a>
+    </div>
+    <p class="sidebar-section md:hidden">Employers</p>
+    <div class="md:hidden">
+      <a href="/post-job" class="filter-item"><span class="filter-icon" aria-hidden="true">+</span>Post a job</a>
+      <a href="/pricing"  class="filter-item"><span class="filter-icon" aria-hidden="true">◻</span>Pricing</a>
+    </div>
+
+    <div class="sidebar-divider" style="margin-top:8px"></div>
+    <p class="sidebar-section" style="margin-top:8px">Stats</p>
+    <div style="padding:0 8px 16px;display:flex;flex-direction:column;gap:4px">
+      <div class="stat-row">
+        <span class="stat-label">Total</span>
+        <span class="stat-val" x-text="jobs.length"></span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Matching</span>
+        <span class="stat-val" x-text="filteredJobs.length"></span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">With video</span>
+        <span class="stat-val" style="color:var(--purple)" x-text="jobs.filter(j=>j.video_url).length"></span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Saved</span>
+        <span class="stat-val" style="color:var(--amber)" x-text="savedJobs.length"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- sort strip -->
+    <div class="sort-strip">
+      <div class="sort-tabs" role="tablist" aria-label="Sort jobs">
+        <button @click="activeSort='featured'" :class="activeSort==='featured'?'sort-tab active':'sort-tab'"
+                role="tab" :aria-selected="activeSort==='featured'">Featured</button>
+        <button @click="activeSort='remote'"   :class="activeSort==='remote'  ?'sort-tab active':'sort-tab'"
+                role="tab" :aria-selected="activeSort==='remote'">Remote</button>
+        <button @click="activeSort='hybrid'"   :class="activeSort==='hybrid'  ?'sort-tab active':'sort-tab'"
+                role="tab" :aria-selected="activeSort==='hybrid'">Hybrid</button>
+        <button @click="activeSort='latest'"   :class="activeSort==='latest'  ?'sort-tab active':'sort-tab'"
+                role="tab" :aria-selected="activeSort==='latest'">Latest</button>
+        <button @click="activeSort='salary'"   :class="activeSort==='salary'  ?'sort-tab active':'sort-tab'"
+                role="tab" :aria-selected="activeSort==='salary'">High pay</button>
+      </div>
+      <span class="count-label" aria-live="polite">
+        <span x-text="filteredJobs.length"></span> listings
+      </span>
+    </div>
+
+    <!-- active filter chips -->
+    <div x-show="activeFilters.length>0" class="flex flex-wrap gap-2 mb-4" role="list" aria-label="Active filters">
+      <template x-for="f in activeFilters" :key="f">
+        <button class="chip" role="listitem" @click="toggleFilter(f)"
+                :aria-label="'Remove filter: '+(specializations.find(s=>s.key===f)?.label||f)">
+          <span x-text="specializations.find(s=>s.key===f)?.label||f"></span>
+          <span class="chip-x" aria-hidden="true">✕</span>
+        </button>
+      </template>
+    </div>
+
+    <!-- two-col grid -->
+    <div class="grid-layout background-color:#23e;">
+
+      <!-- card list -->
+      <div role="list" aria-label="Job listings" style="display:flex;flex-direction:column;gap:8px ">
+
+        <template x-for="job in filteredJobs" :key="job.id">
+          <article class="job-card"
+               :class="[job.is_featured?'featured':'', expandedJobId===job.id?'selected':'']"
+               role="listitem"
+               @click="selectJob(job.id)"
+               :aria-selected="expandedJobId===job.id"
+               :aria-label="job.title+' at '+job.company">
+
+            <div style="display:flex;gap:12px;align-items:flex-start">
+
+              <!-- logo -->
+              <div class="company-logo" :style="'background:'+logoColor(job.company)"
+                   aria-hidden="true" x-text="initials(job.company)"></div>
+
+              <div style="flex:1;min-width:0">
+                <!-- title row -->
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px">
+                  <h3 style="font-size:14px;font-weight:600;color:var(--text-1);line-height:1.3"
+                      x-text="job.title"></h3>
+                  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0" @click.stop>
+                    <span class="salary" x-show="job.salary" x-text="job.salary"
+                          style="display:none" class="hidden sm:inline"></span>
+                    <button class="save-btn" :class="isSaved(job.id)?'saved':''"
+                            @click="toggleSave(job.id)"
+                            :aria-label="isSaved(job.id)?'Unsave '+job.title:'Save '+job.title"
+                            :aria-pressed="isSaved(job.id)">
+                      <svg width="13" height="13" :fill="isSaved(job.id)?'currentColor':'none'"
+                           stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- salary mobile -->
+                <div class="sm:hidden" x-show="job.salary" style="margin-bottom:4px">
+                  <span class="salary" x-text="job.salary"></span>
+                </div>
+
+                <!-- meta row -->
+                <div class="meta" style="margin-bottom:10px">
+                  <span x-text="job.company"></span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                       aria-hidden="true" style="flex-shrink:0">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  </svg>
+                  <span x-text="job.location"></span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span x-text="job.posted" style="color:var(--text-3)"></span>
+                </div>
+
+                <!-- badges + tags row -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px" @click.stop>
+                  <span x-show="job.is_featured" class="badge badge-accent">Featured</span>
+                  <span x-show="job.location&&job.location.includes('Remote')" class="badge badge-green">Remote</span>
+                  <span x-show="job.video_url" class="badge badge-purple">▶ Video</span>
+                  <template x-for="tag in (job.tags||[]).slice(0,4)" :key="tag">
+                    <span class="tag"
+                          :class="activeFilters.includes(tag)?'active':''"
+                          @click="toggleFilter(tag)"
+                          :aria-pressed="activeFilters.includes(tag)"
+                          x-text="tag"></span>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </article>
+        </template>
+
+        <!-- empty state -->
+        <div x-show="filteredJobs.length===0" class="empty-state" role="status">
+          <div class="empty-icon">{ }</div>
+          <p class="empty-text">No matching jobs found</p>
+          <button @click="search='';activeFilters=[]" class="btn">Reset filters</button>
+        </div>
+      </div>
+
+      <!-- col2? DETAIL PANEL (desktop lg+) -->
+      <div class="hidden lg:block">
+        <div class="detail-panel" :class="selectedJob?'has-content':''">
+
+          <!-- empty / promo -->
+          <template x-if="!selectedJob">
+            <div class="panel-empty">
+              <div class="promo-pulse">
+                <span class="promo-dot" aria-hidden="true"></span>
+                Now hiring on newyork.dev
+              </div>
+              <div class="video-wrap">
+                <div class="video-overlay"
+                     x-show="!promoPlaying"
+                     @click="promoPlaying=true"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Play intro video"
+                     @keydown.enter="promoPlaying=true"
+                     @keydown.space.prevent="promoPlaying=true">
+                  <div class="play-circle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                </div>
+                <iframe :src="promoPlaying?promoVideoUrl+'?autoplay=1':'about:blank'"
+                        loading="lazy" class="w-full h-full" style="border-radius:var(--radius)"
+                        frameborder="0" allow="autoplay;fullscreen" allowfullscreen
+                        title="newyork.dev intro video"></iframe>
+              </div>
+              <p class="panel-hint">Reach  New York based developers actively looking.</p>
+              <p class="panel-hint">← Select a listing to preview details here.</p>
+            </div>
+          </template>
+
+          <!-- job detail -->
+          <template x-if="selectedJob">
+            <div class="detail-inner">
+              <!-- header -->
+              <div class="detail-header">
+                <div class="company-logo" :style="'background:'+logoColor(selectedJob.company)"
+                     aria-hidden="true" x-text="initials(selectedJob.company)"></div>
+                <div style="flex:1;min-width:0">
+                  <h2 class="detail-title" x-text="selectedJob.title"></h2>
+                  <p class="detail-company" x-text="selectedJob.company"></p>
+                </div>
+                <button @click.stop="closeDetail()" class="save-btn" aria-label="Close detail panel">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- meta -->
+              <div class="meta" style="margin-bottom:12px">
+                <svg width="11" height="11" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                </svg>
+                <span x-text="selectedJob.location"></span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span x-text="'Posted '+selectedJob.posted" style="color:var(--text-3)"></span>
+              </div>
+
+              <!-- salary -->
+              <div x-show="selectedJob.salary" style="margin-bottom:16px">
+                <span class="salary" style="font-size:15px" x-text="selectedJob.salary"></span>
+                <span style="font-size:11px;color:var(--text-3);font-family:'Geist Mono',monospace;margin-left:6px">/ yr</span>
+              </div>
+
+              <!-- video -->
+              <template x-if="selectedJob.video_url">
+                <div style="margin-bottom:16px" @click.stop>
+                  <p class="detail-label">Hiring manager intro</p>
+                  <div class="video-wrap">
+                    <div class="video-overlay"
+                         x-show="!videoPlaying"
+                         @click.stop="startVideo()"
+                         role="button" tabindex="0"
+                         aria-label="Play hiring manager video"
+                         @keydown.enter="startVideo()"
+                         @keydown.space.prevent="startVideo()">
+                      <div class="play-circle">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <iframe :src="videoPlaying?selectedJob.video_url+'?autoplay=1':'about:blank'"
+                            loading="lazy" class="w-full h-full" style="border-radius:var(--radius)"
+                            frameborder="0" allow="autoplay;fullscreen" allowfullscreen
+                            :title="selectedJob.company+' hiring video'"></iframe>
+                  </div>
+                </div>
+              </template>
+
+              <div class="detail-divider"></div>
+
+              <!-- description -->
+              <div style="margin-bottom:16px">
+                <p class="detail-label">About the role</p>
+                <p class="detail-body" x-text="selectedJob.description"></p>
+              </div>
+
+              <!-- tags -->
+              <div style="margin-bottom:16px">
+                <p class="detail-label">Tech stack</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <template x-for="tag in (selectedJob.tags||[])" :key="tag">
+                    <span class="tag" x-text="tag"></span>
+                  </template>
+                </div>
+              </div>
+
+              <div class="detail-divider"></div>
+
+              <!-- actions -->
+              <div style="display:flex;align-items:center;gap:8px">
+                <a :href="selectedJob.url" class="apply-btn" @click.stop>
+                  Apply now
+                  <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                  </svg>
+                </a>
+                <button class="btn" :class="isSaved(selectedJob.id)?'save-btn saved':''"
+                        @click.stop="toggleSave(selectedJob.id)"
+                        :aria-label="isSaved(selectedJob.id)?'Unsave':'Save'"
+                        :aria-pressed="isSaved(selectedJob.id)"
+                        style="height:36px;gap:6px">
+                  <svg width="13" height="13" :fill="isSaved(selectedJob.id)?'currentColor':'none'"
+                       stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                  <span x-text="isSaved(selectedJob.id)?'Saved':'Save'"></span>
+                </button>
+              </div>
+
+            </div>
+          </template>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+  </main>
+</div><!-- /layout -->
+
+<!-- ── MOBILE SHEET ── -->
+<div class="sheet-backdrop lg:hidden"
+     x-show="expandedJobId!==null&&sheetVisible"
+     x-cloak
+     :style="sheetVisible?'opacity:1':'opacity:0'"
+     @click="closeDetail()"
+     aria-hidden="true"></div>
+
+<div class="sheet lg:hidden"
+     x-show="expandedJobId!==null"
+     x-cloak
+     :class="sheetVisible?'':'entering'"
+     role="dialog"
+     aria-modal="true"
+     :aria-label="selectedJob?selectedJob.title+' — '+selectedJob.company:'Job details'"
+     @click.stop>
+
+  <div class="sheet-handle" aria-hidden="true"></div>
+
+  <template x-if="selectedJob">
+    <div style="padding:16px 20px 48px">
+
+      <!-- header -->
+      <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:16px">
+        <div class="company-logo" :style="'background:'+logoColor(selectedJob.company)"
+             aria-hidden="true" x-text="initials(selectedJob.company)"></div>
+        <div style="flex:1;min-width:0">
+          <h2 class="detail-title" style="font-size:16px" x-text="selectedJob.title"></h2>
+          <p class="detail-company" x-text="selectedJob.company"></p>
+        </div>
+        <button @click="closeDetail()" class="save-btn" aria-label="Close">
+          <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="meta" style="margin-bottom:10px">
+        <span x-text="selectedJob.location"></span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span x-text="'Posted '+selectedJob.posted" style="color:var(--text-3)"></span>
+      </div>
+
+      <div x-show="selectedJob.salary" style="margin-bottom:16px">
+        <span class="salary" style="font-size:16px" x-text="selectedJob.salary"></span>
+        <span style="font-size:11px;color:var(--text-3);font-family:'Geist Mono',monospace;margin-left:6px">/ yr</span>
+      </div>
+
+      <!-- video -->
+      <template x-if="selectedJob.video_url">
+        <div style="margin-bottom:16px" @click.stop>
+          <p class="detail-label">Hiring manager intro</p>
+          <div class="video-wrap">
+            <div class="video-overlay"
+                 x-show="!videoPlaying"
+                 @click.stop="startVideo()"
+                 role="button" tabindex="0"
+                 aria-label="Play hiring manager video"
+                 @keydown.enter="startVideo()"
+                 @keydown.space.prevent="startVideo()">
+              <div class="play-circle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+            <iframe :src="videoPlaying?selectedJob.video_url+'?autoplay=1':'about:blank'"
+                    loading="lazy" class="w-full h-full" style="border-radius:var(--radius)"
+                    frameborder="0" allow="autoplay;fullscreen" allowfullscreen
+                    :title="selectedJob.company+' hiring video'"></iframe>
+          </div>
+        </div>
+      </template>
+
+      <div class="detail-divider"></div>
+
+      <div style="margin-bottom:16px">
+        <p class="detail-label">About the role</p>
+        <p class="detail-body" style="font-size:14px" x-text="selectedJob.description"></p>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <p class="detail-label">Tech stack</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <template x-for="tag in (selectedJob.tags||[])" :key="tag">
+            <span class="tag" x-text="tag"></span>
+          </template>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <a :href="selectedJob.url" class="apply-btn" @click.stop>
+          Apply now
+          <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+        <button class="btn" :class="isSaved(selectedJob.id)?'save-btn saved':''"
+                @click="toggleSave(selectedJob.id)"
+                :aria-label="isSaved(selectedJob.id)?'Unsave':'Save'"
+                :aria-pressed="isSaved(selectedJob.id)"
+                style="height:36px;gap:6px">
+          <svg width="13" height="13" :fill="isSaved(selectedJob.id)?'currentColor':'none'"
+               stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span x-text="isSaved(selectedJob.id)?'Saved':'Save'"></span>
+        </button>
+      </div>
+
+    </div>
+  </template>
+</div>
+
+<div>
+ Not in New York? No Problem! Try <a href="https://notnewyork.com"><b>not</b>newyork.com</a> for coast-to-coast remote developer opportunities.
+            
+</div>
+<!-- ── FOOTER ── -->
+<footer class="footer" role="contentinfo">
+
+  <span class="footer-text">© 2026 newyork.dev</span>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="#"         class="footer-link">About</a>
+    <a href="#"         class="footer-link">API</a>
+    <a href="/post-job" class="footer-link">Post a job</a>
+  </nav>
+</footer>
+
+
+<script>
+const INITIAL_JOBS = [{"id":1,"title":"Senior Laravel Engineer","company":"Rainier Software","location":"Seattle, WA (Remote)","salary":"$120k – $155k","salary_max":155000,"tags":["PHP","Laravel","Backend","Hybrid","Senior"],"posted":"2d ago","is_featured":true,"video_url":"https:\/\/www.youtube.com\/embed\/tu0cLvZ976Y","url":"..\/jobs\/senior-php-laravel-engineer","description":"Building internal SaaS tooling for a logistics company with a small, pragmatic team. You will own the backend architecture, work closely with a product-focused founder, and have direct impact on the roadmap. Stack is PHP 8.3 \/ Laravel 11, MySQL, Redis, deployed on Forge. No microservices nonsense — clean monolith, great test coverage, and a team that actually ships.","mode":"Hybrid","featured":true},{"id":2,"title":"Frontend Engineer, Design Systems","company":"Hudson Pay","location":"New York, NY (Hybrid)","salary":"$135k – $170k","salary_max":170000,"tags":["React","Frontend","Hybrid"],"posted":"5h ago","is_featured":true,"video_url":"","url":"jobs\/frontend-engineer-design-systems","description":"Own the component library used by every product team at a fast-growing payments company. You will build accessible, well-documented React components, partner closely with designers, and set the standards for how we ship UI. Experience with Storybook, TypeScript, and visual regression testing is a big plus. Three days a week in our Flatiron office.","mode":"Onsite","featured":false},{"id":3,"title":"Staff DevOps Engineer","company":"Brooklyn Freight Co","location":"Brooklyn, NY (Hybrid)","salary":"$175k – $215k","salary_max":215000,"tags":["DevOps","Senior","Hybrid","Python"],"posted":"1d ago","is_featured":false,"video_url":"","url":"jobs\/staff-devops-engineer","description":"Lead our move from a handful of long-lived servers to a reproducible, Terraform-managed AWS setup. You will design CI\/CD pipelines, improve observability, and mentor a small platform team. We care about boring, reliable infrastructure and clear runbooks. On-call is shared and compensated."},{"id":4,"title":"Python Backend Developer","company":"Lenox Analytics","location":"Remote (US)","salary":"$110k – $140k","salary_max":140000,"tags":["Python","Backend","Remote"],"posted":"3d ago","is_featured":false,"video_url":"","url":"jobs\/python-backend-developer","description":"Build data ingestion and reporting APIs for a healthcare analytics startup. You will work with FastAPI, PostgreSQL, and Celery, and write clean, tested code that handles large volumes of messy real-world data. A small team, async-friendly culture, and quarterly in-person meetups in Manhattan."},{"id":5,"title":"Rust Systems Engineer","company":"Ironbridge Trading","location":"New York, NY (On-site)","salary":"$190k – $260k","salary_max":260000,"tags":["Rust","Backend","Senior"],"posted":"6h ago","is_featured":true,"video_url":"","url":"jobs\/rust-systems-engineer","description":"Work on low-latency market data and order routing components where microseconds matter. You will write safe, high-performance Rust, profile aggressively, and collaborate with quantitative researchers. Prior experience with networking, lock-free data structures, or trading systems is valuable but not required if you can show strong systems fundamentals."},{"id":6,"title":"Ruby on Rails Developer","company":"Greenpoint Goods","location":"Remote (Eastern Time)","salary":"$100k – $130k","salary_max":130000,"tags":["Ruby","Backend","Remote"],"posted":"4d ago","is_featured":false,"video_url":"","url":"jobs\/ruby-on-rails-developer","description":"Help us maintain and grow a well-loved Rails monolith powering an online marketplace for independent food makers. You will ship features end to end, improve performance, and pay down thoughtful amounts of tech debt. We use Rails 7, Hotwire, Sidekiq, and Postgres. Friendly team, four-day weeks in summer."},{"id":7,"title":"Full Stack PHP Developer","company":"Queensboro Media","location":"Long Island City, NY (Hybrid)","salary":"","salary_max":0,"tags":["PHP","Laravel","React","Frontend","Backend","Hybrid"],"posted":"8h ago","is_featured":false,"video_url":"","url":"jobs\/full-stack-php-developer","description":"Join a small agency-style team building content platforms and internal tools for publishing clients. You will work across Laravel APIs and React front ends, talk directly with clients, and see projects through from kickoff to launch. Great fit for someone who enjoys variety and wants broad ownership."},{"id":8,"title":"Junior Frontend Developer","company":"Harlem Learning Lab","location":"New York, NY (Hybrid)","salary":"$75k – $95k","salary_max":95000,"tags":["Frontend","React","Hybrid"],"posted":"2d ago","is_featured":false,"video_url":"","url":"jobs\/junior-frontend-developer","description":"A friendly first or second role for a developer who loves building interfaces. You will build interactive lessons for an education nonprofit, with code review and mentoring from senior engineers every week. We value curiosity and communication over years of experience. Bootcamp graduates and self-taught developers are warmly encouraged to apply."},{"id":9,"title":"Senior Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians."},{"id":10,"title":"10 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":11,"title":"11 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":12,"title":"12 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":13,"title":"13 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":14,"title":"14 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":15,"title":"15 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":16,"title":"16 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":17,"title":"17 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":18,"title":"18 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":19,"title":"19 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":20,"title":"20 Backend Engineer, Platform","company":"Statler Health","location":"Remote (US)","salary":"$165k – $200k","salary_max":200000,"tags":["Python","Backend","Senior","DevOps","Remote"],"posted":"7d ago","is_featured":false,"video_url":"","url":"jobs\/senior-backend-engineer-platform","description":"Design and scale the services behind a telehealth platform used by thousands of clinicians. You will lead technical design, improve reliability, and work with security and compliance teams to keep patient data safe. Experience with event-driven architectures, Kubernetes, and HIPAA-regulated environments is a plus."},{"id":21,"title":"Senior React Engineer","company":"Bowery Labs","location":"New York, NY (Hybrid)","salary":"$160k – $195k","salary_max":195000,"tags":["React","Frontend","Senior","Hybrid"],"posted":"3h ago","is_featured":true,"video_url":"https:\/\/www.youtube.com\/embed\/aqz-KE-bpKQ","url":"jobs\/senior-react-engineer","description":"Lead front end architecture for a collaborative whiteboard product used by design teams worldwide. You will own performance, accessibility, and the rendering pipeline, and mentor a team of four engineers. Stack is React, TypeScript, and WebGL. Two days a week in our SoHo studio."},{"id":22,"title":"PHP Developer, Legacy Modernization","company":"Fulton Insurance Group","location":"New York, NY (On-site)","salary":"$115k – $145k","salary_max":145000,"tags":["PHP","Backend","Laravel"],"posted":"1d ago","is_featured":false,"video_url":"","url":"jobs\/php-developer-legacy-modernization","description":"Help migrate a large PHP 5 codebase to modern PHP 8 and Laravel, one module at a time. You will write characterization tests, refactor safely, and document as you go. Patience and a love of untangling old code matter more than any particular framework."},{"id":23,"title":"Site Reliability Engineer","company":"Tribeca Streaming","location":"New York, NY (Hybrid)","salary":"$170k – $210k","salary_max":210000,"tags":["DevOps","Senior","Python","Hybrid"],"posted":"9h ago","is_featured":true,"video_url":"https:\/\/www.youtube.com\/embed\/eRsGyueVLvQ","url":"jobs\/site-reliability-engineer","description":"Keep a live video platform fast and available for millions of viewers. You will define SLOs, run incident reviews, automate toil, and improve our Kubernetes and observability stack. Blameless culture and a fair, well-supported on-call rotation."},{"id":24,"title":"Ruby on Rails Engineer","company":"Park Slope Pantry","location":"Brooklyn, NY (Hybrid)","salary":"$125k – $155k","salary_max":155000,"tags":["Ruby","Backend","Hybrid"],"posted":"2d ago","is_featured":false,"video_url":"","url":"jobs\/ruby-on-rails-engineer","description":"Build subscription and fulfillment features for a neighborhood grocery delivery service. You will work in a mature Rails 7 app with Sidekiq and Postgres, pairing often with operations staff who use the tools you build every day."},{"id":25,"title":"Rust Backend Engineer","company":"Canal Street Security","location":"New York, NY (Remote)","salary":"$165k – $205k","salary_max":205000,"tags":["Rust","Backend","Remote","Senior"],"posted":"4d ago","is_featured":false,"video_url":"","url":"jobs\/rust-backend-engineer","description":"Build high-throughput log processing services for a cybersecurity company. You will write async Rust with Tokio, design storage formats, and care deeply about memory use and correctness. Remote within New York State, with monthly team days in Manhattan."},{"id":26,"title":"Python Data Engineer","company":"Midtown Capital Partners","location":"New York, NY (On-site)","salary":"$150k – $190k","salary_max":190000,"tags":["Python","Backend","Senior"],"posted":"6h ago","is_featured":false,"video_url":"","url":"jobs\/python-data-engineer","description":"Build and maintain the pipelines that feed research and risk systems at an investment firm. You will work with Airflow, Pandas, and PostgreSQL, validate data quality, and partner directly with analysts. Finance experience is helpful but not required."},{"id":27,"title":"Junior PHP Developer","company":"Staten Island Software Co","location":"Staten Island, NY (On-site)","salary":"$70k – $90k","salary_max":90000,"tags":["PHP","Backend","Laravel"],"posted":"5d ago","is_featured":false,"video_url":"","url":"jobs\/junior-php-developer","description":"A supportive entry point into professional web development. You will fix bugs, build small features in Laravel, and learn testing and code review habits from a senior team. A short ferry commute from lower Manhattan, or drive in and park free."},{"id":28,"title":"Platform Engineer","company":"Dumbo Cloud","location":"Brooklyn, NY (Hybrid)","salary":"$160k – $200k","salary_max":200000,"tags":["DevOps","Python","Hybrid"],"posted":"1d ago","is_featured":true,"video_url":"https:\/\/www.youtube.com\/embed\/R6MlUcmOul8","url":"jobs\/platform-engineer","description":"Build the internal developer platform that lets product teams deploy safely in minutes. You will work on Terraform modules, Kubernetes operators, and golden-path templates, and treat other engineers as your customers."},{"id":29,"title":"Frontend Developer, Accessibility","company":"Civic Interface NYC","location":"New York, NY (Hybrid)","salary":"$110k – $140k","salary_max":140000,"tags":["Frontend","React","Hybrid"],"posted":"3d ago","is_featured":false,"video_url":"","url":"jobs\/frontend-developer-accessibility","description":"Make public service websites usable by everyone. You will build and audit React interfaces against WCAG standards, test with screen readers, and train other teams. A mission-driven civic tech group with a collaborative culture."},{"id":30,"title":"Senior Laravel Developer","company":"Astoria Commerce","location":"Queens, NY (Hybrid)","salary":"$140k – $170k","salary_max":170000,"tags":["PHP","Laravel","Backend","Senior","Hybrid"],"posted":"7h ago","is_featured":false,"video_url":"","url":"jobs\/senior-laravel-developer","description":"Own the checkout and order management services for a multi-vendor marketplace. You will design APIs, improve queue reliability, and lead code reviews. Laravel 11, MySQL, Redis, and Horizon. Three days in our Astoria office."},{"id":31,"title":"Full Stack Engineer","company":"Bronx Health Tech","location":"Bronx, NY (Hybrid)","salary":"$120k – $150k","salary_max":150000,"tags":["React","Python","Frontend","Backend","Hybrid"],"posted":"2d ago","is_featured":false,"video_url":"https:\/\/www.youtube.com\/embed\/TLkA0RELQ1g","url":"jobs\/full-stack-engineer","description":"Build patient scheduling and messaging tools for community clinics. You will work across a React front end and a Django API, talk to clinicians, and ship improvements weekly. Meaningful work with clear real-world impact."},{"id":32,"title":"DevOps Engineer","company":"Hudson Valley Systems","location":"White Plains, NY (Hybrid)","salary":"$130k – $160k","salary_max":160000,"tags":["DevOps","Hybrid"],"posted":"6d ago","is_featured":false,"video_url":"","url":"jobs\/devops-engineer","description":"Maintain CI\/CD pipelines, cloud infrastructure, and monitoring for a mid-sized software company. You will automate deployments with GitHub Actions and Terraform and help developers debug production issues. Easy train access from Grand Central."},{"id":33,"title":"Backend Engineer, Payments","company":"Wall Street Ledger","location":"New York, NY (On-site)","salary":"$180k – $230k","salary_max":230000,"tags":["Backend","Rust","Senior"],"posted":"12h ago","is_featured":true,"video_url":"","url":"jobs\/backend-engineer-payments","description":"Build the settlement and reconciliation engine behind a fintech ledger. Correctness, idempotency, and auditability come first. You will design data models, write careful Rust, and work with compliance to meet regulatory requirements."},{"id":34,"title":"Ruby Developer, Developer Tools","company":"Chelsea Code Co","location":"New York, NY (Remote)","salary":"$135k – $165k","salary_max":165000,"tags":["Ruby","Backend","Remote"],"posted":"3d ago","is_featured":false,"video_url":"","url":"jobs\/ruby-developer-developer-tools","description":"Work on a Ruby gem ecosystem and CLI tools used by thousands of developers. You will triage issues, review open source contributions, and write clear documentation. Remote for New York residents, with quarterly meetups in Chelsea."},{"id":35,"title":"Senior Frontend Engineer","company":"Buffalo Pixel Works","location":"Buffalo, NY (Hybrid)","salary":"$130k – $160k","salary_max":160000,"tags":["Frontend","React","Senior","Hybrid"],"posted":"4d ago","is_featured":false,"video_url":"","url":"jobs\/senior-frontend-engineer","description":"Lead the front end for interactive data visualization tools used by logistics planners. You will shape component architecture, mentor junior developers, and improve rendering performance. A strong engineering culture in a lower cost-of-living city."},{"id":36,"title":"Python Automation Engineer","company":"Rochester Robotics","location":"Rochester, NY (On-site)","salary":"$105k – $135k","salary_max":135000,"tags":["Python","Backend"],"posted":"5d ago","is_featured":false,"video_url":"","url":"jobs\/python-automation-engineer","description":"Write the test and control software that runs on our warehouse robots. You will build simulation tools, analyze telemetry, and work next to hardware engineers on the factory floor. Curiosity about physical systems is a plus."},{"id":37,"title":"PHP Engineer, CMS Platform","company":"Albany Digital","location":"Albany, NY (Hybrid)","salary":"$100k – $125k","salary_max":125000,"tags":["PHP","Backend","Hybrid"],"posted":"1w ago","is_featured":false,"video_url":"","url":"jobs\/php-engineer-cms-platform","description":"Extend a custom content management platform used by state agencies and nonprofits. You will build plugins, improve search, and keep security patches current. Stable employer, generous time off, and predictable hours."},{"id":38,"title":"Staff Engineer, Infrastructure","company":"Flatiron Systems","location":"New York, NY (Hybrid)","salary":"$210k – $270k","salary_max":270000,"tags":["DevOps","Backend","Senior","Rust","Hybrid"],"posted":"2d ago","is_featured":true,"video_url":"","url":"jobs\/staff-engineer-infrastructure","description":"Set technical direction for a distributed storage system serving large enterprise customers. You will lead cross-team projects, write design documents, and stay hands-on in Rust and Go. A rare chance to shape core infrastructure at a company with a strong engineering reputation."},{"id":39,"title":"Frontend Engineer, Mobile Web","company":"Syracuse Studio","location":"Syracuse, NY (Remote)","salary":"$95k – $120k","salary_max":120000,"tags":["Frontend","React","Remote"],"posted":"3d ago","is_featured":false,"video_url":"","url":"jobs\/frontend-engineer-mobile-web","description":"Build fast, installable progressive web apps for retail and hospitality clients. You will focus on performance budgets, offline support, and clean responsive design. Remote for upstate New York residents."},{"id":40,"title":"Engineering Manager, Backend","company":"Gramercy Works","location":"New York, NY (Hybrid)","salary":"$195k – $245k","salary_max":245000,"tags":["Backend","Senior","PHP","Laravel","Hybrid"],"posted":"10h ago","is_featured":false,"video_url":"https:\/\/www.youtube.com\/embed\/aqz-KE-bpKQ","url":"jobs\/engineering-manager-backend","description":"Manage a team of seven backend engineers building a B2B scheduling platform. You will hire, coach, plan delivery, and stay close enough to the code to review designs. Laravel and PostgreSQL stack, strong test culture, and a calm, supportive environment."}];
+</script>
+<script>
+function jobBoard() {
+  return {
+    _isDesktop: window.innerWidth >= 1024,
+    _hasSidebar: window.innerWidth >= 768,
+    darkMode: window.matchMedia('(prefers-color-scheme: dark)').matches,
+
+    savedJobs: [],
+    activeFilters: [],
+    activeSort: 'featured',
+    search: '',
+    mobileSidebar: false,
+    expandedJobId: null,
+    sheetVisible: false,
+    videoPlaying: false,
+    promoPlaying: false,
+    promoVideoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
+
+   jobs: INITIAL_JOBS,
+
+    specializations: [
+      { key: 'HasVideo', label: 'Has video', icon: '▶' },
+      { key: 'Backend',  label: 'Backend',   icon: '⬡' },
+      { key: 'Frontend', label: 'Frontend',  icon: '◈' },
+      { key: 'DevOps',   label: 'DevOps',    icon: '⟳' },
+      { key: 'Senior',   label: 'Senior',    icon: '★' },
+      { key: 'React',    label: 'React',     icon: '⚛' },
+      { key: 'Laravel',  label: 'Laravel',   icon: '▲' },
+      { key: 'PHP',      label: 'PHP',       icon: '⬡' },
+      { key: 'Python',   label: 'Python',    icon: '⟳' },
+      { key: 'Rust',   label: 'Rust',    icon: '⟳' },
+      { key: 'Ruby',   label: 'Ruby',    icon: '⟳' },
+      { key: 'Remote',   label: 'Remote',    icon: '⌂' },
+      { key: 'Hybrid',   label: 'Hybrid',    icon: '⇌' },
+    ],
+
+    get selectedJob() {
+      return this.jobs.find(j => j.id === this.expandedJobId) || null;
+    },
+
+    get filteredJobs() {
+      let list = this.jobs.filter(job => {
+        const s = this.search.toLowerCase();
+        const ms = !s
+          || job.title.toLowerCase().includes(s)
+          || job.company.toLowerCase().includes(s)
+          || (job.tags||[]).some(t => t.toLowerCase().includes(s));
+        const mf = this.activeFilters.length === 0
+          || this.activeFilters.every(f => {
+            if (f === 'HasVideo') return !!job.video_url;
+            return (job.tags||[]).includes(f);
+          });
+        return ms && mf;
+      });
+      switch (this.activeSort) {
+        case 'hybrid':
+          return list.sort((a,b) => b.location.toLowerCase().includes('hybrid') - a.location.toLowerCase().includes('hybrid'));
+        case 'remote':
+          return list.sort((a,b) => b.location.toLowerCase().includes('remote') - a.location.toLowerCase().includes('remote'));
+        case 'salary':
+          return list.sort((a,b) => (b.salary_max||0) - (a.salary_max||0));
+        case 'featured':
+          return list.sort((a,b) => b.is_featured - a.is_featured);
+        case 'latest': {
+          const toMins = s => {
+            const n = parseInt(s);
+            if (s.includes('h')) return n * 60;
+            if (s.includes('d')) return n * 1440;
+            return 9999;
+          };
+          return list.sort((a,b) => toMins(a.posted) - toMins(b.posted));
+        }
+        default: return list;
+      }
+    },
+
+  init() {
+
+  // Read search query from URL
+  const params = new URLSearchParams(window.location.search);
+  const q = params.get('q');
+
+  if (q) {
+    this.search = q;
+  }
+
+  // Keep URL synced with search box
+  this.$watch('search', value => {
+    const url = new URL(window.location);
+
+    if (value) {
+      url.searchParams.set('q', value);
+    } else {
+      url.searchParams.delete('q');
+    }
+
+    history.replaceState({}, '', url);
+  });
+
+  try {
+    const stored = localStorage.getItem('ny_dev_saved');
+    this.savedJobs = stored ? JSON.parse(stored) : [];
+  } catch {
+    this.savedJobs = [];
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+    this.darkMode = e.matches;
+  });
+
+
+      window.addEventListener('resize', () => {
+        const was = this._isDesktop;
+        this._isDesktop = window.innerWidth >= 1024;
+        this._hasSidebar = window.innerWidth >= 768;
+        if (!was && this._isDesktop && this.expandedJobId !== null) {
+          document.body.style.overflow = '';
+          this.sheetVisible = false;
+        }
+      }, { passive: true });
+    },
+
+    selectJob(id) {
+      if (this.expandedJobId === id) { this.closeDetail(); return; }
+      this.videoPlaying = false;
+      this.promoPlaying = false;
+      this.expandedJobId = id;
+      if (!this._isDesktop) {
+        this.sheetVisible = false;
+        this.$nextTick(() => { this.sheetVisible = true; });
+        document.body.style.overflow = 'hidden';
+      }
+    },
+
+    closeDetail() {
+      this.videoPlaying = false;
+      document.body.style.overflow = '';
+      if (!this._isDesktop) {
+        this.sheetVisible = false;
+        setTimeout(() => { this.expandedJobId = null; }, 280);
+      } else {
+        this.expandedJobId = null;
+      }
+    },
+
+    startVideo() { this.videoPlaying = true; },
+
+    toggleFilter(k) {
+      this.activeFilters = this.activeFilters.includes(k)
+        ? this.activeFilters.filter(f => f !== k)
+        : [...this.activeFilters, k];
+    },
+
+    toggleSave(id) {
+      this.savedJobs = this.savedJobs.includes(id)
+        ? this.savedJobs.filter(j => j !== id)
+        : [...this.savedJobs, id];
+      try { localStorage.setItem('ny_dev_saved', JSON.stringify(this.savedJobs)); } catch {}
+    },
+
+    isSaved(id) { return this.savedJobs.includes(id); },
+    initials(c) { return c.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); },
+
+    logoColor(c) {
+      const palette = [
+        '#e8f0fe','#e6f4ea','#fce8e6','#fef7e0',
+        '#f1f3f4','#e8eaed','#e4f7fb','#f3e8fd',
+      ];
+      let h = 0;
+      for (const ch of c) h = (Math.imul(h,31) + ch.charCodeAt(0)) | 0;
+      return palette[Math.abs(h) % palette.length];
+    },
+  };
+}
+</script>
+<script src="//unpkg.com/alpinejs" defer></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a60c9f48ca3224',t:'MTc5NzM0NDAxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a60c9f48ca3224',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"da14125e5648442d8aa2bd58ea118e97","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

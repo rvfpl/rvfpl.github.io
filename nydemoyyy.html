@@ -56,7 +56,7 @@ nav a.cta{background:var(--ac);color:var(--acfg);font-weight:700}
 .hero{padding:2.5rem 0 1rem}
 .hero h1,.hero h2{font-size:clamp(1.9rem,6vw,3rem);line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:800}
 .hero-row{display:flex;align-items:center;gap:.9rem;margin:0 0 .75rem}
-.play-button{flex:none;width:clamp(48px,5vw,60px);height:clamp(48px,5vw,60px);border-radius:50%;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .18s,border-color .18s,transform .18s}
+.play-button{flex:none;width:clamp(52px,5vw,72px);height:clamp(52px,5vw,72px);border-radius:50%;border:2px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .18s,border-color .18s,transform .18s}
 .play-button:hover{background:var(--fg);transform:scale(1.05)}
 .play-button:hover .play-icon{border-left-color:var(--bg)}
 .play-icon{width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid var(--fg);margin-left:3px;transition:border-left-color .18s}
@@ -66,16 +66,17 @@ nav a.cta{background:var(--ac);color:var(--acfg);font-weight:700}
 section{padding:2rem 0}
 h2{font-size:1.5rem;margin:0 0 .25rem}
 .sub{color:var(--mu);margin:0 0 1rem}
-.filters{display:grid;gap:.6rem;margin-bottom:1rem}
-.frow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.frow input,.frow select{font:inherit;min-height:2.75rem;padding:0 .75rem;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg)}
-.frow input{flex:1 1 14rem}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;border:0;margin:0;padding:0}
-.chips legend{font-size:.8rem;color:var(--mu);padding:0;margin-bottom:.3rem}
-.chip{font:inherit;font-size:.85rem;min-height:2.25rem;padding:0 .8rem;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.75rem}
+.frow{display:contents}
+.frow input,.frow select{font:inherit;min-height:2.5rem;padding:0 .75rem;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg)}
+.frow input{flex:0 1 14rem}
+.chips{display:flex;gap:.4rem;border:0;margin:0;padding:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+@media (max-width:760px){.filters{display:grid;grid-template-columns:1fr 1fr}.frow input,.chips,.meta{grid-column:1/-1}.frow select{width:100%;min-width:0}.meta{margin:0;justify-content:space-between}.chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 1.5rem),transparent)}}
+.chip{flex:none;white-space:nowrap;font:inherit;font-size:.85rem;min-height:2.25rem;padding:0 .8rem;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
 .chip:hover{background:var(--hov)}
 .chip[aria-pressed=true]{background:var(--ac);color:var(--acfg);border-color:var(--ac);font-weight:700}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--mu);font-size:.9rem;min-height:2rem}
+.meta{display:flex;align-items:center;gap:.5rem;margin-left:auto;white-space:nowrap;color:var(--mu);font-size:.85rem}
 .link{background:none;border:0;color:var(--link);font:inherit;text-decoration:underline;cursor:pointer;padding:.5rem}
 ul.jobs{list-style:none;margin:.5rem 0 0;padding:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card)}
 ul.jobs li+li{border-top:1px solid var(--bd)}
@@ -151,10 +152,13 @@ footer{border-top:1px solid var(--bd);padding:1.5rem 0 2rem;color:var(--mu);font
      <input id="q" type="search" placeholder="Search title, company or tech" autocomplete="off" enterkeyhint="search">
      <label for="sort" class="sr" style="position:absolute;left:-999px">Sort jobs</label>
      <select id="sort"><option value="feat">Featured</option><option value="new">Newest</option><option value="pay">Highest pay</option></select>
+     <label for="tag" class="sr" style="position:absolute;left:-999px">Stack or level</label>
+     <select id="tag"><option value="">All stacks</option><option>Backend</option><option>Frontend</option><option>DevOps</option><option>Senior</option><option>Junior</option><option>React</option><option>PHP</option><option>Python</option><option>Rust</option><option>Ruby</option></select>
     </div>
-    <fieldset class="chips" id="chips-a"><legend>Show</legend></fieldset><fieldset class="chips" id="chips-b"><legend>Stack &amp; level</legend></fieldset>
+    <div class="chips" id="chips" role="group" aria-label="Filter jobs"></div>
+    <div class="meta"><span id="count" role="status" aria-live="polite"></span><button type="button" class="link" id="clear" hidden>Clear filters</button></div>
    </div>
-   <div class="meta"><span id="count" role="status" aria-live="polite"></span><button type="button" class="link" id="clear" hidden>Clear filters</button></div>
+   
    <ul class="jobs" id="list"></ul>
   </section>
 
@@ -215,8 +219,6 @@ footer{border-top:1px solid var(--bd);padding:1.5rem 0 2rem;color:var(--mu);font
 'use strict';
 var DATA=[
 ["Senior Laravel Engineer","Rainier Software","New York, NY","Hybrid",120,155,"PHP,Laravel,Backend,Senior",48,1,"tu0cLvZ976Y","Build internal SaaS tooling for a logistics company with a small, pragmatic team. You will own the backend architecture and work closely with a product-focused founder. PHP 8.3, Laravel 11, MySQL and Redis, deployed on Forge. A clean monolith with good test coverage.",""],
-["Senior ny Engineer","ny Software","New York, NY","Hybrid",120,155,"PHP,Laravel,Backend,Senior",48,1,"tu0cLvZ976Y","Build internal SaaS tooling for a logistics company with a small, pragmatic team. You will own the backend architecture and work closely with a product-focused founder. PHP 8.3, Laravel 11, MySQL and Redis, deployed on Forge. A clean monolith with good test coverage.",""],
-
 ["Frontend Engineer, Design Systems","Hudson Pay","New York, NY","Onsite",135,170,"React,Frontend",5,1,"","Own the component library used by every product team at a payments company. Build accessible, well-documented React components and set the standard for how UI ships. Storybook, TypeScript and visual regression testing help. Three days a week in Flatiron.",""],
 ["Staff DevOps Engineer","Brooklyn Freight Co","Brooklyn, NY","Hybrid",175,215,"DevOps,Python,Senior",24,0,"","Lead the move from long-lived servers to a Terraform-managed AWS setup. Design CI/CD pipelines, improve observability and mentor a small platform team. Shared, compensated on-call.",""],
 ["Python Backend Developer","Lenox Analytics","New York, NY","Hybrid",110,140,"Python,Backend",72,0,"","Build data ingestion and reporting APIs for a healthcare analytics startup with FastAPI, PostgreSQL and Celery. Write clean, tested code that handles large volumes of messy data.",""],
@@ -245,10 +247,10 @@ var saved={};try{JSON.parse(store("nyd-saved")||"[]").forEach(function(i){saved[
 function persist(){store("nyd-saved",JSON.stringify(Object.keys(saved).map(Number)))}
 
 /* filters */
-var S={q:"",f:{},sort:"feat"};
-var A=["Hybrid","Onsite","Has video","Saved"],B=["Backend","Frontend","DevOps","Senior","Junior","React","PHP","Python","Rust","Ruby"];
+var S={q:"",f:{},tag:"",sort:"feat"};
+var A=["Hybrid","Onsite","Has video","Saved"];
 function chips(box,list){list.forEach(function(f){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=f;b.dataset.f=f;b.setAttribute("aria-pressed","false");$(box).appendChild(b)})}
-chips("#chips-a",A);chips("#chips-b",B);
+chips("#chips",A);
 
 function pass(j){
  var q=S.q.trim().toLowerCase();
@@ -258,11 +260,11 @@ function pass(j){
  
  if(S.f["Has video"]&&!j.vid)return false;
  if(S.f["Saved"]&&!saved[j.id])return false;
- return B.every(function(f){return !S.f[f]||j.tags.indexOf(f)>-1});
+ return !S.tag||j.tags.indexOf(S.tag)>-1;
 }
 var sorts={feat:function(a,b){return b.feat-a.feat||a.h-b.h},"new":function(a,b){return a.h-b.h},pay:function(a,b){return b.max-a.max||a.h-b.h}};
 function render(){
- var l=J.filter(pass).sort(sorts[S.sort]),n=Object.keys(S.f).length;
+ var l=J.filter(pass).sort(sorts[S.sort]),n=Object.keys(S.f).length+(S.tag?1:0);
  $("#count").textContent=l.length+(l.length===1?" job":" jobs")+(n||S.q?" match":"");
  $("#clear").hidden=!(n||S.q);
  $("#list").innerHTML=l.length?l.map(function(j){
@@ -273,11 +275,11 @@ function render(){
   '<li class="empty">No jobs match. <button type="button" class="link" data-clear>Clear filters</button></li>';
  document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",S.f[b.dataset.f]?"true":"false")});
 }
-$("#chips-a").addEventListener("click",tog);$("#chips-b").addEventListener("click",tog);
+$("#chips").addEventListener("click",tog);$("#tag").addEventListener("change",function(e){S.tag=e.target.value;render()});
 function tog(e){var b=e.target.closest(".chip");if(!b)return;var f=b.dataset.f;if(S.f[f])delete S.f[f];else S.f[f]=1;render()}
 $("#q").addEventListener("input",function(e){S.q=e.target.value;render()});
 $("#sort").addEventListener("change",function(e){S.sort=e.target.value;render()});
-function clr(){S.f={};S.q="";$("#q").value="";render()}
+function clr(){S.f={};S.q="";S.tag="";$("#q").value="";$("#tag").value="";render()}
 $("#clear").addEventListener("click",clr);
 $("#list").addEventListener("click",function(e){
  if(e.target.closest("[data-clear]")){clr();$("#q").focus();return}

@@ -231,7 +231,7 @@ var DATA=[
 ["Senior Backend Engineer, Platform","Statler Health","New York, NY","Hybrid",165,200,"Python,Backend,Senior,DevOps",168,0,"","Design and scale the services behind a telehealth platform used by thousands of clinicians. Lead technical design, improve reliability and work with security teams to keep patient data safe.",""]
 ];
 /* nearest subway station, same order as DATA */
-var METRO=["34 St–Penn Station (1 2 3 A C E)","23 St (N R W)","Jay St–MetroTech (A C F R)","Union Sq–14 St (4 5 6 L N Q R W)","Wall St (2 3)","Greenpoint Av (G)","Court Sq (E M 7 G)","125 St (2 3)","Grand Central–42 St (4 5 6 7 S)"];
+var METRO=["34 St–Penn Station (1 2 3 A C E)","23 St (N R W)","Jay St–MetroTech (A C F R)","Union Sq–14 St (4 5 6 L N Q R W)","Wall St (2 3)","Greenpoint Av (G)","Court Sq (E M 7 G)","125 St (2 3)","Grand Central–42 St (4 5 6 7 S)","nyc St (4 5 6 7 S)"];
 var J=DATA.map(function(r,i){return{id:i,m:METRO[i]||"",t:r[0],c:r[1],loc:r[2],mode:r[3],min:r[4],max:r[5],tags:r[6].split(","),h:r[7],feat:!!r[8],vid:r[9],d:r[10],url:r[11]}});
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};

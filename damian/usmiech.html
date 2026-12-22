@@ -1,1 +1,164 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nad wszystko uśmiech Twój — Lyrics &amp; Translation</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #141414;
+    --mu: #555a61;
+    --bd: #d6d6cf;
+    --card: #ffffff;
+    --ac: #f7b500;
+    --acfg: #141414;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1rem/1.6 system-ui, -apple-system, sans-serif;
+  }
+  .wrap {
+    max-width: 44rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+  .toolbar {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 6px;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--fg);
+    padding: .45rem .8rem;
+  }
+  .primary {
+    background: var(--ac);
+    color: var(--acfg);
+    border-color: var(--ac);
+    font-weight: 700;
+  }
+  .lines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .line + .line {
+    border-top: 1px solid var(--bd);
+  }
+  .line-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: .85rem 1rem;
+  }
+  .line-btn:hover {
+    background: #f0f0ea;
+  }
+  .orig {
+    display: block;
+    font-weight: 600;
+  }
+  .trans {
+    display: block;
+    margin-top: .3rem;
+    color: var(--mu);
+    font-style: italic;
+  }
+  .trans[hidden] {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Nad wszystko uśmiech Twój</h1>
+  <p style="color:var(--mu)">Click any line to toggle its English translation.</p>
+
+  <div class="toolbar">
+    <button type="button" class="primary" id="toggle-all" aria-pressed="false">Reveal all</button>
+    <button type="button" id="hide-all">Hide all</button>
+  </div>
+
+  <ul class="lines" id="lyrics"></ul>
+</main>
+
+<script>
+(function () {
+  // Replace with your own licensed lines and English translations.
+  const LINES = [
+    { pl: "Line 1 (Polish lyrics)", en: "Line 1 (English translation)" },
+    { pl: "Line 2 (Polish lyrics)", en: "Line 2 (English translation)" }
+  ];
+
+  const list = document.getElementById("lyrics");
+  const toggleAllBtn = document.getElementById("toggle-all");
+  const hideAllBtn = document.getElementById("hide-all");
+
+  list.innerHTML = LINES.map((item, i) => `
+    <li class="line">
+      <button type="button" class="line-btn" aria-expanded="false" aria-controls="tr-${i}">
+        <span class="orig">${escapeHtml(item.pl)}</span>
+        <span class="trans" id="tr-${i}" hidden>${escapeHtml(item.en)}</span>
+      </button>
+    </li>
+  `).join("");
+
+  function syncToggleAllLabel() {
+    const allOpen = [...list.querySelectorAll(".trans")].every(el => !el.hidden);
+    toggleAllBtn.textContent = allOpen ? "Hide all" : "Reveal all";
+    toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
+  }
+
+  list.addEventListener("click", (e) => {
+    const btn = e.target.closest(".line-btn");
+    if (!btn) return;
+    const panel = document.getElementById(btn.getAttribute("aria-controls"));
+    const nextOpen = panel.hidden;
+    panel.hidden = !nextOpen;
+    btn.setAttribute("aria-expanded", String(nextOpen));
+    syncToggleAllLabel();
+  });
+
+  toggleAllBtn.addEventListener("click", () => {
+    const shouldOpen = toggleAllBtn.getAttribute("aria-pressed") !== "true";
+    list.querySelectorAll(".line-btn").forEach(btn => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      panel.hidden = !shouldOpen;
+      btn.setAttribute("aria-expanded", String(shouldOpen));
+    });
+    syncToggleAllLabel();
+  });
+
+  hideAllBtn.addEventListener("click", () => {
+    list.querySelectorAll(".line-btn").forEach(btn => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      panel.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    });
+    syncToggleAllLabel();
+  });
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+})();
+</script>
+</body>
+</html>

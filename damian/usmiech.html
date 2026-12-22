@@ -11,6 +11,7 @@
     --mu: #555a61;
     --bd: #d6d6cf;
     --card: #ffffff;
+    --hov: #f0f0ea;
     --ac: #f7b500;
     --acfg: #141414;
   }
@@ -45,6 +46,17 @@
     border-color: var(--ac);
     font-weight: 700;
   }
+  .sections {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .sec-title {
+    margin: 0 0 .45rem;
+    font-size: .9rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--mu);
+  }
   .lines {
     list-style: none;
     padding: 0;
@@ -67,7 +79,7 @@
     padding: .85rem 1rem;
   }
   .line-btn:hover {
-    background: #f0f0ea;
+    background: var(--hov);
   }
   .orig {
     display: block;
@@ -94,37 +106,76 @@
     <button type="button" id="hide-all">Hide all</button>
   </div>
 
-  <ul class="lines" id="lyrics"></ul>
+  <div class="sections" id="lyrics"></div>
 </main>
 
 <script>
 (function () {
-  // Replace with your own licensed lines and English translations.
-  const LINES = [
-    { pl: "Line 1 (Polish lyrics)", en: "Line 1 (English translation)" },
-    { pl: "Line 2 (Polish lyrics)", en: "Line 2 (English translation)" }
+  const SECTIONS = [
+    {
+      title: "Verse 1",
+      lines: [
+        { pl: "Nad wszystko uśmiech Twój,", en: "Above all else, Your smile," },
+        { pl: "nad grusz kwitnących sad,", en: "above an orchard of blooming pear trees," },
+        { pl: "Nad siedem tłustych lat,", en: "Above seven fat years," },
+        { pl: "nad wód krynicznych zdrój,", en: "above a spring of well water," },
+        { pl: "nad wszystko uśmiech Twój.", en: "above all else, Your smile." },
+        { pl: "I choć zwariował świat", en: "And though the world has gone mad," },
+        { pl: "grosz każąc ciułać nam,", en: "telling us to scrape together pennies," },
+        { pl: "Dziś oddam to co mam:", en: "Today I'll give what I have:" },
+        { pl: "sześć groszy i pięć łat", en: "six pennies and five patches" },
+        { pl: "za kilka z Tobą lat.", en: "for a few years with You." }
+      ]
+    },
+    {
+      title: "Chorus",
+      lines: [
+        { pl: "W drewno stuk puk, (w drewno stuk puk)", en: "Knock on wood, (knock on wood)" },
+        { pl: "By dobry Bóg,", en: "So that the good God" },
+        { pl: "wciąż łaskawie zerkać chciał", en: "would still want to glance down kindly," },
+        { pl: "a reszta cóż,", en: "and as for the rest, well," },
+        { pl: "Nie ważna już, (nie ważna już)", en: "It doesn't matter anymore, (doesn't matter anymore)" },
+        { pl: "bylem Ciebie nadal miał.", en: "as long as I still have You." }
+      ]
+    },
+    {
+      title: "Verse 2",
+      lines: [
+        { pl: "Nad wszystko miła ma,", en: "Above all else, my dear one," },
+        { pl: "stukan­ie Twe do drzwi,", en: "Your knocking at the door," },
+        { pl: "gdy dzień utoczył krwi,", en: "when the day has drawn blood," },
+        { pl: "gdy noc jak hydra zła", en: "when the night, like an evil hydra," }
+      ]
+    }
   ];
 
-  const list = document.getElementById("lyrics");
+  const container = document.getElementById("lyrics");
   const toggleAllBtn = document.getElementById("toggle-all");
   const hideAllBtn = document.getElementById("hide-all");
 
-  list.innerHTML = LINES.map((item, i) => `
-    <li class="line">
-      <button type="button" class="line-btn" aria-expanded="false" aria-controls="tr-${i}">
-        <span class="orig">${escapeHtml(item.pl)}</span>
-        <span class="trans" id="tr-${i}" hidden>${escapeHtml(item.en)}</span>
-      </button>
-    </li>
-  `).join("");
+  let idx = 0;
+  container.innerHTML = SECTIONS.map(sec => {
+    const items = sec.lines.map(item => {
+      const id = "tr-" + (idx++);
+      return `
+        <li class="line">
+          <button type="button" class="line-btn" aria-expanded="false" aria-controls="${id}">
+            <span class="orig">${esc(item.pl)}</span>
+            <span class="trans" id="${id}" hidden>${esc(item.en)}</span>
+          </button>
+        </li>`;
+    }).join("");
+    return `<section><h2 class="sec-title">${esc(sec.title)}</h2><ul class="lines">${items}</ul></section>`;
+  }).join("");
 
   function syncToggleAllLabel() {
-    const allOpen = [...list.querySelectorAll(".trans")].every(el => !el.hidden);
+    const panels = [...container.querySelectorAll(".trans")];
+    const allOpen = panels.length > 0 && panels.every(el => !el.hidden);
     toggleAllBtn.textContent = allOpen ? "Hide all" : "Reveal all";
     toggleAllBtn.setAttribute("aria-pressed", String(allOpen));
   }
 
-  list.addEventListener("click", (e) => {
+  container.addEventListener("click", e => {
     const btn = e.target.closest(".line-btn");
     if (!btn) return;
     const panel = document.getElementById(btn.getAttribute("aria-controls"));
@@ -136,7 +187,7 @@
 
   toggleAllBtn.addEventListener("click", () => {
     const shouldOpen = toggleAllBtn.getAttribute("aria-pressed") !== "true";
-    list.querySelectorAll(".line-btn").forEach(btn => {
+    container.querySelectorAll(".line-btn").forEach(btn => {
       const panel = document.getElementById(btn.getAttribute("aria-controls"));
       panel.hidden = !shouldOpen;
       btn.setAttribute("aria-expanded", String(shouldOpen));
@@ -145,7 +196,7 @@
   });
 
   hideAllBtn.addEventListener("click", () => {
-    list.querySelectorAll(".line-btn").forEach(btn => {
+    container.querySelectorAll(".line-btn").forEach(btn => {
       const panel = document.getElementById(btn.getAttribute("aria-controls"));
       panel.hidden = true;
       btn.setAttribute("aria-expanded", "false");
@@ -153,7 +204,7 @@
     syncToggleAllLabel();
   });
 
-  function escapeHtml(str) {
+  function esc(str) {
     return String(str).replace(/[&<>"']/g, m => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));

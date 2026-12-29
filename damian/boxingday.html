@@ -12,6 +12,8 @@
       --muted: #64748b;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --note-bg: #fffbeb;
+      --note-border: #d97706;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
@@ -50,6 +52,22 @@
     main {
       padding: 28px 32px;
     }
+    .boxing-note {
+      background: var(--note-bg);
+      border-left: 3px solid var(--note-border);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 18px;
+    }
+    .boxing-note .term {
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 4px;
+    }
+    .boxing-note .example {
+      margin-top: 6px;
+      font-size: 14px;
+    }
     .vocab-item {
       background: var(--accent-soft);
       border-left: 3px solid var(--accent);
@@ -66,7 +84,7 @@
       margin-top: 6px;
       font-size: 14px;
     }
-    .vocab-item .pl {
+    .pl {
       display: block;
       color: var(--muted);
       font-size: 13.5px;
@@ -83,6 +101,15 @@
     </header>
 
     <main>
+      <div class="boxing-note">
+        <div class="term">Cultural note: Boxing Day (Dec 26)</div>
+        <div>
+          A public holiday in the UK, Ireland, Canada, Australia, and New Zealand—historically tied to giving Christmas boxes to staff/tradespeople and now big for sales, football, and post-holiday recovery. In Poland, Dec 26 is simply <em>drugi dzień Świąt</em>, so avoid assuming UK/Commonwealth teammates are offline for the exact same reasons.
+        </div>
+        <div class="example">“Our London SREs had Boxing Day off, so the handover only really resumed on the 28th.”</div>
+        <span class="pl">Notatka kulturowa: Boxing Day (26 grudnia) — dzień wolny w krajach anglosaskich (nie odpowiednik polskiego drugiego dnia Świąt; warto pamiętać o tym przy dyżurach i przekazaniu zadań).</span>
+      </div>
+
       <div class="vocab-item">
         <div class="term">Code freeze <span style="font-weight:400;color:#475569;">(n.)</span></div>
         <div>A temporary ban on merging or deploying non-critical changes.</div>

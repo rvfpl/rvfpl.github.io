@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1:1 Coaching Notes — Post-Christmas Tech Lull</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    header {
+      background: var(--bg);
+      color: #f8fafc;
+      padding: 28px 32px;
+    }
+    header .tag {
+      display: inline-block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    main {
+      padding: 28px 32px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--bg);
+    }
+    h2:first-child { margin-top: 0; }
+    .pl {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-style: italic;
+      margin-top: 3px;
+    }
+    .vocab-item {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+    .vocab-item .term {
+      font-weight: 700;
+      color: var(--bg);
+    }
+    .vocab-item .example {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    ul.prompts {
+      padding-left: 20px;
+      margin: 0;
+    }
+    ul.prompts li {
+      margin-bottom: 12px;
+    }
+    .agenda {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .agenda th, .agenda td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .agenda th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    footer {
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="tag">30-Min 1:1 Conversation Prep</div>
+      <h1>Code Freezes, Limbo Week &amp; Q1 Kickoffs</h1>
+      <p>
+        Post-Christmas English coaching brief for engineering conversations
+        <span class="pl" style="color:#94a3b8;">Zamrożenia kodu, „tydzień zawieszenia” i start Q1 — materiały do rozmowy.</span>
+      </p>
+    </header>
+
+    <main>
+      <h2>Session Agenda <span class="pl">Plan spotkania (30 min)</span></h2>
+      <table class="agenda">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Focus</th>
+            <th>Polish</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0–5 min</td>
+            <td>Holiday debrief &amp; actual downtime</td>
+            <td>Podsumowanie świąt i realny odpoczynek</td>
+          </tr>
+          <tr>
+            <td>5–12 min</td>
+            <td>Vocabulary &amp; idioms in context</td>
+            <td>Słownictwo i idiomy w kontekście IT</td>
+          </tr>
+          <tr>
+            <td>12–27 min</td>
+            <td>Discussion &amp; opinion framing</td>
+            <td>Dyskusja i formułowanie opinii</td>
+          </tr>
+          <tr>
+            <td>27–30 min</td>
+            <td>Takeaways &amp; phrasing polish</td>
+            <td>Wnioski i szlifowanie sformułowań</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Key Vocabulary &amp; Idioms <span class="pl">Słownictwo i idiomy</span></h2>
+
+      <div class="vocab-item">
+        <div class="term">Code freeze <span style="font-weight:400;color:#475569;">(n.)</span></div>
+        <div>A temporary ban on merging or deploying non-critical changes.</div>
+        <div class="example">“We’re in a code freeze until January 4, so only P1 hotfixes are going out.”</div>
+        <span class="pl">Zamrożenie kodu — tymczasowy zakaz wdrażania zmian niekrytycznych.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">On the back burner <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Deprioritized for now, though not forgotten.</div>
+        <div class="example">“The database migration went on the back burner over the holidays.”</div>
+        <span class="pl">Odłożone na boczny tor — chwilowo mniej pilne, ale w planach.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Cognitive hangover / mental fog <span style="font-weight:400;color:#475569;">(collocation)</span></div>
+        <div>Low mental sharpness after switching contexts or returning from time off.</div>
+        <div class="example">“Reading PRs on December 29 comes with a serious cognitive hangover.”</div>
+        <span class="pl">„Kac poznawczy” / mgła mózgowa — spadek ostrości po przerwie lub zmianie kontekstu.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Hit the ground running <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Start strong and productive right away with minimal ramp-up.</div>
+        <div class="example">“If we groom the backlog now, the team can hit the ground running in Q1.”</div>
+        <span class="pl">Wejść w temat z impetem / ruszyć z kopyta — zacząć działać na pełnych obrotach.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Keep the lights on (KTL) <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Maintain basic operations and stability without pushing major features.</div>
+        <div class="example">“Between Christmas and New Year, on-call is mostly keeping the lights on.”</div>
+        <span class="pl">Utrzymywać bieżące działanie — pilnować stabilności bez dużych wdrożeń.</span>
+      </div>
+
+      <h2>Discussion Prompts <span class="pl">Pytania do dyskusji</span></h2>
+      <ul class="prompts">
+        <li>
+          How realistic is true “async-first” rest during late December when US/global stakeholders are still pinging?
+          <span class="pl">Na ile realny jest prawdziwy odpoczynek w trybie async pod koniec grudnia, gdy zagraniczne zespoły dalej piszą?</span>
+        </li>
+        <li>
+          Is the week between Christmas and New Year better used for tech debt cleanup, documentation, or doing almost nothing?
+          <span class="pl">Czy tydzień między świętami a Nowym Rokiem lepiej poświęcić na dług techniczny, dokumentację, czy niemal nicnierobienie?</span>
+        </li>
+        <li>
+          What’s one Q1 initiative you’d push back on if scope starts creeping in week one?
+          <span class="pl">Jaką inicjatywę w Q1 byś studził, gdyby zakres prac zaczął puchnąć już w pierwszym tygodniu?</span>
+        </li>
+      </ul>
+    </main>
+
+    <footer>
+      Tip for the call: focus on hedging language (<em>“arguably,” “from a reliability standpoint,” “at least in the short term”</em>) rather than just definitions.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post-Christmas Tech Vocab</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    header {
+      background: var(--bg);
+      color: #f8fafc;
+      padding: 28px 32px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    header .pl-title {
+      color: #93c5fd;
+      font-size: 14px;
+      font-style: italic;
+    }
+    main {
+      padding: 28px 32px;
+    }
+    .vocab-item {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+    .vocab-item:last-child { margin-bottom: 0; }
+    .vocab-item .term {
+      font-weight: 700;
+      color: var(--bg);
+    }
+    .vocab-item .example {
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .vocab-item .pl {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-style: italic;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Post-Christmas Engineering Vocab &amp; Idioms</h1>
+      <div class="pl-title">Poświąteczne słownictwo i idiomy dla IT</div>
+    </header>
+
+    <main>
+      <div class="vocab-item">
+        <div class="term">Code freeze <span style="font-weight:400;color:#475569;">(n.)</span></div>
+        <div>A temporary ban on merging or deploying non-critical changes.</div>
+        <div class="example">“We’re in a code freeze until early January, so only P1 hotfixes are shipping.”</div>
+        <span class="pl">Zamrożenie kodu — tymczasowy zakaz wdrażania zmian niekrytycznych.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">On the back burner <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Deprioritized for now, though not forgotten.</div>
+        <div class="example">“The database migration went on the back burner over the holidays.”</div>
+        <span class="pl">Odłożone na boczny tor — chwilowo mniej pilne, ale nadal w planach.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Cognitive hangover <span style="font-weight:400;color:#475569;">(collocation)</span></div>
+        <div>Low mental sharpness after switching contexts or returning from time off.</div>
+        <div class="example">“Reviewing complex PRs on December 29 comes with a serious cognitive hangover.”</div>
+        <span class="pl">„Kac poznawczy” — spadek ostrości umysłu po przerwie lub zmianie kontekstu.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Dust off the cobwebs <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Shake off rustiness and get back into mental gear.</div>
+        <div class="example">“I’m spending the first hour just dusting off the cobwebs and reading logs.”</div>
+        <span class="pl">Rozruszać szare komórki / strząsnąć rdzę — wrócić do pełnej sprawności.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Keep the lights on <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Maintain basic operations and stability without pushing major features.</div>
+        <div class="example">“Between Christmas and New Year, on-call is mostly keeping the lights on.”</div>
+        <span class="pl">Utrzymywać bieżące działanie — pilnować stabilności bez dużych wdrożeń.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Ramp back up <span style="font-weight:400;color:#475569;">(phrasal verb)</span></div>
+        <div>Gradually rebuild velocity, focus, or capacity.</div>
+        <div class="example">“Give the backend squad a few days to ramp back up before sprint planning.”</div>
+        <span class="pl">Stopniowo wejść na obroty — odbudować tempo i obciążenie.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Hit the ground running <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Start strong and productive right away with minimal ramp-up.</div>
+        <div class="example">“If we groom the backlog now, everyone can hit the ground running in Q1.”</div>
+        <span class="pl">Ruszyć z kopyta / wejść w temat z impetem — zacząć działać od razu na pełnych obrotach.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Scope creep <span style="font-weight:400;color:#475569;">(n.)</span></div>
+        <div>Uncontrolled expansion of project requirements after kickoff.</div>
+        <div class="example">“That ‘quick’ post-holiday tweak already turned into classic scope creep.”</div>
+        <span class="pl">Pełzający zakres — niekontrolowane rozrastanie się wymagań projektu.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Rubber-stamp <span style="font-weight:400;color:#475569;">(v.)</span></div>
+        <div>Approve something automatically without real scrutiny.</div>
+        <div class="example">“Nobody should rubber-stamp infrastructure diffs just to clear the queue before New Year.”</div>
+        <span class="pl">Klepnąć bez czytania / podbić z automatu — zatwierdzić coś bez rzetelnej weryfikacji.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Move the needle <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Produce a noticeable, measurable impact on outcomes.</div>
+        <div class="example">“Clearing those flaky tests will move the needle far more than another status doc.”</div>
+        <span class="pl">Ruszyć temat z miejsca / realnie wpłynąć na wynik — przynieść zauważalny efekt.</span>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

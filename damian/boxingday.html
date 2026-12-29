@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1:1 Coaching Notes — Post-Christmas Tech Lull</title>
+  <title>Post-Christmas Tech Vocab</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -37,41 +37,18 @@
       color: #f8fafc;
       padding: 28px 32px;
     }
-    header .tag {
-      display: inline-block;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #93c5fd;
-      margin-bottom: 8px;
-    }
     header h1 {
       margin: 0 0 6px;
       font-size: 24px;
       line-height: 1.25;
     }
-    header p {
-      margin: 0;
-      color: #cbd5e1;
+    header .pl-title {
+      color: #93c5fd;
       font-size: 14px;
+      font-style: italic;
     }
     main {
       padding: 28px 32px;
-    }
-    h2 {
-      font-size: 17px;
-      margin: 28px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      color: var(--bg);
-    }
-    h2:first-child { margin-top: 0; }
-    .pl {
-      display: block;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-style: italic;
-      margin-top: 3px;
     }
     .vocab-item {
       background: var(--accent-soft);
@@ -80,6 +57,7 @@
       border-radius: 0 8px 8px 0;
       margin-bottom: 12px;
     }
+    .vocab-item:last-child { margin-bottom: 0; }
     .vocab-item .term {
       font-weight: 700;
       color: var(--bg);
@@ -88,89 +66,27 @@
       margin-top: 6px;
       font-size: 14px;
     }
-    ul.prompts {
-      padding-left: 20px;
-      margin: 0;
-    }
-    ul.prompts li {
-      margin-bottom: 12px;
-    }
-    .agenda {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    .agenda th, .agenda td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    .agenda th {
+    .vocab-item .pl {
+      display: block;
       color: var(--muted);
-      font-weight: 600;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-    footer {
-      background: #f8fafc;
-      border-top: 1px solid var(--border);
-      padding: 16px 32px;
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 13.5px;
+      font-style: italic;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="tag">30-Min 1:1 Conversation Prep</div>
-      <h1>Code Freezes, Limbo Week &amp; Q1 Kickoffs</h1>
-      <p>
-        Post-Christmas English coaching brief for engineering conversations
-        <span class="pl" style="color:#94a3b8;">Zamrożenia kodu, „tydzień zawieszenia” i start Q1 — materiały do rozmowy.</span>
-      </p>
+      <h1>Post-Christmas Engineering Vocab &amp; Idioms</h1>
+      <div class="pl-title">Poświąteczne słownictwo i idiomy dla IT</div>
     </header>
 
     <main>
-      <h2>Session Agenda <span class="pl">Plan spotkania (30 min)</span></h2>
-      <table class="agenda">
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Focus</th>
-            <th>Polish</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0–5 min</td>
-            <td>Holiday debrief &amp; actual downtime</td>
-            <td>Podsumowanie świąt i realny odpoczynek</td>
-          </tr>
-          <tr>
-            <td>5–12 min</td>
-            <td>Vocabulary &amp; idioms in context</td>
-            <td>Słownictwo i idiomy w kontekście IT</td>
-          </tr>
-          <tr>
-            <td>12–27 min</td>
-            <td>Discussion &amp; opinion framing</td>
-            <td>Dyskusja i formułowanie opinii</td>
-          </tr>
-          <tr>
-            <td>27–30 min</td>
-            <td>Takeaways &amp; phrasing polish</td>
-            <td>Wnioski i szlifowanie sformułowań</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h2>Key Vocabulary &amp; Idioms <span class="pl">Słownictwo i idiomy</span></h2>
-
       <div class="vocab-item">
         <div class="term">Code freeze <span style="font-weight:400;color:#475569;">(n.)</span></div>
         <div>A temporary ban on merging or deploying non-critical changes.</div>
-        <div class="example">“We’re in a code freeze until January 4, so only P1 hotfixes are going out.”</div>
+        <div class="example">“We’re in a code freeze until early January, so only P1 hotfixes are shipping.”</div>
         <span class="pl">Zamrożenie kodu — tymczasowy zakaz wdrażania zmian niekrytycznych.</span>
       </div>
 
@@ -178,50 +94,65 @@
         <div class="term">On the back burner <span style="font-weight:400;color:#475569;">(idiom)</span></div>
         <div>Deprioritized for now, though not forgotten.</div>
         <div class="example">“The database migration went on the back burner over the holidays.”</div>
-        <span class="pl">Odłożone na boczny tor — chwilowo mniej pilne, ale w planach.</span>
+        <span class="pl">Odłożone na boczny tor — chwilowo mniej pilne, ale nadal w planach.</span>
       </div>
 
       <div class="vocab-item">
-        <div class="term">Cognitive hangover / mental fog <span style="font-weight:400;color:#475569;">(collocation)</span></div>
+        <div class="term">Cognitive hangover <span style="font-weight:400;color:#475569;">(collocation)</span></div>
         <div>Low mental sharpness after switching contexts or returning from time off.</div>
-        <div class="example">“Reading PRs on December 29 comes with a serious cognitive hangover.”</div>
-        <span class="pl">„Kac poznawczy” / mgła mózgowa — spadek ostrości po przerwie lub zmianie kontekstu.</span>
+        <div class="example">“Reviewing complex PRs on December 29 comes with a serious cognitive hangover.”</div>
+        <span class="pl">„Kac poznawczy” — spadek ostrości umysłu po przerwie lub zmianie kontekstu.</span>
       </div>
 
       <div class="vocab-item">
-        <div class="term">Hit the ground running <span style="font-weight:400;color:#475569;">(idiom)</span></div>
-        <div>Start strong and productive right away with minimal ramp-up.</div>
-        <div class="example">“If we groom the backlog now, the team can hit the ground running in Q1.”</div>
-        <span class="pl">Wejść w temat z impetem / ruszyć z kopyta — zacząć działać na pełnych obrotach.</span>
+        <div class="term">Dust off the cobwebs <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Shake off rustiness and get back into mental gear.</div>
+        <div class="example">“I’m spending the first hour just dusting off the cobwebs and reading logs.”</div>
+        <span class="pl">Rozruszać szare komórki / strząsnąć rdzę — wrócić do pełnej sprawności.</span>
       </div>
 
       <div class="vocab-item">
-        <div class="term">Keep the lights on (KTL) <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div class="term">Keep the lights on <span style="font-weight:400;color:#475569;">(idiom)</span></div>
         <div>Maintain basic operations and stability without pushing major features.</div>
         <div class="example">“Between Christmas and New Year, on-call is mostly keeping the lights on.”</div>
         <span class="pl">Utrzymywać bieżące działanie — pilnować stabilności bez dużych wdrożeń.</span>
       </div>
 
-      <h2>Discussion Prompts <span class="pl">Pytania do dyskusji</span></h2>
-      <ul class="prompts">
-        <li>
-          How realistic is true “async-first” rest during late December when US/global stakeholders are still pinging?
-          <span class="pl">Na ile realny jest prawdziwy odpoczynek w trybie async pod koniec grudnia, gdy zagraniczne zespoły dalej piszą?</span>
-        </li>
-        <li>
-          Is the week between Christmas and New Year better used for tech debt cleanup, documentation, or doing almost nothing?
-          <span class="pl">Czy tydzień między świętami a Nowym Rokiem lepiej poświęcić na dług techniczny, dokumentację, czy niemal nicnierobienie?</span>
-        </li>
-        <li>
-          What’s one Q1 initiative you’d push back on if scope starts creeping in week one?
-          <span class="pl">Jaką inicjatywę w Q1 byś studził, gdyby zakres prac zaczął puchnąć już w pierwszym tygodniu?</span>
-        </li>
-      </ul>
-    </main>
+      <div class="vocab-item">
+        <div class="term">Ramp back up <span style="font-weight:400;color:#475569;">(phrasal verb)</span></div>
+        <div>Gradually rebuild velocity, focus, or capacity.</div>
+        <div class="example">“Give the backend squad a few days to ramp back up before sprint planning.”</div>
+        <span class="pl">Stopniowo wejść na obroty — odbudować tempo i obciążenie.</span>
+      </div>
 
-    <footer>
-      Tip for the call: focus on hedging language (<em>“arguably,” “from a reliability standpoint,” “at least in the short term”</em>) rather than just definitions.
-    </footer>
+      <div class="vocab-item">
+        <div class="term">Hit the ground running <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Start strong and productive right away with minimal ramp-up.</div>
+        <div class="example">“If we groom the backlog now, everyone can hit the ground running in Q1.”</div>
+        <span class="pl">Ruszyć z kopyta / wejść w temat z impetem — zacząć działać od razu na pełnych obrotach.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Scope creep <span style="font-weight:400;color:#475569;">(n.)</span></div>
+        <div>Uncontrolled expansion of project requirements after kickoff.</div>
+        <div class="example">“That ‘quick’ post-holiday tweak already turned into classic scope creep.”</div>
+        <span class="pl">Pełzający zakres — niekontrolowane rozrastanie się wymagań projektu.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Rubber-stamp <span style="font-weight:400;color:#475569;">(v.)</span></div>
+        <div>Approve something automatically without real scrutiny.</div>
+        <div class="example">“Nobody should rubber-stamp infrastructure diffs just to clear the queue before New Year.”</div>
+        <span class="pl">Klepnąć bez czytania / podbić z automatu — zatwierdzić coś bez rzetelnej weryfikacji.</span>
+      </div>
+
+      <div class="vocab-item">
+        <div class="term">Move the needle <span style="font-weight:400;color:#475569;">(idiom)</span></div>
+        <div>Produce a noticeable, measurable impact on outcomes.</div>
+        <div class="example">“Clearing those flaky tests will move the needle far more than another status doc.”</div>
+        <span class="pl">Ruszyć temat z miejsca / realnie wpłynąć na wynik — przynieść zauważalny efekt.</span>
+      </div>
+    </main>
   </div>
 </body>
 </html>

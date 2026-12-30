@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Travel English</title>
+<style>
+:root{--bg:#dbe9f1;--card:#fff;--ink:#12324a;--soft:#4c687c;--accent:#ffc93c;--good:#cdeccd;--bad:#f8d0cb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e2030;--card:#173246;--ink:#eef6fb;--soft:#b3c9d8;--good:#1f5a35;--bad:#7a2e2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 Verdana,sans-serif;padding:20px}
+main{max-width:580px;margin:0 auto;background:var(--card);border-radius:18px;overflow:hidden}
+header{background:var(--accent);color:#12324a;padding:18px 24px;border-bottom:4px dashed var(--bg)}
+h1{margin:0;font-size:1.4rem}
+section{padding:24px}
+h2{font-size:1.15rem}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--soft);border-radius:10px;padding:12px 16px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--accent)}
+.opt{display:block;width:100%;text-align:left;margin:10px 0}
+.opt:disabled{cursor:default}
+.right{background:var(--good)}.wrong{background:var(--bad)}
+.note{color:var(--soft);min-height:3em}
+</style>
+</head>
+<body>
+<main>
+<header><h1>✈️ Easy Travel English</h1><div id="count"></div></header>
+<section id="box" aria-live="polite"></section>
+</main>
+<script>
+// [question, correct answer, wrong, wrong, Polish help]
+const Q=[
+["You show this to get on the plane.","a boarding pass","a menu","a room key","boarding pass = karta pokładowa"],
+["Your bags and suitcases are your …","luggage","language","lunch","luggage = bagaż"],
+["You booked a hotel room. You say:","I have a reservation.","I have a recipe.","I have a cold.","reservation = rezerwacja"],
+["The plane leaves late. The flight is …","delayed","delicious","direct","delayed = opóźniony"],
+["You want to find the train station. You ask:","Where is the station?","Who is the station?","How much is the station?","Where is…? = Gdzie jest…?"],
+["A dog travels on a plane in a …","pet crate","dog bowl","collar","pet crate = transporter"],
+["This shows that a dog had its injections.","a vaccination record","a driving licence","a restaurant bill","vaccination = szczepienie"],
+["In a restaurant, you want to pay. You say:","The bill, please.","The bed, please.","The bird, please.","bill = rachunek"]
+];
+const box=document.getElementById('box'),count=document.getElementById('count');
+let i=0,score=0;
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}
+function show(){
+  box.innerHTML='';
+  if(i===Q.length){
+    count.textContent='Finished';
+    const again=el('button','Try again');again.onclick=()=>{i=0;score=0;show()};
+    box.append(el('h2','Your score: '+score+' out of '+Q.length),el('p','Well done. Have a good trip!'),again);
+    return;
+  }
+  const [q,good,w1,w2,pl]=Q[i];
+  count.textContent='Question '+(i+1)+' of '+Q.length;
+  box.append(el('h2',q));
+  const note=el('p','','note'),buttons=[];
+  [good,w1,w2].sort(()=>Math.random()-.5).forEach(a=>{
+    const b=el('button',a,'opt');buttons.push(b);
+    b.onclick=()=>{
+      buttons.forEach(x=>{x.disabled=true;if(x.textContent===good)x.classList.add('right')});
+      if(a===good){score++;note.textContent='Correct! '+pl}
+      else{b.classList.add('wrong');note.textContent='Not this one. '+pl}
+      const listen=el('button','🔊 Listen');listen.onclick=()=>say(good);
+      const next=el('button',i===Q.length-1?'See my score':'Next question');next.onclick=()=>{i++;show()};
+      box.append(listen,' ',next);
+    };
+    box.append(b);
+  });
+  box.append(note);
+}
+show();
+</script>
+</body>
+</html>
